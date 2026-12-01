@@ -78,8 +78,25 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
-  // Page transitions are handled natively by CSS View Transitions
-  // (@view-transition in luxe.css): no click interception, no delay.
+  // ---------- Fade transition between internal pages ----------
+  // The fade-in is pure CSS (body animation), so pages stay visible if JS
+  // fails; here we only fade out before following a same-site link.
+  if (!reduceMotion) {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href]");
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== "_self") return;
+      if (a.hasAttribute("download")) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/\.html?$|\/$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.hash) return;
+      e.preventDefault();
+      document.documentElement.classList.add("is-leaving");
+      setTimeout(() => { location.href = url.href; }, 560);
+    });
+    // restore when coming back through the back/forward cache
+    window.addEventListener("pageshow", () => document.documentElement.classList.remove("is-leaving"));
+  }
 
   // ---------- Scroll-to-top button ----------
   const topBtn = document.createElement("button");
@@ -218,7 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const heroTitles = document.querySelectorAll(".hero h1, .page-hero h1");
   heroTitles.forEach(splitWords);
   // let the page curtain lift first, then bring the title up
-  setTimeout(() => heroTitles.forEach((h) => h.classList.add("split-in")), 120);
+  setTimeout(() => heroTitles.forEach((h) => h.classList.add("split-in")), 420);
 
   const sectionTitles = document.querySelectorAll(
     ".section-head h2, .cta-band h2, .grid-2 h2, .feature-row h2, .legal-text h2"
