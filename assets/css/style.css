@@ -424,7 +424,7 @@ section{ padding: 110px 0; position: relative; }
 .logo-marquee-track{
   display: flex;
   width: max-content;
-  animation: logo-scroll 22s linear infinite;
+  animation: logo-scroll 48s linear infinite;
 }
 .logo-marquee:hover .logo-marquee-track{ animation-play-state: paused; }
 @keyframes logo-scroll{
@@ -442,6 +442,7 @@ section{ padding: 110px 0; position: relative; }
   padding: 20px;
   margin: 0 12px;
 }
+a.client-logo{ text-decoration: none; cursor: pointer; }
 .client-logo img{
   max-width: 100%;
   max-height: 64px;
