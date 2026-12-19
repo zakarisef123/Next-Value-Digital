@@ -977,7 +977,7 @@ pal.addEventListener('click', e => { if (e.target === pal) palClose(); });
 /* ---------- Séquence d'ouverture : le logo se forme AVANT l'affichage du site ---------- */
 const boot = document.getElementById('boot'), bootBar = document.getElementById('bootBar'), bootPct = document.getElementById('bootPct'), bootLog = document.getElementById('bootLog');
 const HOLD = 2.8;                       // secondes : le logo se forme puis reste affiché
-let introStart = null, booted = false;
+let introStart = null, booted = false, logoHH = 1.2;
 function finishBoot(){
   if (booted) return; booted = true;
   boot.classList.add('done'); document.body.classList.add('loaded');
@@ -1047,7 +1047,7 @@ else {
   }
   const vs = `
   attribute vec3 a0,a1,a2,a3,aSc,aL,aRC;
-  uniform float uT,uNow,uM,uPix,uFade,uAsp,uIntro,uLogo,uLogoS,uVel,uGlow; uniform vec2 uMouse; uniform vec2 uRot; uniform vec3 uWave;
+  uniform float uT,uNow,uM,uPix,uFade,uAsp,uIntro,uLogo,uLogoS,uLogoY,uVel,uGlow; uniform vec2 uMouse; uniform vec2 uRot; uniform vec3 uWave;
   varying float vC; varying float vA;
   vec3 shapeAt(float k){ if(k<.5) return a0; if(k<1.5) return a1; if(k<2.5) return a2; return a3; }
   void main(){
@@ -1064,7 +1064,7 @@ else {
     float cx = cos(uRot.y), sx = sin(uRot.y); p = vec3(p.x, cx*p.y-sx*p.z, sx*p.y+cx*p.z);
     p.x += .95 * step(0., uAsp-1.1);
     // logo de l'ouverture, centré et face caméra
-    vec3 pl = aL*uLogoS + vec3(0., .18, 0.) + .012*vec3(sin(uNow*1.3+aR*40.), cos(uNow*1.1+aR*25.), 0.);
+    vec3 pl = aL*uLogoS + vec3(0., uLogoY, 0.) + .012*vec3(sin(uNow*1.3+aR*40.), cos(uNow*1.1+aR*25.), 0.);
     float lw = clamp(uLogo*1.6 - aR*.6, 0., 1.); lw = lw*lw*(3.-2.*lw);
     p = mix(p, pl, lw);
     float ii = clamp(uIntro*1.5 - aR*.5, 0., 1.); ii = 1.-pow(1.-ii,3.);
@@ -1103,7 +1103,7 @@ else {
         const px = c2.getImageData(0,0,w,h).data, pts = [];
         for (let yy=0; yy<h; yy++) for (let xx=0; xx<w; xx++){ const k = (yy*w+xx)*4; if (px[k+3] > 150) pts.push(xx, yy); }
         if (pts.length < 200) return;
-        const sc = 2.6/w;
+        const sc = 2.6/w; logoHH = (h/2)*sc;
         for (let i=0;i<N;i++){
           const q = ((Math.random()*pts.length/2)|0)*2, x = pts[q] + Math.random(), y = pts[q+1] + Math.random();
           L[i*3] = (x - w/2)*sc; L[i*3+1] = -(y - h/2)*sc; L[i*3+2] = (Math.random()-.5)*.18;
@@ -1116,8 +1116,17 @@ else {
     logo.src = 'assets/img/NextValue.png';
   }
 
+  // Place le logo au-dessus du nom : on mesure où commence le texte de l'ouverture
+  const bootName = document.querySelector('.boot-name');
+  function logoFit(asp){
+    const K = 1.6/4.2;                                   // unités monde → écran (NDC) au plan du logo
+    const nameTop = bootName ? bootName.getBoundingClientRect().top : innerHeight*.7;
+    const top = 1 - 2*(innerHeight < 560 ? .05 : .09), bot = 1 - 2*((nameTop - Math.max(18, innerHeight*.035))/innerHeight);
+    const s = Math.max(.3, Math.min(1.25, (top - bot)/2/((logoHH + .06)*K), .86*asp/((1.3 + .06)*K)));
+    return {s, y: (top + bot)/2/K};
+  }
   const U = n => gl.getUniformLocation(pr,n);
-  const uT=U('uT'), uNow=U('uNow'), uM=U('uM'), uPix=U('uPix'), uFade=U('uFade'), uAsp=U('uAsp'), uMouse=U('uMouse'), uRot=U('uRot'), uIntro=U('uIntro'), uLogo=U('uLogo'), uLogoS=U('uLogoS'), uVel=U('uVel'), uGlow=U('uGlow'), uWave=U('uWave');
+  const uT=U('uT'), uNow=U('uNow'), uM=U('uM'), uPix=U('uPix'), uFade=U('uFade'), uAsp=U('uAsp'), uMouse=U('uMouse'), uRot=U('uRot'), uIntro=U('uIntro'), uLogo=U('uLogo'), uLogoS=U('uLogoS'), uLogoY=U('uLogoY'), uVel=U('uVel'), uGlow=U('uGlow'), uWave=U('uWave');
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0,0,0,0);
   let dpr = 1;
   function resize(){ dpr = Math.min(devicePixelRatio||1, 1.75); canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr; gl.viewport(0,0,canvas.width,canvas.height); }
@@ -1149,7 +1158,7 @@ else {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uT, reduce ? 0 : t); gl.uniform1f(uNow, t); gl.uniform1f(uM, morph); gl.uniform1f(uPix, 1.3*dpr); gl.uniform1f(uFade, fd);
     gl.uniform1f(uAsp, asp); gl.uniform2f(uMouse, sm.x, sm.y); gl.uniform2f(uRot, rx, ry);
-    gl.uniform1f(uIntro, intro); gl.uniform1f(uLogo, logoW); gl.uniform1f(uLogoS, Math.min(1.25, asp*.8));
+    gl.uniform1f(uIntro, intro); gl.uniform1f(uLogo, logoW); if (logoW > 0){ const lf = logoFit(asp); gl.uniform1f(uLogoS, lf.s); gl.uniform1f(uLogoY, lf.y); }
     gl.uniform1f(uVel, reduce ? 0 : vel); gl.uniform3f(uWave, wave.x, wave.y, wave.t);
     gl.uniform1f(uGlow, 0); gl.drawArrays(gl.POINTS, 0, N);
     if (!isTouch){ gl.uniform1f(uGlow, 1); gl.drawArrays(gl.POINTS, 0, N); }
