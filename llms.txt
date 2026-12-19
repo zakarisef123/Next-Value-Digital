@@ -1,30 +1,80 @@
 # Next Value Digital
 
-> Next Value Digital est une agence marketing digital française experte en growth marketing, acquisition digitale et stratégies omnicanales. Basée à Divonne-les-Bains (Ain, France), aux portes de Genève (Suisse), elle accompagne les entreprises ambitieuses de toute la francophonie (France, Suisse, Belgique, Luxembourg, Monaco, Québec) en centralisant tous leurs leviers d'acquisition — création de sites web, SEO, SEO local, Google Ads, Meta Ads, réseaux sociaux, email marketing et analytics — au sein d'une stratégie unique pour générer une croissance mesurable.
+> Next Value Digital est une agence marketing digital basée à Divonne-les-Bains (Ain, France), aux portes de Genève (Suisse). Elle gère Google Ads, les réseaux sociaux (community management, création de contenus et publicité Meta, TikTok et LinkedIn Ads), le SEO et la création de sites web pour des entreprises en France, en Suisse et dans toute la francophonie. L'agence a été fondée par un ancien de Google. Ses accompagnements sont sans engagement de durée, à partir de 300 € HT par mois.
+
+Le texte complet de toutes les pages publiques (français puis anglais) se trouve dans [llms-full.txt](https://nextvaluedigital.com/llms-full.txt).
 
 ## Points clés
 
-- **Positionnement** : agence marketing digital, agence de croissance digitale et agence d'acquisition digitale, experte en growth marketing et stratégie omnicanale.
-- **Fondateurs** : Zakari Sefta (ex-Google, 2,5 ans, expert Google Ads, tracking et stratégie d'acquisition) et Jade Flagner (experte en marketing du luxe, formée à Vatel et CREA Genève, ex-hôtellerie 5 étoiles genevoise).
-- **Méthode** : diagnostic (audit gratuit), stratégie, création & lancement, optimisation continue. Chaque décision est guidée par la donnée, chaque euro investi est mesuré, expliqué et optimisé.
-- **Zone d'intervention** : France et Suisse en priorité (Divonne-les-Bains, Pays de Gex, Genève, Lausanne, Lyon, Annecy), et toute la francophonie à distance. Équipe bilingue français/anglais.
-- **Engagements** : accompagnement au mois sans engagement de durée imposé, reporting transparent, un interlocuteur dédié, aucun coût caché, le client reste propriétaire de ses comptes et données.
-- **Contact** : nextvalue.digital@gmail.com · +33 6 51 07 62 71 · Divonne-les-Bains, France.
+- **Spécialités** : agence Google Ads (Search, Shopping, Performance Max, suivi des conversions) et agence réseaux sociaux (Instagram, Facebook, LinkedIn, TikTok ; Social Ads sur Meta, LinkedIn et TikTok). Elle propose aussi le SEO, le contenu et le branding, la création de sites web, l'emailing et l'automatisation, l'analytics et le reporting, ainsi que des formations Ads.
+- **Fondateurs** :
+  - Zakari Sefta, fondateur, a passé 2,5 ans chez Google et a une expertise Google Ads certifiée (tracking, data, stratégie d'acquisition).
+  - Jade Flagner, cofondatrice, est diplômée de Vatel et du CREA Genève et a 7 ans d'expérience dans l'univers du luxe (hôtellerie 5 étoiles à Genève, puis marketing). Elle s'occupe du marketing du luxe, du media buying et de l'email marketing.
+- **Chiffres** : plus de 120 campagnes lancées. L'équipe est bilingue français / anglais.
+- **Zone** : France et Suisse (Genève, Pays de Gex, Divonne-les-Bains), et toute la francophonie à distance.
+- **Engagements** :
+  - Aucune durée d'engagement minimale : un préavis d'un mois suffit.
+  - Les prix sont affichés hors taxes.
+  - Le budget publicitaire est en plus : le client le fixe lui-même et le règle directement aux plateformes, à son nom.
+  - Le client reste propriétaire de ses comptes et de ses données.
+  - Un interlocuteur dédié suit le dossier.
+- **Démarrage** : le premier échange de 30 minutes et l'audit sont offerts. L'agence répond sous 24 h ouvrées.
+- **Contact** : nextvalue.digital@gmail.com · +33 6 51 07 62 71 · Divonne-les-Bains, France · du lundi au vendredi, de 9 h à 18 h.
 
-## Services
+## Tarifs (HT)
 
-- [Services](https://zakarisef123.github.io/Next-Value-Digital/services.html) : SEO & croissance organique, SEO local & fiches Google Business, publicité & media buying (Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads), réseaux sociaux, contenu & branding, web design & développement, marketing automation & email, analytics & reporting, stratégie de marque locale, conseil & formation Google Ads (par un ancien de Google).
-- [Tarifs](https://zakarisef123.github.io/Next-Value-Digital/tarifs.html) : formules à partir de 890 €/mois (Essentiel), 1 890 €/mois (Croissance), 3 500 €/mois (Prestige, marques de luxe FR/CH), sur-mesure sur devis, formation Google Ads 990 €.
-- [Secteurs accompagnés](https://zakarisef123.github.io/Next-Value-Digital/index.html) : e-commerce, SaaS & tech, hôtellerie & restauration, immobilier, beauté & bien-être, retail, santé, éducation.
+- **Un seul levier** :
+  - Google Ads : dès 300 €/mois
+  - Social Ads (Meta, TikTok, LinkedIn) : dès 300 €/mois
+  - Rédaction de contenu : dès 400 €/mois
+  - SEO et référencement : dès 450 €/mois
+  - Réseaux sociaux (community management, contenus, stratégie éditoriale) : dès 600 €/mois
+- **Deux leviers combinés** : dès 750 €/mois.
+- **Formules omnicanales**, budget publicitaire non compris :
+  - Essentiel, 990 €/mois : SEO de base, 2 réseaux sociaux (8 à 12 publications par mois), rapport mensuel.
+  - Croissance, 2 100 €/mois : SEO complet, 1 canal publicitaire, 3 à 4 réseaux sociaux, 2 à 4 articles par mois.
+  - 360°, 3 500 €/mois : Google Ads et Social Ads, réseaux sociaux illimités avec photo et vidéo, SEO avancé, reporting hebdomadaire.
+  - Prestige, 4 800 €/mois : tout le contenu de la formule 360°, plus des campagnes multi-marchés FR / CH / EN et une direction artistique premium, pour les marques de luxe.
+  - Sur-mesure : sur devis.
+- **Création de site web** : dès 1 500 €, en projet ponctuel.
+- **Formations Google Ads, Meta Ads et LinkedIn Ads** : sur devis.
 
 ## Pages principales
 
-- [Accueil](https://zakarisef123.github.io/Next-Value-Digital/index.html) : présentation de l'agence marketing digital et de son approche omnicanale.
-- [À propos](https://zakarisef123.github.io/Next-Value-Digital/a-propos.html) : histoire, valeurs, fondateurs et certifications.
-- [Portfolio](https://zakarisef123.github.io/Next-Value-Digital/portfolio.html) : entreprises accompagnées (SOS Plomberie, SOS Serrurier Sud, LOCKR, Milénia Créations, InterPro24, Fil Good, Artisans de France).
-- [Blog](https://zakarisef123.github.io/Next-Value-Digital/blog.html) : analyses SEO, publicité digitale, growth marketing.
-- [Contact](https://zakarisef123.github.io/Next-Value-Digital/contact.html) : audit gratuit, réponse sous 24h ouvrées.
+- [Accueil](https://nextvaluedigital.com/) : l'agence marketing digital, ses six leviers d'acquisition et le parcours client (audit gratuit, stratégie, lancement, optimisation).
+- [Agence Google Ads](https://nextvaluedigital.com/agence-google-ads.html) : campagnes Search, Shopping et Performance Max, suivi des conversions, prix et FAQ.
+- [Agence réseaux sociaux](https://nextvaluedigital.com/agence-reseaux-sociaux.html) : community management, création de contenus et Social Ads (Meta, TikTok, LinkedIn), prix et FAQ.
+- [Services](https://nextvaluedigital.com/services.html) : tous les services, avec la méthode en 4 temps et la formation Google Ads.
+- [Tarifs](https://nextvaluedigital.com/tarifs.html) : prix par levier, formules Essentiel, Croissance, 360° et Prestige, comparatif détaillé et FAQ.
+- [Réalisations](https://nextvaluedigital.com/portfolio.html) : entreprises accompagnées et sites réalisés en France et en Suisse.
+- [À propos](https://nextvaluedigital.com/a-propos.html) : histoire, mission, valeurs et fondateurs.
+- [Contact](https://nextvaluedigital.com/contact.html) : demande d'audit gratuit, coordonnées, étapes après le premier message.
 
-## Version anglaise
+## Blog
 
-- [English homepage](https://zakarisef123.github.io/Next-Value-Digital/en/index.html) : Next Value Digital, digital marketing & growth agency near Geneva, Switzerland.
+- [Meta Ads vs Google Ads : lequel choisir en premier ?](https://nextvaluedigital.com/blog/metaadsvsgoogleads.html) : comment choisir son premier canal publicitaire.
+- [5 signaux SEO à surveiller en 2026](https://nextvaluedigital.com/blog/signauxseo2026.html) : résumés IA, E-E-A-T, Core Web Vitals, recherche locale et vidéo.
+- [Le calendrier éditorial idéal pour une petite équipe](https://nextvaluedigital.com/blog/calendriereditorialpetiteequipe.html) : organiser ses réseaux sociaux sans y passer ses journées.
+- [Construire une identité de marque mémorable](https://nextvaluedigital.com/blog/identitedemarquememorable.html) : cohérence, différenciation, identité verbale.
+- [3 séquences email qui génèrent des ventes en continu](https://nextvaluedigital.com/blog/sequencesemailventes.html) : bienvenue, panier abandonné, fidélisation.
+- [Marketing FR/EN : adapter son message sans le trahir](https://nextvaluedigital.com/blog/marketingfren.html) : adapter une stratégie de marque du français à l'anglais.
+
+## English version
+
+- [Home](https://nextvaluedigital.com/en/) : a digital marketing agency near Geneva for Google Ads, social media, SEO and websites, from €300/month with no lock-in.
+- [Google Ads agency](https://nextvaluedigital.com/en/google-ads-agency.html) : Search, Shopping and Performance Max campaigns run by an ex-Googler.
+- [Social media agency](https://nextvaluedigital.com/en/social-media-agency.html) : community management, content creation and Social Ads (Meta, TikTok, LinkedIn).
+- [Services](https://nextvaluedigital.com/en/services.html) : every acquisition lever brought together in one measurable strategy.
+- [Pricing](https://nextvaluedigital.com/en/pricing.html) : prices per lever, from €300/month, and the Essential, Growth, 360° and Prestige plans.
+- [Our work](https://nextvaluedigital.com/en/portfolio.html) : the companies we work with and the websites we have built.
+- [About](https://nextvaluedigital.com/en/about.html) : the founders, mission and values.
+- [Contact](https://nextvaluedigital.com/en/contact.html) : request a free audit; we reply within 24 business hours.
+- [Blog](https://nextvaluedigital.com/en/blog.html) : articles on Google Ads, Meta Ads, SEO, content and email marketing.
+
+## Optional
+
+- [Mentions légales](https://nextvaluedigital.com/mentions-legales.html)
+- [Politique de confidentialité](https://nextvaluedigital.com/confidentialite.html)
+- [Legal notice](https://nextvaluedigital.com/en/legal-notice.html)
+- [Privacy policy](https://nextvaluedigital.com/en/privacy.html)
+- [Plan du site (XML)](https://nextvaluedigital.com/sitemap.xml)

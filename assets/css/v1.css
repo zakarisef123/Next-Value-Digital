@@ -222,6 +222,23 @@ a{ transition: color .3s ease; }
 @media (max-width: 900px){ .v1-proc .process-step{ padding-left: 0; } }
 @media (prefers-reduced-motion: reduce){ .v1-fill{ animation: none; } .v1-proc .process-step.on .process-num::after{ animation: none; } }
 
-/* ---------- Fluidité : pas de flou d'arrière-plan sur le fond animé (sauf menu) ---------- */
+/* ---------- Fluidité au défilement ----------
+   Rien ne doit se redessiner en continu par-dessus le fond animé : pas de flou d'arrière-plan (menu compris),
+   pas de grain plein écran, pas de mélange de couleurs sur le curseur, pas de calque permanent par bloc,
+   et les animations continues passent par transform (gérées par la carte graphique, sans redessin). */
 body *{ backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-body .site-header .container{ backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; }
+body .site-header .container{ background: rgba(12,10,22,.92) !important; }
+body::before{ display: none !important; }
+[data-reveal]{ will-change: auto !important; }
+.cursor-ring::before, .cursor-dot::before{ mix-blend-mode: normal !important; }
+.v1-floor{ animation: none !important; background: none !important; overflow: hidden; }
+.v1-floor::before{ content: ""; position: absolute; left: 0; right: 0; top: -60px; bottom: 0;
+  background-image: linear-gradient(rgba(169,150,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(169,150,255,.16) 1px, transparent 1px);
+  background-size: 60px 60px; animation: v1floorT 4s linear infinite; will-change: transform; }
+@keyframes v1floorT{ to{ transform: translate3d(0, 60px, 0); } }
+.v1-fill{ width: 100% !important; transform: scaleX(var(--p)); transform-origin: 0 50%; animation: none !important; background-size: 100% 100% !important; }
+.v1-track.vert .v1-fill{ height: 100% !important; transform: scaleY(var(--p)); transform-origin: 50% 0; }
+.v1-comet{ left: 0; transform: translate3d(calc(var(--p) * var(--len, 0px)), 0, 0); }
+.v1-track.vert .v1-comet{ left: 50%; top: 0; transform: translate3d(0, calc(var(--p) * var(--len, 0px)), 0); }
+@media (prefers-reduced-motion: reduce){ .v1-floor::before{ animation: none; } }
+.v1-off, .v1-off *, .v1-off *::before, .v1-off *::after{ animation-play-state: paused !important; }

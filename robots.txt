@@ -38,4 +38,7 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://zakarisef123.github.io/Next-Value-Digital/sitemap.xml
+# Résumé du site pour les assistants IA : https://nextvaluedigital.com/llms.txt
+# Texte complet : https://nextvaluedigital.com/llms-full.txt
+
+Sitemap: https://nextvaluedigital.com/sitemap.xml

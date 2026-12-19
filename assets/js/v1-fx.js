@@ -14,18 +14,21 @@
   const canvas = document.createElement('canvas'); canvas.id = 'v1-stage'; canvas.setAttribute('aria-hidden', 'true');
   document.body.prepend(canvas, floor);
 
-  /* ---------- Section courante → forme ---------- */
+  /* ---------- Section courante → forme ----------
+     Les positions des sections sont mesurées une fois (puis au redimensionnement) :
+     pendant le défilement, on ne relit plus la mise en page, tout se calcule à partir de scrollY. */
   const secs = [...document.querySelectorAll('main > section, body > section, .page-hero, .hero')].filter((s, i, a) => a.indexOf(s) === i);
   const calm = document.querySelector('.article-body, .legal-text, article') ? .55 : 1;
-  let target = 0, fade = .45, lastSY = scrollY, scrollVel = 0;
+  let target = 0, fade = .45, lastSY = scrollY, scrollVel = 0, geo = [];
+  const measure = () => { const y = scrollY; geo = secs.map(s => { const r = s.getBoundingClientRect(); return [r.top + y, r.height]; }); };
   function onScroll(){
-    scrollVel += scrollY - lastSY; lastSY = scrollY;
+    const y = scrollY, mid = innerHeight / 2;
+    scrollVel += y - lastSY; lastSY = y;
     let best = 0, bestD = 1e9;
-    secs.forEach((s, i) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (d < bestD){ bestD = d; best = i; } });
+    for (let i = 0; i < geo.length; i++){ const d = Math.abs(geo[i][0] - y + geo[i][1] / 2 - mid); if (d < bestD){ bestD = d; best = i; } }
     target = best % 4;
-    fade = (scrollY < innerHeight * .5 ? .45 : .3) * (innerWidth < 700 ? .6 : 1) * calm;
+    fade = (y < innerHeight * .5 ? .45 : .3) * (innerWidth < 700 ? .6 : 1) * calm;
   }
-  addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
   /* ---------- Étapes 1 → 4 : une ligne d'énergie se remplit au défilement ---------- */
   const procs = [...document.querySelectorAll('.process')].map(el => {
@@ -34,9 +37,10 @@
     const track = document.createElement('div'); track.className = 'v1-track'; track.setAttribute('aria-hidden', 'true');
     track.innerHTML = '<i class="v1-fill"></i><i class="v1-comet"></i>'; el.prepend(track);
     el.classList.add('v1-proc');
-    return {el, steps, nums, track, cs: [], vert: false};
+    return {el, steps, nums, track, cs: [], vert: false, ty: 0, th: 1, p: -1, run: null, on: []};
   }).filter(Boolean);
   function procLayout(){
+    const y = scrollY;
     procs.forEach(P => {
       const b = P.el.getBoundingClientRect();
       const c = P.nums.map(n => { const r = n.getBoundingClientRect(); return {x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top}; });
@@ -45,24 +49,40 @@
       P.track.classList.toggle('vert', P.vert);
       const len = P.vert ? last.y - first.y : last.x - first.x;
       Object.assign(P.track.style, P.vert ? {left: first.x - 1 + 'px', top: first.y + 'px', width: '2px', height: len + 'px'} : {left: first.x + 'px', top: first.y - 1 + 'px', height: '2px', width: len + 'px'});
+      P.track.style.setProperty('--len', len + 'px');
       P.cs = c.map(p => len ? ((P.vert ? p.y - first.y : p.x - first.x) / len) : 0);
+      P.ty = b.top + y + (P.vert ? first.y : first.y - 1); P.th = P.vert ? Math.max(1, len) : 2;
     });
   }
   function procScroll(){
+    const y = scrollY, vh = innerHeight;
     procs.forEach(P => {
-      const r = P.track.getBoundingClientRect();
-      let p = P.vert ? (innerHeight * .62 - r.top) / Math.max(1, r.height) : (innerHeight * .78 - r.top) / (innerHeight * .42);
+      const top = P.ty - y;
+      let p = P.vert ? (vh * .62 - top) / P.th : (vh * .78 - top) / (vh * .42);
       p = reduce ? 1 : Math.max(0, Math.min(1, p));
-      P.el.style.setProperty('--p', p.toFixed(4));
-      P.track.classList.toggle('run', p > 0 && p < 1);
-      P.steps.forEach((s, i) => s.classList.toggle('on', p >= P.cs[i] - .02));
+      if (Math.abs(p - P.p) > .0005){ P.p = p; P.el.style.setProperty('--p', p.toFixed(4)); }
+      const run = p > 0 && p < 1; if (run !== P.run){ P.run = run; P.track.classList.toggle('run', run); }
+      P.steps.forEach((s, i) => { const on = p >= P.cs[i] - .02; if (on !== P.on[i]){ P.on[i] = on; s.classList.toggle('on', on); } });
     });
   }
-  if (procs.length){
-    procLayout(); procScroll();
-    addEventListener('resize', () => { procLayout(); procScroll(); });
-    addEventListener('scroll', procScroll, {passive: true});
-    addEventListener('load', () => { procLayout(); procScroll(); });
+
+  // une seule mise à jour par image, groupée avec le rendu
+  let tick = false, relayT = 0;
+  const frame = () => { tick = false; onScroll(); procScroll(); };
+  const relayout = () => { measure(); procLayout(); frame(); };
+  addEventListener('scroll', () => { if (!tick){ tick = true; requestAnimationFrame(frame); } }, {passive: true});
+  addEventListener('resize', relayout);
+  addEventListener('load', relayout);
+  if ('ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(relayT); relayT = setTimeout(relayout, 150); }).observe(document.body);
+  relayout();
+
+  /* ---------- Animations décoratives mises en pause hors de l'écran ---------- */
+  if ('IntersectionObserver' in window){
+    const offIO = new IntersectionObserver(es => es.forEach(e => {
+      const off = !e.isIntersecting; e.target.classList.toggle('v1-off', off);
+      e.target.querySelectorAll('svg').forEach(svg => { try { off ? svg.pauseAnimations() : svg.unpauseAnimations(); } catch (_) {} });
+    }), {rootMargin: '150px 0px'});
+    document.querySelectorAll('[data-animate], .adv-panel, .laptop-mockup, .twin-orb, .system-visual, .case-visual, .logo-track, .logos-track, .phone-frame').forEach(el => offIO.observe(el));
   }
 
   /* ---------- Titres qui se décodent ---------- */
@@ -73,10 +93,11 @@
     const nodes = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) if (w.currentNode.textContent.trim()) nodes.push({n: w.currentNode, t: w.currentNode.textContent});
     const total = nodes.reduce((a, x) => a + x.t.length, 0) || 1, t0 = performance.now(), dur = 850;
+    el.style.height = el.offsetHeight + 'px'; el.style.contain = 'layout';
     (function f(now){
       const k = Math.min(1, (now - t0) / dur); let idx = 0;
       nodes.forEach(x => { x.n.textContent = [...x.t].map(c => { const r = (idx++) / total; return (c === ' ' || c === '\n' || r < k) ? c : glyphs[(Math.random() * glyphs.length) | 0]; }).join(''); });
-      if (k < 1) requestAnimationFrame(f); else nodes.forEach(x => x.n.textContent = x.t);
+      if (k < 1) requestAnimationFrame(f); else { nodes.forEach(x => x.n.textContent = x.t); el.style.height = ''; el.style.contain = ''; }
     })(t0);
   }
   if ('IntersectionObserver' in window){
@@ -195,7 +216,7 @@
     vec3 p0 = p;
     float sw = nw*uT*.05*(1.-length(p.xy)*.25); float cs = cos(sw), ss = sin(sw); p.xy = mat2(cs,-ss,ss,cs)*p.xy;
     p += .045*vec3(sin(uT*.7+p.y*3.+aR*6.28), cos(uT*.6+p.z*3.+aR*3.), sin(uT*.5+p.x*3.));
-    p.z += uVel*(aR-.5)*3.2; p.y -= uVel*aR*.35;
+    p.z += uVel*(aR-.5)*1.4; p.y -= uVel*aR*.35;
     float w0 = 1.-clamp(m,0.,1.); vec2 rot = mix(uRot, vec2(.3*sin(uNow*.35), .1*sin(uNow*.27)), w0);
     float cy = cos(rot.x), sy = sin(rot.x); p = vec3(cy*p.x+sy*p.z, p.y, -sy*p.x+cy*p.z);
     float cx = cos(rot.y), sx = sin(rot.y); p = vec3(p.x, cx*p.y-sx*p.z, sx*p.y+cx*p.z);
@@ -209,7 +230,7 @@
     ndc += normalize(wd+1e-4)*ring*.09/vec2(uAsp,1.);
     pos.xy = ndc*pos.w; pos.z = (pos.w-4.2)/10.*pos.w;
     gl_Position = pos;
-    gl_PointSize = uPix*(1.2+aR*2.2)*(4.2/pos.w)*(1.+abs(uVel)*.6)*mix(1.,3.4,uGlow)*mix(1.,1.35,nw);
+    gl_PointSize = min(uPix*(1.2+aR*2.2)*(4.2/pos.w)*mix(1.,3.4,uGlow)*mix(1.,1.35,nw), uPix*7.);
     vC = mix(mix(aRC.y, clamp(.5 + .3*p0.x + .18*p0.y + (aR-.5)*.25, 0., 1.), nw*.85), clamp(a0.x/2.7 + .5, 0., 1.), w0);
     vA = (.35+.65*aR)*uFade*(1.+push*4.+ring*3.)*mix(1.,.07,uGlow)*mix(1.,1.8,nw);
   }`;

@@ -8,3 +8,10 @@
 
 /assets/js/*
   Cache-Control: public, max-age=0, must-revalidate
+
+# llms.txt files: plain text, UTF-8 (accents)
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8

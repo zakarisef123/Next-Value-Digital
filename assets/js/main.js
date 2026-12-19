@@ -23,19 +23,25 @@ document.addEventListener("DOMContentLoaded", () => {
   // Header shrink + scrolled state, and scroll progress bar
   const header = document.querySelector(".site-header");
   const progress = document.querySelector(".scroll-progress");
+  // une seule mise à jour par image ; la barre de progression bouge en transform (pas de recalcul de mise en page)
+  let maxScroll = 1, scrolled = null, scrollTick = false;
+  const measureScroll = () => { const h = document.documentElement; maxScroll = Math.max(1, h.scrollHeight - h.clientHeight); };
+  if (progress) Object.assign(progress.style, { width: "100%", transformOrigin: "0 50%", transition: "none", transform: "scaleX(0)" });
   const onScroll = () => {
-    const y = window.scrollY;
-    if (header) {
-      header.style.padding = y > 20 ? "10px 0" : "18px 0";
-      header.classList.toggle("scrolled", y > 20);
+    scrollTick = false;
+    const y = window.scrollY, sc = y > 20;
+    if (header && sc !== scrolled) {
+      scrolled = sc;
+      header.style.padding = sc ? "10px 0" : "18px 0";
+      header.classList.toggle("scrolled", sc);
     }
-    if (progress) {
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
-    }
+    if (progress) progress.style.transform = "scaleX(" + Math.min(1, y / maxScroll).toFixed(4) + ")";
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", () => { if (!scrollTick) { scrollTick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener("resize", () => { measureScroll(); onScroll(); });
+  window.addEventListener("load", () => { measureScroll(); onScroll(); });
+  if ("ResizeObserver" in window) new ResizeObserver(measureScroll).observe(document.body);
+  measureScroll();
   onScroll();
 
   // Reveal-on-scroll with automatic stagger for grouped siblings

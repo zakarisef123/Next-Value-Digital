@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 500);
     });
   };
-  const animEls = document.querySelectorAll("[data-animate]");
+  const animEls = Array.from(document.querySelectorAll("[data-animate]"));
   if (animEls.length) {
     if (reduceMotion || !("IntersectionObserver" in window)) {
       animEls.forEach((el) => {
@@ -53,14 +53,16 @@ document.addEventListener("DOMContentLoaded", () => {
         { threshold: 0.15 }
       );
       animEls.forEach((el) => io.observe(el));
-      window.addEventListener("scroll", () => {
-        animEls.forEach((el) => {
-          if (!el.classList.contains("is-active") && el.getBoundingClientRect().top < window.innerHeight * 0.85) {
-            el.classList.add("is-active");
-            startVisual(el);
-          }
-        });
-      }, { passive: true });
+      let animTick = false;
+      const sweepVisuals = () => {
+        animTick = false;
+        const limit = window.innerHeight * 0.85;
+        const pending = animEls.filter((el) => !el.classList.contains("is-active"));
+        if (!pending.length) { window.removeEventListener("scroll", onVisualScroll); return; }
+        pending.filter((el) => el.getBoundingClientRect().top < limit).forEach((el) => { el.classList.add("is-active"); startVisual(el); });
+      };
+      const onVisualScroll = () => { if (!animTick) { animTick = true; requestAnimationFrame(sweepVisuals); } };
+      window.addEventListener("scroll", onVisualScroll, { passive: true });
     }
   }
 
@@ -106,8 +108,13 @@ document.addEventListener("DOMContentLoaded", () => {
   topBtn.innerHTML =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
   document.body.appendChild(topBtn);
-  const toggleTopBtn = () => topBtn.classList.toggle("is-visible", window.scrollY > 480);
-  window.addEventListener("scroll", toggleTopBtn, { passive: true });
+  let topVis = null, topTick = false;
+  const toggleTopBtn = () => {
+    topTick = false;
+    const v = window.scrollY > 480;
+    if (v !== topVis) { topVis = v; topBtn.classList.toggle("is-visible", v); }
+  };
+  window.addEventListener("scroll", () => { if (!topTick) { topTick = true; requestAnimationFrame(toggleTopBtn); } }, { passive: true });
   toggleTopBtn();
   topBtn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -237,9 +244,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // let the page curtain lift first, then bring the title up
   setTimeout(() => heroTitles.forEach((h) => h.classList.add("split-in")), 420);
 
-  const sectionTitles = document.querySelectorAll(
+  const sectionTitles = Array.from(document.querySelectorAll(
     ".section-head h2, .cta-band h2, .grid-2 h2, .feature-row h2, .legal-text h2"
-  );
+  ));
   sectionTitles.forEach(splitWords);
   const titleIo = new IntersectionObserver(
     (entries) => entries.forEach((e) => {
@@ -300,31 +307,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const vh = window.innerHeight;
     const y = window.scrollY;
 
-    if (header) {
-      const menuOpen = navLinks && navLinks.classList.contains("open");
-      if (y > 320 && y > lastY + 4 && !menuOpen) header.classList.add("is-tucked");
-      else if (y < lastY - 4 || y < 320) header.classList.remove("is-tucked");
-    }
-    lastY = y;
-
-    // safety net for headline reveals the observer may have missed
-    sectionTitles.forEach((t) => {
-      if (!t.classList.contains("split-in") && t.getBoundingClientRect().top < vh) t.classList.add("split-in");
-    });
-
+    // 1) lectures de mise en page groupées (une seule passe de calcul par image)…
+    const titlesIn = sectionTitles.filter((t) => !t.classList.contains("split-in") && t.getBoundingClientRect().top < vh);
+    const moves = [];
     parallax.forEach(({ el, speed }) => {
       const r = el.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) return;
-      const offset = (r.top + r.height / 2 - vh / 2) * -speed;
-      el.style.translate = `0 ${offset.toFixed(1)}px`;
+      moves.push([el, (r.top + r.height / 2 - vh / 2) * -speed]);
     });
-
-    if (heroCopy) {
-      const p = Math.min(Math.max(y / (vh * 0.9), 0), 1);
-      heroCopy.style.translate = `0 ${(y * 0.18).toFixed(1)}px`;
-      heroCopy.style.opacity = (1 - p * 0.85).toFixed(3);
-    }
-
+    const lit = [];
     litEls.forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
@@ -332,7 +323,26 @@ document.addEventListener("DOMContentLoaded", () => {
       const start = vh * 0.88;
       const end = vh * 0.38 - r.height * 0.4;
       const p = Math.min(Math.max((start - r.top) / (start - end), 0), 1);
-      const n = Math.round(p * el._words.length);
+      lit.push([el, Math.round(p * el._words.length)]);
+    });
+
+    // 2) …puis les écritures
+    if (header) {
+      const menuOpen = navLinks && navLinks.classList.contains("open");
+      if (y > 320 && y > lastY + 4 && !menuOpen) header.classList.add("is-tucked");
+      else if (y < lastY - 4 || y < 320) header.classList.remove("is-tucked");
+    }
+    lastY = y;
+    titlesIn.forEach((t) => t.classList.add("split-in"));
+    moves.forEach(([el, offset]) => { el.style.translate = `0 ${offset.toFixed(1)}px`; });
+    if (heroCopy) {
+      const p = Math.min(Math.max(y / (vh * 0.9), 0), 1);
+      heroCopy.style.translate = `0 ${(y * 0.18).toFixed(1)}px`;
+      heroCopy.style.opacity = (1 - p * 0.85).toFixed(3);
+    }
+    lit.forEach(([el, n]) => {
+      if (el._lit === n) return;
+      el._lit = n;
       el._words.forEach((w, i) => w.classList.toggle("on", i < n));
     });
   };

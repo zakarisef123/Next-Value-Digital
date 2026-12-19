@@ -2,65 +2,309 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://zakarisef123.github.io/Next-Value-Digital/index.html</loc>
+    <loc>https://nextvaluedigital.com/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://zakarisef123.github.io/Next-Value-Digital/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zakarisef123.github.io/Next-Value-Digital/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/"/>
   </url>
   <url>
-    <loc>https://zakarisef123.github.io/Next-Value-Digital/services.html</loc>
+    <loc>https://nextvaluedigital.com/en/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/services.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://zakarisef123.github.io/Next-Value-Digital/services.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zakarisef123.github.io/Next-Value-Digital/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/services.html"/>
   </url>
   <url>
-    <loc>https://zakarisef123.github.io/Next-Value-Digital/a-propos.html</loc>
+    <loc>https://nextvaluedigital.com/en/services.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://zakarisef123.github.io/Next-Value-Digital/a-propos.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zakarisef123.github.io/Next-Value-Digital/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/services.html"/>
   </url>
   <url>
-    <loc>https://zakarisef123.github.io/Next-Value-Digital/portfolio.html</loc>
+    <loc>https://nextvaluedigital.com/agence-google-ads.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/agence-google-ads.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/google-ads-agency.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/agence-google-ads.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/google-ads-agency.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://zakarisef123.github.io/Next-Value-Digital/portfolio.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zakarisef123.github.io/Next-Value-Digital/en/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/agence-google-ads.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/google-ads-agency.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/agence-google-ads.html"/>
   </url>
   <url>
-    <loc>https://zakarisef123.github.io/Next-Value-Digital/tarifs.html</loc>
+    <loc>https://nextvaluedigital.com/agence-reseaux-sociaux.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/agence-reseaux-sociaux.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/social-media-agency.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/agence-reseaux-sociaux.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/social-media-agency.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://zakarisef123.github.io/Next-Value-Digital/tarifs.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zakarisef123.github.io/Next-Value-Digital/en/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/agence-reseaux-sociaux.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/social-media-agency.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/agence-reseaux-sociaux.html"/>
   </url>
   <url>
-    <loc>https://zakarisef123.github.io/Next-Value-Digital/blog.html</loc>
+    <loc>https://nextvaluedigital.com/tarifs.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/tarifs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/tarifs.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/pricing.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/tarifs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/pricing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/tarifs.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/portfolio.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/portfolio.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/portfolio.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/portfolio.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/portfolio.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/a-propos.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/a-propos.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/about.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/a-propos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/a-propos.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/contact.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/contact.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/blog.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://zakarisef123.github.io/Next-Value-Digital/blog.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zakarisef123.github.io/Next-Value-Digital/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog.html"/>
   </url>
   <url>
-    <loc>https://zakarisef123.github.io/Next-Value-Digital/contact.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://zakarisef123.github.io/Next-Value-Digital/contact.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zakarisef123.github.io/Next-Value-Digital/en/contact.html"/>
+    <loc>https://nextvaluedigital.com/en/blog.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog.html"/>
   </url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/blog/signauxseo2026.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/blog/metaadsvsgoogleads.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/blog/identitedemarquememorable.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/blog/sequencesemailventes.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/blog/calendriereditorialpetiteequipe.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/blog/marketingfren.html</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/en/index.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/en/services.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/en/about.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/en/portfolio.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/en/pricing.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/en/blog.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://zakarisef123.github.io/Next-Value-Digital/en/contact.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url>
+    <loc>https://nextvaluedigital.com/blog/signauxseo2026.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/signauxseo2026.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/seosignals2026.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/signauxseo2026.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/blog/seosignals2026.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/signauxseo2026.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/seosignals2026.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/signauxseo2026.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/blog/metaadsvsgoogleads.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/metaadsvsgoogleads.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/metaadsvsgoogleadsen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/metaadsvsgoogleads.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/blog/metaadsvsgoogleadsen.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/metaadsvsgoogleads.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/metaadsvsgoogleadsen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/metaadsvsgoogleads.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/blog/calendriereditorialpetiteequipe.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/calendriereditorialpetiteequipe.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/contentcalendarsmallteam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/calendriereditorialpetiteequipe.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/blog/contentcalendarsmallteam.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/calendriereditorialpetiteequipe.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/contentcalendarsmallteam.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/calendriereditorialpetiteequipe.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/blog/sequencesemailventes.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/sequencesemailventes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/emailsequencessales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/sequencesemailventes.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/blog/emailsequencessales.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/sequencesemailventes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/emailsequencessales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/sequencesemailventes.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/blog/identitedemarquememorable.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/identitedemarquememorable.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/memorablebrandidentity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/identitedemarquememorable.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/blog/memorablebrandidentity.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/identitedemarquememorable.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/memorablebrandidentity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/identitedemarquememorable.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/blog/marketingfren.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/marketingfren.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/frenmarketing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/marketingfren.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/blog/frenmarketing.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/blog/marketingfren.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/blog/frenmarketing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/blog/marketingfren.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/confidentialite.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/privacy.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/mentions-legales.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://nextvaluedigital.com/en/legal-notice.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nextvaluedigital.com/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextvaluedigital.com/en/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextvaluedigital.com/mentions-legales.html"/>
+  </url>
 </urlset>
