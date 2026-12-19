@@ -7,7 +7,7 @@
   'use strict';
   if (window.nvFunnel) return;
 
-  const VER = 'f1';
+  const VER = 'f2';
   const me = document.currentScript;
   const root = me && me.src ? me.src.replace(/assets\/js\/funnel\.js.*$/, '') : '/';
   const EN = /^en/i.test(document.documentElement.lang || '');
@@ -507,6 +507,8 @@
   }, true);
 
   const ready = () => {
+    // le texte est masqué sur petit écran (icône seule) : l'aria-label garde un nom lisible par les lecteurs d'écran
+    document.querySelectorAll('.floating-contact').forEach((a) => a.setAttribute('aria-label', t('Devis en 1 min', 'Quote in 1 min')));
     document.querySelectorAll('.floating-contact span').forEach((s) => (s.textContent = t('Devis en 1 min', 'Quote in 1 min')));
     if (HASHES.includes(location.hash)) openFunnel();
   };

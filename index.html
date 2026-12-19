@@ -720,7 +720,8 @@ ul.mc-list{padding:0;margin:30px 0 0}
 .work .info{position:absolute;inset:auto 0 0 0;padding:64px 24px 24px;background:linear-gradient(180deg,rgba(6,5,12,0),rgba(6,5,12,.8) 45%,rgba(6,5,12,.96))}
 .work .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-l)}
 .work h3{font-size:1.4rem;margin:8px 0 0}
-@media (max-width:900px){.work-grid{grid-template-columns:1fr}.work{aspect-ratio:16/10}.work .info{padding:48px 20px 18px}}
+@media (max-width:900px){.work-grid{gap:14px}.work .info{padding:44px 16px 16px}.work h3{font-size:1.15rem}.work .tag{font-size:.6rem;letter-spacing:.1em}}
+@media (max-width:620px){.work-grid{grid-template-columns:1fr}.work{aspect-ratio:16/10}.work .info{padding:48px 20px 18px}.work h3{font-size:1.4rem}.work .tag{font-size:.66rem;letter-spacing:.12em}}
 
 /* Final CTA */
 .final{text-align:center;padding:160px 0}
@@ -822,6 +823,34 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid .fb{grid-column:1/-1}}
 @media (max-width:1180px){.nav-links a{padding:8px 10px}}
 @media (max-width:1040px){#soundBtn{display:none}}
+
+/* ---------- Tous les écrans : téléphones, tablettes, ordinateurs ---------- */
+.brand span{white-space:nowrap}
+@media (max-width:900px){
+  .mc{grid-template-columns:minmax(0,1fr)}
+  .mc > *{min-width:0}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid > *{min-width:0}
+  .nav-links.open{max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow-y:auto;overscroll-behavior:contain;background:#0D0B18;box-shadow:0 30px 80px -20px rgba(0,0,0,.9)}
+}
+@media (max-width:480px){
+  .mc-screen{padding:16px}
+  .mc-top{flex-wrap:wrap;gap:10px}
+  .mc-dots{display:none}
+  .mc-tabs{width:100%}
+  .mc-tabs button{flex:1;padding:6px 8px}
+  .mc-kpis{gap:8px}
+  .kpi{padding:10px}
+  .kpi b{font-size:1.25rem}
+  .kpi span{font-size:.66rem}
+}
+@media (min-width:1800px){html{font-size:106.25%}.wrap{max-width:1360px}.hero-inner{max-width:47.5rem}.hero .lead,.step p,.final p{max-width:35rem}.sec-head{max-width:45rem}}
+@media (min-width:2300px){html{font-size:118.75%}.wrap{max-width:1540px}}
+@media (max-width:380px){
+  .nav{gap:10px;padding:8px 8px 8px 14px}
+  .brand{gap:8px;font-size:.8rem;letter-spacing:.04em}
+  .foot-grid{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -884,7 +913,7 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
       </div>
     </div>
     <div class="hud tr">SYS.NVD // v2027<br>LAT 46.3571 · LON 6.1434<br>GENÈVE <b id="hudTime">--:--</b></div>
-    <div class="hud br">CAMPAGNES LANCÉES <b>+120</b><br>LEVIERS ACTIFS <b>06</b><br><span style="opacity:.7">↯ CLIQUEZ : ONDE</span></div>
+    <div class="hud br">CAMPAGNES LANCÉES <b>+120</b><br>LEVIERS ACTIFS <b>06</b><br><span style="opacity:.7">↯ CLIQUEZ&nbsp;: ONDE</span></div>
     <div class="scroll-cue" aria-hidden="true">SCROLL</div>
   </section>
 
@@ -911,8 +940,8 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
           <p>Votre croissance mérite plus que des promesses. Un tableau de bord clair, des décisions guidées par la donnée, un seul interlocuteur.</p>
         </div>
         <ul class="mc-list">
-          <li><span class="ic">◎</span><div><h4>Pilotage par la donnée</h4><p>Tracking fiable et reporting transparent : vous voyez le retour de chaque action.</p></div></li>
-          <li><span class="ic">G</span><div><h4>Expertise Google</h4><p>2,5 ans chez Google : les standards des plus grands, appliqués à votre marché.</p></div></li>
+          <li><span class="ic">◎</span><div><h4>Pilotage par la donnée</h4><p>Tracking fiable et reporting transparent&nbsp;: vous voyez le retour de chaque action.</p></div></li>
+          <li><span class="ic">G</span><div><h4>Expertise Google</h4><p>2,5 ans chez Google&nbsp;: les standards des plus grands, appliqués à votre marché.</p></div></li>
           <li><span class="ic">◇</span><div><h4>Un interlocuteur dédié</h4><p>Pas de sous-traitance opaque. Une équipe bilingue, réactive, de A à Z.</p></div></li>
         </ul>
       </div>
@@ -996,13 +1025,13 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
       <div class="sec-head center" data-reveal>
         <span class="mono">Diagnostic express · 3 questions</span>
         <h2 id="diag-title">Trouvez votre <span class="grad-text">point de départ.</span></h2>
-        <p>Répondez en 30 secondes : nous vous montrons la formule réaliste pour vous, prix compris.</p>
+        <p>Répondez en 30 secondes&nbsp;: nous vous montrons la formule réaliste pour vous, prix compris.</p>
       </div>
       <div class="config panel" data-reveal>
         <div>
           <div class="steps-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
           <div class="q on" data-q="0">
-            <h3>Quel est votre objectif principal ?</h3>
+            <h3>Quel est votre objectif principal&nbsp;?</h3>
             <div class="opts">
               <button class="opt" data-k="goal" data-v="leads"><b>Plus de demandes clients</b><small>Appels, devis, rendez-vous</small></button>
               <button class="opt" data-k="goal" data-v="sales"><b>Plus de ventes en ligne</b><small>E-commerce, réservations</small></button>
@@ -1011,7 +1040,7 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
             </div>
           </div>
           <div class="q" data-q="1">
-            <h3>Votre budget mensuel d'accompagnement ?</h3>
+            <h3>Votre budget mensuel d'accompagnement&nbsp;?</h3>
             <div class="opts">
               <button class="opt" data-k="budget" data-v="0"><b>Moins de 500 €</b><small>Démarrer sur un levier</small></button>
               <button class="opt" data-k="budget" data-v="1"><b>500 € – 1 500 €</b><small>Structurer sa présence</small></button>
@@ -1020,7 +1049,7 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
             </div>
           </div>
           <div class="q" data-q="2">
-            <h3>Avez-vous déjà un site web performant ?</h3>
+            <h3>Avez-vous déjà un site web performant&nbsp;?</h3>
             <div class="opts">
               <button class="opt" data-k="site" data-v="yes"><b>Oui, il convertit</b><small>On se concentre sur le trafic</small></button>
               <button class="opt" data-k="site" data-v="old"><b>Oui, mais daté</b><small>À moderniser</small></button>
@@ -1078,7 +1107,7 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
   <section class="final" data-shape="0">
     <div class="wrap">
       <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
-      <h2 data-reveal>Prêt à passer à la <span class="grad-text">vitesse supérieure ?</span></h2>
+      <h2 data-reveal>Prêt à passer à la <span class="grad-text">vitesse supérieure&nbsp;?</span></h2>
       <p data-reveal>Un premier échange offert, un audit concret de votre acquisition. Réponse sous 24h ouvrées.</p>
       <div class="hero-cta" data-reveal>
         <a href="contact.html" class="btn btn-primary" data-magnetic>Obtenir mon audit gratuit <span class="arrow">→</span></a>
@@ -1597,6 +1626,6 @@ else {
 if (!gl){ window.__wave = () => sfx.wave(); (function c(){ cx += (mx-cx)*.18; cy += (my-cy)*.18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(c); })(); }
 })();
 </script>
-<script src="assets/js/funnel.js?v=f1" defer></script>
+<script src="assets/js/funnel.js?v=f2" defer></script>
 </body>
 </html>

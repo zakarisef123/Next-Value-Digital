@@ -189,6 +189,24 @@ html.nvf-lock .floating-contact, html.nvf-lock .mobile-cta{ visibility: hidden; 
   .nvf .nvf-trust{ gap: 4px 14px; font-size: .74rem; }
   .nvf-ok-row{ flex-direction: column; align-items: stretch; width: 100%; }
 }
+/* écrans bas (téléphone à l'horizontale) : tout est plus compact pour voir les choix sans défiler */
+@media (max-height: 520px) and (min-width: 560px){
+  .nvf-shell{ padding-top: 10px; }
+  .nvf-x{ width: 36px; height: 36px; }
+  .nvf-bar{ margin-top: 10px; }
+  .nvf-stage{ justify-content: flex-start; padding: 14px 0 8px; }
+  .nvf-kick{ margin-bottom: 8px; }
+  .nvf .nvf-title{ font-size: 1.45rem; margin-bottom: 6px; }
+  .nvf .nvf-sub{ margin-bottom: 12px; font-size: .9rem; line-height: 1.45; }
+  .nvf-opts{ grid-template-columns: 1fr 1fr; gap: 8px; }
+  .nvf-form{ grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .nvf-opt{ min-height: 54px; padding: 9px 13px; gap: 11px; border-radius: 13px; }
+  .nvf-txt small{ font-size: .78rem; }
+  .nvf-est{ padding: 18px 18px; }
+  .nvf-nav{ margin-top: 4px; padding-top: 8px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .nvf-next{ min-height: 46px; }
+}
+
 @media (prefers-reduced-motion: reduce){
   .nvf, .nvf *, .nvf *::before, .nvf *::after{ animation: none !important; transition: none !important; }
   .nvf-tick circle, .nvf-tick path{ stroke-dashoffset: 0; }

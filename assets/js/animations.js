@@ -212,9 +212,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (child.nodeType === Node.TEXT_NODE) {
           if (!child.textContent.trim()) return;
           const frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach((part) => {
+          child.textContent.split(/([^\S\u00a0\u202f]+)/).forEach((part) => {
             if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+            if (/^[^\S\u00a0\u202f]+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
             const wi = document.createElement("span");
             wi.className = "wi";
             wi.textContent = part;
@@ -265,9 +265,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (child.nodeType === Node.TEXT_NODE) {
           if (!child.textContent.trim()) return;
           const frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach((part) => {
+          child.textContent.split(/([^\S\u00a0\u202f]+)/).forEach((part) => {
             if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            if (/^[^\S\u00a0\u202f]+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
             const s = document.createElement("span");
             s.className = "lit";
             s.textContent = part;
