@@ -196,9 +196,10 @@
     float sw = nw*uT*.05*(1.-length(p.xy)*.25); float cs = cos(sw), ss = sin(sw); p.xy = mat2(cs,-ss,ss,cs)*p.xy;
     p += .045*vec3(sin(uT*.7+p.y*3.+aR*6.28), cos(uT*.6+p.z*3.+aR*3.), sin(uT*.5+p.x*3.));
     p.z += uVel*(aR-.5)*3.2; p.y -= uVel*aR*.35;
-    float cy = cos(uRot.x), sy = sin(uRot.x); p = vec3(cy*p.x+sy*p.z, p.y, -sy*p.x+cy*p.z);
-    float cx = cos(uRot.y), sx = sin(uRot.y); p = vec3(p.x, cx*p.y-sx*p.z, sx*p.y+cx*p.z);
-    p.x += .95 * step(0., uAsp-1.1);
+    float w0 = 1.-clamp(m,0.,1.); vec2 rot = mix(uRot, vec2(.3*sin(uNow*.35), .1*sin(uNow*.27)), w0);
+    float cy = cos(rot.x), sy = sin(rot.x); p = vec3(cy*p.x+sy*p.z, p.y, -sy*p.x+cy*p.z);
+    float cx = cos(rot.y), sx = sin(rot.y); p = vec3(p.x, cx*p.y-sx*p.z, sx*p.y+cx*p.z);
+    p.x += mix(.95, 1.5, w0) * step(0., uAsp-1.1);
     vec3 cam = p - vec3(0.,0.,4.2);
     vec4 pos = vec4(cam.x*1.6/uAsp, cam.y*1.6, 0., max(.3,-cam.z));
     vec2 ndc = pos.xy/pos.w; vec2 d = (ndc-uMouse)*vec2(uAsp,1.); float dl = length(d);
@@ -209,7 +210,7 @@
     pos.xy = ndc*pos.w; pos.z = (pos.w-4.2)/10.*pos.w;
     gl_Position = pos;
     gl_PointSize = uPix*(1.2+aR*2.2)*(4.2/pos.w)*(1.+abs(uVel)*.6)*mix(1.,3.4,uGlow)*mix(1.,1.35,nw);
-    vC = mix(aRC.y, clamp(.5 + .3*p0.x + .18*p0.y + (aR-.5)*.25, 0., 1.), nw*.85);
+    vC = mix(mix(aRC.y, clamp(.5 + .3*p0.x + .18*p0.y + (aR-.5)*.25, 0., 1.), nw*.85), clamp(a0.x/2.7 + .5, 0., 1.), w0);
     vA = (.35+.65*aR)*uFade*(1.+push*4.+ring*3.)*mix(1.,.07,uGlow)*mix(1.,1.8,nw);
   }`;
   const fs = `precision mediump float; varying float vC; varying float vA;
@@ -219,8 +220,27 @@
     gl_FragColor = vec4(col*a*vA, a*vA); }`;
   const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
-  const attr = (name, data, size) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); };
+  const bufs = {};
+  const attr = (name, data, size) => { const b = gl.createBuffer(); bufs[name] = b; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, 0, 0); };
   S.forEach((s, i) => attr('a' + i, s, 3)); attr('aRC', RC, 2);
+  // Haut de page : le logo de l'entreprise en particules (échantillonné depuis NextValue.png)
+  const logo = new Image();
+  logo.onload = () => {
+    try {
+      const w = 240, h = Math.round(w * logo.height / logo.width), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const c2 = cv.getContext('2d'); c2.drawImage(logo, 0, 0, w, h);
+      const px = c2.getImageData(0, 0, w, h).data, pts = [];
+      for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++){ if (px[(yy * w + xx) * 4 + 3] > 150) pts.push(xx, yy); }
+      if (pts.length < 200) return;
+      const sc = 2.6 / w;
+      for (let i = 0; i < N; i++){
+        const q = ((Math.random() * pts.length / 2) | 0) * 2;
+        S[0][i*3] = (pts[q] + Math.random() - w / 2) * sc; S[0][i*3+1] = -(pts[q+1] + Math.random() - h / 2) * sc; S[0][i*3+2] = (Math.random() - .5) * .18;
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufs.a0); gl.bufferData(gl.ARRAY_BUFFER, S[0], gl.STATIC_DRAW);
+    } catch (e) { /* image illisible : la spirale reste */ }
+  };
+  logo.src = root + 'assets/img/NextValue.png';
   const U = n => gl.getUniformLocation(pr, n);
   const uT = U('uT'), uNow = U('uNow'), uM = U('uM'), uPix = U('uPix'), uFade = U('uFade'), uAsp = U('uAsp'), uMouse = U('uMouse'), uRot = U('uRot'), uVel = U('uVel'), uGlow = U('uGlow'), uWave = U('uWave');
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
