@@ -571,7 +571,7 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
           <ul id="rList"><li>Prices excl. VAT, no minimum term</li><li>Ad budget in your name</li><li>First call free</li></ul>
           <a href="contact.html" class="btn btn-primary" id="rCta">Get my free audit <span class="arrow">→</span></a>
           <div class="lead" id="lead">
-            <form id="leadForm" name="diagnostic-en" action="https://formsubmit.co/ajax/nextvalue.digital@gmail.com" method="POST" data-netlify="true" netlify-honeypot="_honey">
+            <form id="leadForm" name="diagnostic-en" method="POST" data-mail="https://formsubmit.co/ajax/nextvalue.digital@gmail.com" data-netlify="true" netlify-honeypot="_honey">
 <input type="hidden" name="form-name" value="diagnostic-en">
               <input type="hidden" name="_subject" value="Express diagnostic (EN) - Next Value Digital">
               <input type="hidden" name="_template" value="table">
@@ -656,7 +656,7 @@ window.nvSend = (form) => {
     ? fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
         .then((r) => r.ok).catch(() => false)
     : Promise.resolve(false);
-  const action = form.getAttribute("action") || "";
+  const action = form.getAttribute("data-mail") || form.getAttribute("action") || "";
   const toMail = /formsubmit\.co/.test(action)
     ? fetch(action, { method: "POST", body: fd, headers: { Accept: "application/json" } })
         .then((r) => r.ok ? r.json() : {}).then((j) => j && (j.success === true || j.success === "true")).catch(() => false)

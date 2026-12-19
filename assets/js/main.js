@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ? fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
           .then((r) => r.ok).catch(() => false)
       : Promise.resolve(false);
-    const action = form.getAttribute("action") || "";
+    const action = form.getAttribute("data-mail") || form.getAttribute("action") || "";
     const toMail = /formsubmit\.co/.test(action)
       ? fetch(action, { method: "POST", body: fd, headers: { Accept: "application/json" } })
           .then((r) => r.ok ? r.json() : {}).then((j) => j && (j.success === true || j.success === "true")).catch(() => false)
