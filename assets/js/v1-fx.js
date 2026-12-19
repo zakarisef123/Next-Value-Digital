@@ -80,9 +80,10 @@
   if ('IntersectionObserver' in window){
     const offIO = new IntersectionObserver(es => es.forEach(e => {
       const off = !e.isIntersecting; e.target.classList.toggle('v1-off', off);
+      if (!off && e.target.closest('.is-paused')) return; // mis en pause par le visiteur : on ne relance pas
       e.target.querySelectorAll('svg').forEach(svg => { try { off ? svg.pauseAnimations() : svg.unpauseAnimations(); } catch (_) {} });
     }), {rootMargin: '150px 0px'});
-    document.querySelectorAll('[data-animate], .adv-panel, .laptop-mockup, .twin-orb, .system-visual, .case-visual, .logo-track, .logos-track, .phone-frame').forEach(el => offIO.observe(el));
+    document.querySelectorAll('[data-animate], .adv-panel, .laptop-mockup, .twin-orb, .case-visual, .logo-track, .logos-track, .phone-frame').forEach(el => offIO.observe(el));
   }
 
   /* ---------- Titres qui se décodent ---------- */

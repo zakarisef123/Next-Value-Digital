@@ -97,7 +97,7 @@ a{ transition: color .3s ease; }
 
 /* ---------- Cartes en verre ---------- */
 .card, .price-card, .blog-card, .form-card, .method-item, .founder-card, .sector-card, .proj, .featured-body,
-.offer-card, .pack-card, .compare, .budget-finder, .custom-line, .offer-assurances li, .sys-node, .contact-info-card,
+.offer-card, .pack-card, .compare, .budget-finder, .custom-line, .offer-assurances li, .contact-info-card,
 .faq-item, .case, .quote-card, .stat-band, .orbit-chip{
   background: var(--v1-glass) !important;
   border: 1px solid rgba(169,150,255,.16) !important;
@@ -219,7 +219,13 @@ a{ transition: color .3s ease; }
 .v1-proc .process-step:not(.on) h3{ color: #8F89B0; }
 .v1-proc .process-step:not(.on) p{ color: #6E6890; }
 .v1-proc .process-step.on h3{ transform: translateX(2px); }
-@media (max-width: 900px){ .v1-proc .process-step{ padding-left: 0; } }
+/* empilées (téléphone, tablette) : la pastille à gauche, le texte à droite, la ligne passe entre les deux */
+@media (max-width: 900px){
+  .v1-proc .process-step{ display: grid; grid-template-columns: 54px minmax(0, 1fr); column-gap: 18px; align-items: start; padding-left: 0; }
+  .v1-proc .process-num{ grid-row: 1 / span 2; margin-bottom: 0; }
+  .v1-proc .process-step h3{ grid-column: 2; margin: 13px 0 6px; }
+  .v1-proc .process-step p{ grid-column: 2; }
+}
 @media (prefers-reduced-motion: reduce){ .v1-fill{ animation: none; } .v1-proc .process-step.on .process-num::after{ animation: none; } }
 
 /* ---------- Fluidité au défilement ----------

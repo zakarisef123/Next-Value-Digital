@@ -14,8 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const startVisual = (el) => {
     if (el.dataset.started) return;
     el.dataset.started = "1";
-    const groups = el.querySelectorAll(".sys-pulse, .li-pulse, .sea-tracer, .dash-tracer");
-    const base = { system: 1800, linkedin: 1600, sea: 4300, laptop: 2200 }[el.dataset.animate] || 1500;
+    const groups = el.querySelectorAll(".acq-pulse, .li-pulse, .sea-tracer, .dash-tracer");
+    const base = { acq: 1900, linkedin: 1600, sea: 4300, laptop: 2200 }[el.dataset.animate] || 1500;
     groups.forEach((g, i) => {
       setTimeout(() => {
         g.querySelectorAll("animateMotion, animate").forEach((a) => a.beginElement && a.beginElement());
@@ -44,8 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (entry.isIntersecting) {
               entry.target.classList.add("is-active");
               io.unobserve(entry.target);
-              // About "acquisition system": once the levers are wired in,
-              // start the SMIL pulses travelling to the core, one per lever
+              // once the wires have drawn in, start the SMIL pulses
+              // travelling along them, one after the other
               startVisual(entry.target);
             }
           });
@@ -64,6 +64,95 @@ document.addEventListener("DOMContentLoaded", () => {
       const onVisualScroll = () => { if (!animTick) { animTick = true; requestAnimationFrame(sweepVisuals); } };
       window.addEventListener("scroll", onVisualScroll, { passive: true });
     }
+  }
+
+  // ---------- About: acquisition system — the wires follow the real layout ----------
+  // Lever → website → results → Analytics, then a loop back to the levers.
+  // Measured with offsets (not getBoundingClientRect) so entrance transforms
+  // never skew the ends; redrawn whenever the panel changes size.
+  document.querySelectorAll(".acq-stage").forEach((stage) => {
+    const svg = stage.querySelector(".acq-wires");
+    const grad = svg && svg.querySelector("linearGradient");
+    const wires = Array.from(stage.querySelectorAll(".acq-wire"));
+    const icons = Array.from(stage.querySelectorAll(".acq-ico"));
+    const results = Array.from(stage.querySelectorAll(".acq-res"));
+    const site = stage.querySelector(".acq-site");
+    const ana = stage.querySelector(".acq-analytics");
+    const loop = stage.querySelector(".acq-loop");
+    if (!svg || !grad || !site || !ana || !loop || icons.length !== 4 || results.length !== 3 || wires.length !== 10) return;
+    const box = (el) => {
+      let x = 0, y = 0, n = el;
+      while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      return { l: x, t: y, r: x + el.offsetWidth, b: y + el.offsetHeight, cx: x + el.offsetWidth / 2, cy: y + el.offsetHeight / 2, w: el.offsetWidth };
+    };
+    const f = (v) => Math.round(v * 10) / 10;
+    const curve = (x1, y1, x2, y2) => {
+      const k = (y2 - y1) * 0.55;
+      return `M${f(x1)} ${f(y1)} C${f(x1)} ${f(y1 + k)} ${f(x2)} ${f(y2 - k)} ${f(x2)} ${f(y2)}`;
+    };
+    const draw = () => {
+      const W = stage.clientWidth, H = stage.clientHeight;
+      if (!W || !H) return;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      grad.setAttribute("y2", H);
+      const s = box(site), a = box(ana);
+      icons.forEach((el, i) => {
+        const o = box(el);
+        wires[i].setAttribute("d", curve(o.cx, o.b + 2, s.l + s.w * (0.2 + i * 0.2), s.t));
+      });
+      results.forEach((el, i) => {
+        const o = box(el);
+        wires[4 + i].setAttribute("d", curve(s.l + s.w * (0.3 + i * 0.2), s.b, o.cx, o.t));
+        wires[7 + i].setAttribute("d", `M${f(o.cx)} ${f(o.b)} L${f(o.cx)} ${f(a.t)}`);
+      });
+      // the last leg always runs left, into the levers, even on a narrow phone
+      const last = box(icons[3]), gx = W - 7, r = 10, end = Math.min(last.r + 9, gx - r - 5);
+      loop.setAttribute("d",
+        `M${f(a.r)} ${f(a.cy)} H${f(gx - r)} Q${f(gx)} ${f(a.cy)} ${f(gx)} ${f(a.cy - r)} ` +
+        `V${f(last.cy + r)} Q${f(gx)} ${f(last.cy)} ${f(gx - r)} ${f(last.cy)} H${f(end)}`);
+    };
+    draw();
+    if ("ResizeObserver" in window) new ResizeObserver(draw).observe(stage);
+    window.addEventListener("load", draw);
+  });
+
+  // ---------- Pause / play for the visuals that keep moving ----------
+  // Their loops run for good, so each panel gets a small button to stop them
+  // (WCAG 2.2.2). The label says what a press will do; with reduced motion
+  // nothing loops, so no button is shown.
+  if (!reduceMotion) {
+    const en = (document.documentElement.lang || "fr").toLowerCase().startsWith("en");
+    const words = en ? ["Pause animation", "Play animation"] : ["Mettre en pause l'animation", "Relancer l'animation"];
+    const icons = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>' +
+      '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+    document.querySelectorAll(".adv-panel[data-animate]").forEach((panel) => {
+      const top = panel.querySelector(".adv-top");
+      if (!top) return;
+      let btn = top.querySelector(".nv-pause");
+      if (!btn) {
+        // the drawing stays hidden from screen readers; only the button is exposed
+        if (panel.getAttribute("aria-hidden") === "true") {
+          panel.removeAttribute("aria-hidden");
+          Array.from(panel.children).forEach((c) => { if (c !== top) c.setAttribute("aria-hidden", "true"); });
+          Array.from(top.children).forEach((c) => c.setAttribute("aria-hidden", "true"));
+        }
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nv-pause";
+        btn.innerHTML = icons;
+        top.appendChild(btn);
+      }
+      const label = (paused) => btn.getAttribute(paused ? "data-label-play" : "data-label-pause") || words[paused ? 1 : 0];
+      btn.setAttribute("aria-label", label(false));
+      btn.hidden = false;
+      btn.addEventListener("click", () => {
+        const paused = panel.classList.toggle("is-paused");
+        btn.setAttribute("aria-label", label(paused));
+        panel.querySelectorAll("svg").forEach((s) => {
+          try { if (paused) s.pauseAnimations(); else s.unpauseAnimations(); } catch (_) { /* not an SVG timeline */ }
+        });
+      });
+    });
   }
 
   // ---------- Soft light that follows the cursor on cards ----------
@@ -291,9 +380,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(sel).forEach((el) => parallax.push({ el, speed }));
   addParallax(".laptop-mockup", 0.1);
   addParallax(".twin-orb", 0.12);
-  addParallax(".system-visual", 0.08);
   addParallax(".case-visual", 0.05);
-  addParallax(".featured-visual .article-mock", 0.08);
   const heroCopy = document.querySelector(".hero .hero-grid > div:first-child");
 
   // ---------- Header steps aside while reading, returns on scroll up ----------
