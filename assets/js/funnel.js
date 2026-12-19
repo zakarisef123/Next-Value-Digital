@@ -101,7 +101,7 @@
     t('Recevoir ma proposition', 'Get my proposal'), t('Envoyer ma demande', 'Send my request')];
 
   /* ---------- État (gardé le temps de l'onglet) ---------- */
-  const S = { step: 0, levers: [], goal: '', budget: '', fmt: '' };
+  const S = { step: 0, levers: [], goal: '', budget: '', fmt: '', fp: null };
   try { Object.assign(S, JSON.parse(sessionStorage.getItem(STORE) || '{}')); } catch (e) {}
   const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify({ step: S.step, levers: S.levers, goal: S.goal, budget: S.budget })); } catch (e) {} };
   const valid = (i) => (i === 0 ? S.levers.length > 0 : i === 1 ? !!S.goal : i === 2 ? !!S.budget : true);
@@ -109,6 +109,9 @@
   const label = (list, k) => (list.find((x) => x.k === k) || {}).t || '';
   // format de site choisi sur la page création de site web (one-page, vitrine…), ajouté au nom du levier
   const levName = (k) => LEV[k].t + (k === 'web' && S.fmt ? ' (' + S.fmt + ')' : '');
+  // prix de départ de ce format (data-funnel-price, 0 = sur devis) ; sans format : prix standard d'un site web
+  const webPrice = () => (S.fmt && S.fp != null ? S.fp : LEV.web.p);
+  const webFrom = () => (webPrice() ? FROM + ' ' + eur(webPrice()) : t('sur devis', 'custom quote'));
 
   /* ---------- Estimation ---------- */
   function plan() {
@@ -119,7 +122,8 @@
     const bi = /^[0-3]$/.test(S.budget) ? +S.budget : -1;
     let r;
     if (!monthly.length && web && !S.levers.includes('idk')) {
-      r = { title: LEV.web.t, from: 1, price: LEV.web.p, once: 1, lines: LEV.web.l,
+      const wp = webPrice();
+      r = { title: levName('web'), from: wp ? 1 : 0, quote: !wp, price: wp, once: 1, lines: LEV.web.l,
         notes: [t('Pour attirer des visiteurs dès la mise en ligne : Google Ads dès 300 € HT / mois.', 'To bring in visitors from launch day: Google Ads from €300 / month.')] };
     } else if (!monthly.length) {
       let f = [F.start, F.ess, F.cro, F.full][bi < 0 ? 0 : bi];
@@ -140,10 +144,11 @@
           notes: [t('Tout-en-un : ' + cover.t + ' à ' + eur(cover.p) + ' HT / mois.', 'All-in-one: ' + cover.t + ' at ' + eur(cover.p) + ' / month.')] };
       }
     }
-    if (web && !r.once) r.notes.unshift(t('+ Site web : dès 1 500 € HT, en projet ponctuel.', '+ Website: from €1,500, one-off project.'));
+    if (web && !r.once) r.notes.unshift(t('+ ' + levName('web') + ' : ' + webFrom() + (webPrice() ? ' HT' : '') + ', en projet ponctuel.', '+ ' + levName('web') + ': ' + webFrom() + ', one-off project.'));
     if (bi >= 0 && !r.once && r.price > BUD[bi].max) r.tight = 1;
     if (bi === 3 && S.goal === 'brand' && r.title !== F.pre.t) r.notes.push(t('Marque haut de gamme ? La Formule Prestige (4 800 € HT / mois) ajoute les campagnes multi-marchés et le contenu premium.', 'Premium brand? The Prestige plan (€4,800 / month) adds multi-market campaigns and premium content.'));
-    r.text = r.title + t(' : ', ': ') + (r.from ? FROM + ' ' : '') + eur(r.price) + ' ' + (r.once ? t('HT', 'excl. VAT') : MONTH) + (web && !r.once ? t(' + site web dès 1 500 €', ' + website from €1,500') : '');
+    r.text = r.title + t(' : ', ': ') + (r.quote ? t('sur devis', 'custom quote') : (r.from ? FROM + ' ' : '') + eur(r.price) + ' ' + (r.once ? t('HT', 'excl. VAT') : MONTH)) +
+      (web && !r.once ? t(' + site web ', ' + website ') + (S.fmt ? '(' + S.fmt + ') ' : '') + webFrom() : '');
     return r;
   }
 
@@ -321,14 +326,14 @@
       '<span class="nvf-est-lbl">' + t('Recommandation', 'Recommendation') + '</span>' +
       '<h3>' + esc(r.title) + '</h3>' +
       '<div class="nvf-price">' + (r.from ? '<span class="nvf-pre">' + FROM + '</span>' : '') +
-        '<b class="nvf-num">' + eur(reduce ? r.price : 0) + '</b>' +
-        '<span class="nvf-suf">' + (r.once ? t('HT, projet ponctuel', 'one-off, excl. VAT') : t('HT / mois', '/ month, excl. VAT')) + '</span></div>' +
+        (r.quote ? '<b class="nvf-num is-quote">' + t('Sur devis', 'Custom quote') + '</b>' : '<b class="nvf-num">' + eur(reduce ? r.price : 0) + '</b>') +
+        '<span class="nvf-suf">' + (r.quote ? t('projet ponctuel', 'one-off project') : r.once ? t('HT, projet ponctuel', 'one-off, excl. VAT') : t('HT / mois', '/ month, excl. VAT')) + '</span></div>' +
       '<ul class="nvf-incl">' + r.lines.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
       ((r.tight || r.notes.length) ? '<div class="nvf-notes">' +
         (r.tight ? '<p class="nvf-note nvf-warm">' + t('Votre budget est en dessous de cette estimation : nous vous proposerons de démarrer par le levier le plus rentable, puis d’élargir quand les résultats sont là.', 'Your budget is below this estimate: we will suggest starting with your most profitable lever, then expanding once results come in.') + '</p>' : '') +
         r.notes.map((n) => '<p class="nvf-note">' + esc(n) + '</p>').join('') + '</div>' : '') +
       '<p class="nvf-foot">' + t('Prix HT · Budget publicitaire en plus, réglé directement aux plateformes, à votre nom · Sans engagement, préavis d’un mois', 'Excl. VAT · Ad spend paid directly to the platforms, in your name · No lock-in, one month’s notice') + '</p>';
-    if (!reduce) {
+    if (!reduce && !r.quote) {
       const n = box.querySelector('.nvf-num'), to = r.price, t0 = performance.now();
       const step = (now) => {
         const k = Math.min(1, (now - t0) / 950), e = 1 - Math.pow(1 - k, 4);
@@ -350,7 +355,7 @@
   }
 
   function fill() {
-    const r = S.plan || plan(), p = S.levers.map(levName).join(', ');
+    const r = S.plan || (S.plan = plan()), p = S.levers.map(levName).join(', ');
     const set = (n, v) => { const f = form.elements[n]; if (f) f.value = v; };
     set('projet', p);
     set('objectif', label(GOALS, S.goal));
@@ -441,6 +446,9 @@
   function openFunnel(pre) {
     build();
     if (isOpen) return;
+    // le levier « Site web » affiche le prix du format choisi sur la page création de site web
+    const wt = el.querySelector('.nvf-opt[data-v="web"] .nvf-tag');
+    if (wt) wt.textContent = webFrom();
     if (S.step >= 5) { S.step = 0; S.levers = []; S.goal = ''; S.budget = ''; }
     const add = (pre || []).filter((k) => !S.levers.includes(k));
     if (add.length) {
@@ -506,6 +514,8 @@
     if (!a || (el && el.contains(a))) return;
     e.preventDefault();
     S.fmt = a.getAttribute('data-funnel-format') || '';
+    S.fp = a.hasAttribute('data-funnel-price') ? +a.getAttribute('data-funnel-price') : null;
+    S.plan = null;
     openFunnel(preselect(a));
   }, true);
 

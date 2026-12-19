@@ -67,7 +67,7 @@ dès 400 €/mois
 
 ##### Web Design & Dev
 
-Sites vitrines et e-commerce rapides, accessibles, pensés pour convertir dès la première visite.
+Du one-page à l'e-commerce, des sites rapides, accessibles et pensés pour convertir dès la première visite.
 dès 1 500 €
 
 ##### Analytics & Reporting
@@ -430,6 +430,8 @@ Chaque projet est différent. Voici tous les formats que nous réalisons, du plu
 
 ##### Site one-page (1 page)
 
+Dès 1 500 € HT
+
 Une seule page qui présente tout, de l'accroche au formulaire de contact.
 
 - Idéal pour un lancement, un événement ou un indépendant
@@ -438,13 +440,17 @@ Une seule page qui présente tout, de l'accroche au formulaire de contact.
 
 ##### Landing page (1 page par offre)
 
+Dès 1 500 € HT
+
 Une page dédiée à une seule offre, pensée pour vos campagnes Google Ads et réseaux sociaux.
 
 - Un seul objectif : devis, appel ou réservation
 - Un message aligné sur vos annonces
 - Suivi des conversions dès la mise en ligne
 
-##### Site vitrine (Quelques pages)
+##### Site vitrine (Jusqu'à 5 pages)
+
+Dès 2 500 € HT
 
 L'essentiel pour présenter votre activité et rassurer vos futurs clients.
 
@@ -452,7 +458,9 @@ L'essentiel pour présenter votre activité et rassurer vos futurs clients.
 - Idéal pour les artisans, indépendants et PME
 - Une base solide pour le référencement local
 
-##### Site multipage (Autant de pages que nécessaire)
+##### Site multipage (6 pages et plus)
+
+Dès 3 900 € HT
 
 Une page par service, par ville ou par thème pour apparaître sur un maximum de recherches Google.
 
@@ -462,6 +470,8 @@ Une page par service, par ville ou par thème pour apparaître sur un maximum de
 
 ##### Site e-commerce (Catalogue produits)
 
+Dès 4 900 € HT
+
 Une boutique en ligne pour vendre vos produits, du catalogue au paiement.
 
 - Fiches produits claires et optimisées
@@ -469,6 +479,8 @@ Une boutique en ligne pour vendre vos produits, du catalogue au paiement.
 - Prêt pour vos campagnes Google Shopping
 
 ##### Site sur-mesure (Selon votre projet)
+
+Sur devis
 
 Des fonctionnalités développées pour votre activité, au-delà d'un site classique.
 
@@ -485,20 +497,22 @@ Des fonctionnalités développées pour votre activité, au-delà d'un site clas
 - SEO local et fiche Google Business pour être visible autour de chez vous
 - Maintenance et évolutions pour garder un site à jour après la mise en ligne
 
+Prix de départ hors taxes. Les options sont chiffrées dans votre devis, gratuit et détaillé.
+
 Comparatif
 
 #### Quel format choisir ?
 
 Les grandes différences en un coup d'œil, pour trouver le format qui correspond à votre projet.
 
-| | One-page | Landing page | Site vitrine | Site multipage | E-commerce | Sur-mesure |
+| | One-page Dès 1 500 € | Landing page Dès 1 500 € | Site vitrine Dès 2 500 € | Site multipage Dès 3 900 € | E-commerce Dès 4 900 € | Sur-mesure Sur devis |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pages | 1 page | 1 page par offre | Quelques pages | Autant que nécessaire | Catalogue produits | Selon le projet |
+| Pages | 1 page | 1 page par offre | Jusqu'à 5 pages | 6 pages et plus | Catalogue produits | Selon le projet |
 | Idéal pour | Lancement, événement, indépendant | Campagnes Google Ads et réseaux sociaux | Artisans, indépendants, PME | Plusieurs services ou plusieurs villes | Vendre en ligne | Un besoin spécifique |
 | Objectif | Présenter et convertir | Une seule action | Présenter et rassurer | Capter un maximum de recherches | Vendre | Automatiser, simplifier |
 | Référencement Google | Quelques mots-clés | Surtout via vos campagnes | Recherches locales | Une page par recherche | Fiches produits et Shopping | Selon le projet |
 
-Pas sûr du bon format ? Décrivez votre projet : nous vous conseillons gratuitement lors du premier échange.
+Prix de départ hors taxes. Pas sûr du bon format ? Décrivez votre projet : nous vous conseillons gratuitement lors du premier échange.
 
 Inclus dans chaque site
 
@@ -562,7 +576,7 @@ Questions fréquentes
 
 ##### Combien coûte la création d'un site web ?
 
-La création d'un site web démarre à 1 500 € HT, en projet ponctuel. Le prix final dépend du format (one-page, vitrine, multipage, e-commerce), du nombre de pages et des fonctionnalités : vous recevez un devis gratuit et détaillé après un premier échange.
+La création d'un site web est un projet ponctuel. Nos prix démarrent à 1 500 € HT pour un one-page ou une landing page, 2 500 € HT pour un site vitrine jusqu'à 5 pages, 3 900 € HT pour un site multipage et 4 900 € HT pour un site e-commerce ; un site sur-mesure est chiffré sur devis. Le prix final dépend du nombre de pages, des contenus et des fonctionnalités : vous recevez un devis gratuit et détaillé après un premier échange.
 
 ##### Quelle différence entre un site one-page et un site multipage ?
 
@@ -907,7 +921,7 @@ Campagnes Google Ads créées, gérées et optimisées, du premier test à la mo
 
 Dès 1 500 €
 
-Sites vitrines, sur-mesure ou e-commerce, pensés pour convertir dès la première visite.
+Du one-page au site e-commerce ou sur-mesure, des sites pensés pour convertir dès la première visite.
 
 ##### Réseaux sociaux
 
@@ -1945,7 +1959,7 @@ from €400/month
 
 ##### Web Design & Dev
 
-Fast, accessible showcase and e-commerce sites, built to convert from the very first visit.
+From one-page sites to e-commerce: fast, accessible websites built to convert from the very first visit.
 from €1,500
 
 ##### Analytics & Reporting
@@ -2308,6 +2322,8 @@ Every project is different. Here are all the formats we build, from the simplest
 
 ##### One-page website (1 page)
 
+From €1,500 excl. VAT
+
 A single page that covers everything, from the hook to the contact form.
 
 - Ideal for a launch, an event or a freelancer
@@ -2316,13 +2332,17 @@ A single page that covers everything, from the hook to the contact form.
 
 ##### Landing page (1 page per offer)
 
+From €1,500 excl. VAT
+
 A page dedicated to a single offer, built for your Google Ads and social media campaigns.
 
 - One goal: a quote, a call or a booking
 - A message aligned with your ads
 - Conversion tracking from launch day
 
-##### Showcase website (A few pages)
+##### Showcase website (Up to 5 pages)
+
+From €2,500 excl. VAT
 
 The essentials to present your business and reassure future customers.
 
@@ -2330,7 +2350,9 @@ The essentials to present your business and reassure future customers.
 - Ideal for tradespeople, freelancers and SMEs
 - A solid base for local SEO
 
-##### Multi-page website (As many pages as needed)
+##### Multi-page website (6 pages or more)
+
+From €3,900 excl. VAT
 
 One page per service, city or topic to show up in as many Google searches as possible.
 
@@ -2340,6 +2362,8 @@ One page per service, city or topic to show up in as many Google searches as pos
 
 ##### E-commerce website (Product catalogue)
 
+From €4,900 excl. VAT
+
 An online shop to sell your products, from catalogue to checkout.
 
 - Clear, optimised product pages
@@ -2347,6 +2371,8 @@ An online shop to sell your products, from catalogue to checkout.
 - Ready for your Google Shopping campaigns
 
 ##### Custom website (Depends on your project)
+
+Custom quote
 
 Features built for your business, beyond a standard website.
 
@@ -2363,20 +2389,22 @@ Features built for your business, beyond a standard website.
 - Local SEO and Google Business Profile to be visible near you
 - Maintenance and updates to keep your site current after launch
 
+Starting prices, excl. VAT. Add-ons are priced in your free, detailed quote.
+
 Comparison
 
 #### Which format should you choose?
 
 The key differences at a glance, to find the format that fits your project.
 
-| | One-page | Landing page | Showcase | Multi-page | E-commerce | Custom |
+| | One-page From €1,500 | Landing page From €1,500 | Showcase From €2,500 | Multi-page From €3,900 | E-commerce From €4,900 | Custom Custom quote |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pages | 1 page | 1 page per offer | A few pages | As many as needed | Product catalogue | Depends on the project |
+| Pages | 1 page | 1 page per offer | Up to 5 pages | 6 pages or more | Product catalogue | Depends on the project |
 | Ideal for | Launch, event, freelancer | Google Ads and social campaigns | Tradespeople, freelancers, SMEs | Several services or cities | Selling online | A specific need |
 | Goal | Present and convert | One single action | Present and reassure | Capture as many searches as possible | Sell | Automate, simplify |
 | Google rankings | A few keywords | Mostly via your campaigns | Local searches | One page per search | Product pages and Shopping | Depends on the project |
 
-Not sure which format fits? Describe your project: we will advise you for free on our first call.
+Starting prices, excl. VAT. Not sure which format fits? Describe your project: we will advise you for free on our first call.
 
 Included in every site
 
@@ -2440,7 +2468,7 @@ FAQ
 
 ##### How much does a website cost?
 
-Website design starts at €1,500 excl. VAT, as a one-off project. The final price depends on the format (one-page, showcase, multi-page, e-commerce), the number of pages and the features: you get a free, detailed quote after a first call.
+Website design is a one-off project. Our prices start at €1,500 excl. VAT for a one-page site or a landing page, €2,500 for a showcase site of up to 5 pages, €3,900 for a multi-page site and €4,900 for an e-commerce site; custom builds are quoted individually. The final price depends on the number of pages, the content and the features: you get a free, detailed quote after a first call.
 
 ##### What is the difference between a one-page and a multi-page website?
 
@@ -2783,7 +2811,7 @@ Google Ads campaigns created, managed and optimized, from your first test to sca
 
 From €1,500
 
-Showcase, custom-built or e-commerce sites, built to convert from the very first visit.
+From one-page sites to e-commerce or custom builds, designed to convert from the very first visit.
 
 ##### Social media
 
