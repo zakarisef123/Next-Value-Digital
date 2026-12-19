@@ -19,6 +19,7 @@
   --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none} img{max-width:100%;display:block} button{font:inherit;color:inherit;cursor:pointer}
@@ -100,7 +101,7 @@ header{position:fixed;top:14px;left:0;right:0;z-index:50}
 .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:var(--muted)}
 .scroll-cue::after{content:"";width:1px;height:46px;background:linear-gradient(var(--violet-l),transparent);animation:cue 2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:900px){.hud{display:none}}
+@media (max-width:900px){.hud,.scroll-cue{display:none}}
 
 /* ---------- Sections ---------- */
 section{position:relative;padding:130px 0}
@@ -257,6 +258,55 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:rgba(6,5,12,.9
 @media (max-width:700px){.proto-badge{bottom:auto;top:84px;right:16px}.proto-badge .pb-l{display:none}}
 .hero~section .proto-badge{}
 
+/* ---------- V1+ : ouverture, son, palette, capture ---------- */
+.boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--ink);transition:opacity .9s var(--ease),visibility .9s;cursor:pointer}
+.boot.done{opacity:0;visibility:hidden}
+.boot-in{width:min(360px,80vw);font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--violet-l);text-transform:uppercase}
+.boot-in .row{display:flex;justify-content:space-between;margin-bottom:10px}
+.boot-in .bar{height:2px;background:rgba(169,150,255,.15);overflow:hidden}
+.boot-in .bar i{display:block;height:100%;width:0;background:var(--grad)}
+.boot-in .log{margin-top:14px;min-height:3.6em;color:var(--muted);line-height:1.8;letter-spacing:.1em}
+.boot-in b{color:var(--coral-l);font-weight:500}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;height:42px;min-width:42px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:var(--muted);transition:all .35s var(--ease)}
+.icon-btn:hover{color:var(--text);border-color:rgba(169,150,255,.5)}
+.icon-btn[aria-pressed="true"]{color:#fff;border-color:var(--coral-l);background:rgba(185,83,154,.15)}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-right:6px}
+.eq i{width:2px;height:30%;background:currentColor;border-radius:1px}
+[aria-pressed="true"] .eq i{animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{to{height:100%}}
+@media (max-width:900px){.icon-btn.kbd{display:none}}
+.status.closed i{background:var(--coral);animation:none}
+.palette{position:fixed;inset:0;z-index:150;display:none;place-items:start center;padding-top:14vh;background:rgba(6,5,12,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.palette.open{display:grid;animation:pin .35s var(--ease)}
+@keyframes pin{from{opacity:0}to{opacity:1}}
+.pal{width:min(620px,92vw);border-radius:20px;overflow:hidden;border:1px solid rgba(169,150,255,.3);background:rgba(13,11,24,.96);box-shadow:0 40px 120px -20px rgba(108,76,245,.6);animation:pup .45s var(--ease)}
+@keyframes pup{from{transform:translateY(-14px) scale(.98)}to{transform:none}}
+.pal input{width:100%;padding:20px 22px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:500 1.05rem var(--display);outline:none}
+.pal ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+.pal li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;cursor:pointer;color:#CFC9EB;font-size:.92rem}
+.pal li small{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.pal li.sel{background:rgba(108,76,245,.18);color:#fff}
+.pal .foot-k{display:flex;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--muted)}
+.lead{display:none;margin-top:4px}
+.lead.show{display:block;animation:qIn .6s var(--ease)}
+.lead form{display:grid;gap:10px}
+.lead .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lead input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(6,5,12,.5);color:var(--text);font:inherit;font-size:16px;outline:none;transition:border-color .3s,box-shadow .3s}
+.lead input:focus{border-color:var(--violet-l);box-shadow:0 0 0 3px rgba(108,76,245,.25)}
+.lead input::placeholder{color:#6E6890}
+.lead .btn{justify-content:center;width:100%}
+.lead .fine{font-size:.72rem;color:var(--muted);margin:0}
+.lead-ok{display:none;text-align:center;padding:16px 0}
+.lead-ok.show{display:block;animation:qIn .6s var(--ease)}
+.lead-ok b{display:block;font-family:var(--display);font-size:1.4rem;margin-bottom:6px}
+.alt-link{display:block;text-align:center;font-size:.8rem;color:var(--muted);margin-top:12px}
+.alt-link:hover{color:var(--text)}
+.wave-hint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;color:rgba(169,150,255,.5);text-transform:uppercase;pointer-events:none}
+.hero{cursor:crosshair}
+@media (max-width:900px){.wave-hint{display:none}}
+@media (max-width:620px){.lead .two{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   [data-reveal]{opacity:1;transform:none;filter:none}
@@ -264,6 +314,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:rgba(6,5,12,.9
 </style>
 </head>
 <body>
+<div class="boot" id="boot" aria-hidden="true"><div class="boot-in"><div class="row"><span>Next Value · Système</span><b id="bootPct">0%</b></div><div class="bar"><i id="bootBar"></i></div><div class="log" id="bootLog"></div></div></div>
 <div class="progress" aria-hidden="true"></div>
 <canvas id="stage" aria-hidden="true"></canvas>
 <div class="stage-fallback" aria-hidden="true"></div>
@@ -282,6 +333,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:rgba(6,5,12,.9
         <a href="../tarifs.html">Tarifs</a>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
+        <button class="icon-btn kbd" id="palBtn" aria-label="Ouvrir la recherche rapide" title="Recherche rapide (Ctrl / ⌘ + K)">⌘K</button>
+        <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Activer le son d'ambiance" title="Son d'ambiance"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>SON</button>
         <a href="#diagnostic" class="btn btn-primary btn-sm" data-magnetic>Audit gratuit <span class="arrow">→</span></a>
         <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
       </div>
@@ -294,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:rgba(6,5,12,.9
   <section class="hero" data-shape="0">
     <div class="wrap">
       <div class="hero-inner">
-        <div class="status fade-up"><i></i><span class="mono" style="color:#CFC9EB">Disponible · Réponse sous 24h ouvrées</span></div>
+        <div class="status fade-up" id="status"><i></i><span class="mono" style="color:#CFC9EB" id="statusTxt">Réponse sous 24h ouvrées</span></div>
         <h1>
           <span class="line"><span>Votre potentiel.</span></span>
           <span class="line"><span>Des résultats</span></span>
@@ -316,8 +369,8 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:rgba(6,5,12,.9
         </div>
       </div>
     </div>
-    <div class="hud tr">SYS.NVD // v2027<br>LAT 46.3571 · LON 6.1434<br>DIVONNE ⟷ GENÈVE</div>
-    <div class="hud br">SIGNAL <b id="hudSig">98.4%</b><br>LEVIERS ACTIFS <b>06</b></div>
+    <div class="hud tr">SYS.NVD // v2027<br>LAT 46.3571 · LON 6.1434<br>GENÈVE <b id="hudTime">--:--</b></div>
+    <div class="hud br">CAMPAGNES LANCÉES <b>+120</b><br>LEVIERS ACTIFS <b>06</b><br><span style="opacity:.7">↯ CLIQUEZ : ONDE</span></div>
     <div class="scroll-cue" aria-hidden="true">SCROLL</div>
   </section>
 
@@ -469,7 +522,22 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:rgba(6,5,12,.9
           <div class="price" id="rPrice">Votre formule apparaît ici en temps réel</div>
           <ul id="rList"><li>Prix HT, sans engagement de durée</li><li>Budget publicitaire à votre nom</li><li>Premier échange offert</li></ul>
           <a href="../contact.html" class="btn btn-primary" id="rCta">Obtenir mon audit gratuit <span class="arrow">→</span></a>
+          <div class="lead" id="lead">
+            <form id="leadForm" action="https://formsubmit.co/ajax/nextvalue.digital@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="Diagnostic express - Next Value Digital">
+              <input type="hidden" name="_template" value="table">
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+              <input type="hidden" name="formule" id="fFormule"><input type="hidden" name="objectif" id="fObj"><input type="hidden" name="budget" id="fBudget"><input type="hidden" name="site_web" id="fSite">
+              <div class="two"><input id="lName" name="name" required placeholder="Nom complet" autocomplete="name" aria-label="Nom complet"><input id="lCompany" name="company" placeholder="Entreprise" autocomplete="organization" aria-label="Entreprise"></div>
+              <div class="two"><input id="lEmail" name="email" type="email" required placeholder="Email" autocomplete="email" aria-label="Email"><input id="lPhone" name="phone" type="tel" placeholder="Téléphone (facultatif)" autocomplete="tel" aria-label="Téléphone"></div>
+              <button class="btn btn-primary" type="submit" id="leadSubmit">Recevoir ma proposition sous 24h <span class="arrow">→</span></button>
+              <p class="fine" id="leadErr" role="alert">Sans engagement. Vos réponses au diagnostic sont jointes automatiquement.</p>
+            </form>
+          </div>
+          <div class="lead-ok" id="leadOk"><b>Demande reçue ✓</b><p>Nous revenons vers vous sous 24h ouvrées avec votre proposition.</p></div>
+          <a href="../contact.html" class="alt-link" id="altLink" hidden>ou passer par la page contact →</a>
         </div>
+
       </div>
     </div>
   </section>
@@ -514,6 +582,9 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:rgba(6,5,12,.9
 </footer>
 
 <div class="mobile-cta"><a href="#diagnostic" class="btn btn-primary">Audit gratuit · 30 s →</a></div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Recherche rapide">
+  <div class="pal"><input id="palInput" placeholder="Où voulez-vous aller ?" autocomplete="off" aria-label="Rechercher une page ou une action"><ul id="palList" role="listbox"></ul><div class="foot-k"><span>↑↓ naviguer</span><span>↵ ouvrir</span><span>ÉCHAP fermer</span></div></div>
+</div>
 <div class="proto-badge"><span class="pb-l">PROPOSITION </span>V1 · FUTURISTE · <a href="index.html">versions</a></div>
 
 <script>
@@ -521,7 +592,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;background:rgba(6,5,12,.9
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(pointer:coarse)').matches;
 document.getElementById('yr').textContent = new Date().getFullYear();
-requestAnimationFrame(() => document.body.classList.add('loaded'));
 
 /* ---------- Logos ---------- */
 const logos = ['sos-plomberie','sos-serrurier-sud','lockr','milenia-creations','interpro24','fil-good','drainage-lymphatique','eclat-du-temps','embi','teddy-ets','maison-ferrand','shopta-serrure','artisan-plombier-morbihannais','artisan-serrurier-bordelais','mon-auto-42','thinkgo','secure-lock'];
@@ -602,6 +672,17 @@ const offers = [
   {t:'Formule Croissance', p:'2 100 € HT / mois', l:['SEO complet (technique + contenu)','1 canal publicitaire géré','2 à 4 articles de blog / mois','Reporting bimensuel & point stratégique']},
   {t:'Formule 360°', p:'3 500 € HT / mois', l:['Stratégie pilotée par nos deux fondateurs','Google Ads + Social Ads','SEO avancé + netlinking','Reporting hebdomadaire & accès prioritaire']}
 ];
+const [fFormule,fObj,fBudget,fSite,rCta,lead,altLink,leadForm,leadOk,leadErr,leadSubmit] = ['fFormule','fObj','fBudget','fSite','rCta','lead','altLink','leadForm','leadOk','leadErr','leadSubmit'].map(id => document.getElementById(id));
+const budgetLabel = ['Moins de 500 €','500 € – 1 500 €','1 500 € – 3 500 €','Plus de 3 500 €'];
+const siteLabel = {yes:'Oui, il convertit', old:'Oui, mais daté', no:'Pas encore de site', unsure:'Ne sait pas'};
+let leadShown = false;
+leadForm.addEventListener('submit', e => {
+  e.preventDefault();
+  leadSubmit.disabled = true; leadSubmit.firstChild.textContent = 'Envoi en cours… ';
+  fetch(leadForm.action, {method:'POST', body:new FormData(leadForm), headers:{Accept:'application/json'}})
+    .then(r => { if (!r.ok) throw 0; lead.classList.remove('show'); leadOk.classList.add('show'); altLink.hidden = true; leadForm.reset(); if (window.__wave) window.__wave(.55, 0); sfx.chime(); })
+    .catch(() => { leadSubmit.disabled = false; leadSubmit.firstChild.textContent = 'Réessayer '; leadErr.innerHTML = 'Envoi impossible pour le moment. <a href="../contact.html" style="color:var(--coral-l)">Utilisez la page contact</a> ou appelez le +33 6 51 07 62 71.'; });
+});
 const goalLabel = {leads:'plus de demandes clients', sales:'plus de ventes en ligne', visibility:'une visibilité locale', brand:'une marque forte'};
 function render(){
   const b = answers.budget !== undefined ? +answers.budget : null;
@@ -615,6 +696,11 @@ function render(){
   document.getElementById('rList').innerHTML = [...o.l, ...extra].map(x => `<li>${x}</li>`).join('');
   document.getElementById('rCta').href = '../contact.html?formule=' + encodeURIComponent(o.t);
   res.classList.remove('pulse'); void res.offsetWidth; res.classList.add('pulse');
+  fFormule.value = o.t + ' (' + o.p + ')'; fObj.value = goalLabel[answers.goal] || ''; fBudget.value = budgetLabel[answers.budget] || ''; fSite.value = siteLabel[answers.site] || '';
+  if (answers.goal && answers.budget !== undefined && answers.site && !leadShown){
+    leadShown = true; rCta.hidden = true; lead.classList.add('show'); altLink.hidden = false;
+    if (window.__wave) window.__wave(.55, 0);
+  }
 }
 function go(i){ qi = i; qs.forEach((q,j) => q.classList.toggle('on', j===i)); dots.forEach((d,j) => d.classList.toggle('on', j<=i)); back.hidden = i===0; }
 document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
@@ -628,8 +714,9 @@ back.addEventListener('click', () => go(Math.max(0, qi-1)));
 /* ---------- Scroll loop ---------- */
 const prog = document.querySelector('.progress'), mob = document.querySelector('.mobile-cta');
 const shapeSecs = [...document.querySelectorAll('[data-shape]')];
-let targetShape = 0, fade = 1;
+let targetShape = 0, fade = 1, lastSY = scrollY, scrollVel = 0;
 function onScroll(){
+  scrollVel += (scrollY - lastSY); lastSY = scrollY;
   const h = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${scrollY/h})`;
   mob.classList.toggle('show', scrollY > innerHeight*.8 && scrollY < h - 400);
@@ -641,42 +728,163 @@ function onScroll(){
 }
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-/* ---------- HUD ---------- */
-const sig = document.getElementById('hudSig');
-setInterval(() => sig.textContent = (97 + Math.random()*2.8).toFixed(1)+'%', 1400);
+/* ---------- Horaires réels (Genève) ---------- */
+const hudTime = document.getElementById('hudTime'), statusEl = document.getElementById('status'), statusTxt = document.getElementById('statusTxt');
+function clock(){
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(p => [p.type, p.value]));
+  const h = +parts.hour, wd = parts.weekday, workday = !['Sat','Sun'].includes(wd);
+  hudTime.textContent = parts.hour + ':' + parts.minute;
+  const open = workday && h >= 9 && h < 18;
+  statusEl.classList.toggle('closed', !open);
+  let next = 'demain dès 9h';
+  if (wd === 'Fri' && h >= 18 || wd === 'Sat' || wd === 'Sun') next = 'lundi dès 9h';
+  if (workday && h < 9) next = "aujourd'hui dès 9h";
+  statusTxt.textContent = open ? "Bureau ouvert · réponse aujourd'hui" : 'Bureau fermé · réponse ' + next;
+}
+clock(); setInterval(clock, 30000);
 
-/* ---------- WebGL particle field ---------- */
+/* ---------- Titres qui se « décodent » ---------- */
+const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$<>/';
+function decode(el){
+  if (reduce || el.dataset.decoded) return; el.dataset.decoded = 1;
+  el.setAttribute('aria-label', el.textContent.trim());
+  const nodes = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) if (w.currentNode.textContent.trim()) nodes.push({n:w.currentNode, t:w.currentNode.textContent});
+  const total = nodes.reduce((a,x) => a + x.t.length, 0), t0 = performance.now(), dur = 900;
+  (function f(now){
+    const k = Math.min(1, (now - t0) / dur); let idx = 0;
+    nodes.forEach(x => { x.n.textContent = [...x.t].map(c => { const r = (idx++) / total; return (c === ' ' || r < k) ? c : glyphs[(Math.random()*glyphs.length)|0]; }).join(''); });
+    if (k < 1) requestAnimationFrame(f); else nodes.forEach(x => x.n.textContent = x.t);
+  })(t0);
+}
+const dio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ decode(e.target); dio.unobserve(e.target); } }), {threshold:.5});
+document.querySelectorAll('.sec-head h2').forEach(h => dio.observe(h));
+
+/* ---------- Son d'ambiance (WebAudio, coupé par défaut) ---------- */
+const sfx = (() => {
+  let ctx, master, on = false;
+  function init(){
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380; lp.Q.value = 5; lp.connect(master);
+    [[55,'sawtooth',.035,-6],[82.4,'sawtooth',.03,6],[110,'sine',.1,0],[164.8,'sine',.04,3]].forEach(([f,type,v,d]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; o.detune.value = d; g.gain.value = v; o.connect(g).connect(lp); o.start();
+    });
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .06; lg.gain.value = 220; lfo.connect(lg).connect(lp.frequency); lfo.start();
+  }
+  function tone(freq, dur, vol, type='sine', to){
+    if (!on) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + .05);
+  }
+  return {
+    toggle(){ if (!ctx) init(); on = !on; if (ctx.state === 'suspended') ctx.resume(); master.gain.setTargetAtTime(on ? .55 : 0, ctx.currentTime, .5); return on; },
+    hover(){ tone(1400, .05, .025, 'sine', 1900); },
+    select(){ tone(660, .12, .05, 'triangle', 990); },
+    wave(){ tone(90, .9, .12, 'sine', 40); tone(520, .5, .03, 'triangle', 180); },
+    chime(){ [523, 659, 784].forEach((f,i) => setTimeout(() => tone(f, .6, .05, 'sine'), i*110)); }
+  };
+})();
+const soundBtn = document.getElementById('soundBtn');
+soundBtn.addEventListener('click', () => { const on = sfx.toggle(); soundBtn.setAttribute('aria-pressed', on); soundBtn.setAttribute('aria-label', on ? "Couper le son d'ambiance" : "Activer le son d'ambiance"); });
+document.querySelectorAll('a.btn, .holo, .opt, .mc-tabs button, .nav-links a').forEach(el => el.addEventListener('pointerenter', () => sfx.hover()));
+document.querySelectorAll('.opt, .mc-tabs button').forEach(el => el.addEventListener('click', () => sfx.select()));
+
+/* ---------- Palette de commandes (Ctrl / ⌘ + K) ---------- */
+const pal = document.getElementById('palette'), palInput = document.getElementById('palInput'), palList = document.getElementById('palList');
+const cmds = [
+  {t:'Lancer le diagnostic express', k:'30 s', go:'#diagnostic'},
+  {t:'Obtenir un audit gratuit', k:'contact', go:'../contact.html'},
+  {t:'Voir nos 6 leviers', k:'services', go:'#leviers'},
+  {t:'Comment se passe un accompagnement', k:'méthode', go:'#parcours'},
+  {t:'Voir les partenaires', k:'portfolio', go:'#partenaires'},
+  {t:'Tarifs détaillés', k:'dès 300 €', go:'../tarifs.html'},
+  {t:'Appeler : +33 6 51 07 62 71', k:'téléphone', go:'tel:+33651076271'},
+  {t:'Écrire : nextvalue.digital@gmail.com', k:'email', go:'mailto:nextvalue.digital@gmail.com'},
+  {t:'Lire le blog', k:'conseils', go:'../blog.html'},
+  {t:'English version', k:'EN', go:'../en/index.html'},
+  {t:"Activer / couper le son d'ambiance", k:'son', fn:() => soundBtn.click()}
+];
+let palSel = 0, palItems = cmds, palLast = null;
+function palRender(){
+  const q = palInput.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  palItems = cmds.filter(c => (c.t + ' ' + c.k).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q));
+  palSel = Math.min(palSel, Math.max(0, palItems.length-1));
+  palList.innerHTML = palItems.length ? palItems.map((c,i) => `<li role="option" aria-selected="${i===palSel}" class="${i===palSel?'sel':''}" data-i="${i}"><span>${c.t}</span><small>${c.k}</small></li>`).join('') : '<li>Aucun résultat</li>';
+}
+function palOpen(){ palLast = document.activeElement; pal.classList.add('open'); palInput.value = ''; palSel = 0; palRender(); palInput.focus(); sfx.select(); }
+function palClose(){ pal.classList.remove('open'); if (palLast) palLast.focus(); }
+function palRun(c){ if (!c) return; palClose(); if (c.fn) return c.fn(); if (c.go.startsWith('#')) document.querySelector(c.go).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); else location.href = c.go; }
+const palBtn = document.getElementById('palBtn'); palBtn.addEventListener('click', palOpen);
+if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) palBtn.textContent = 'CTRL K';
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); pal.classList.contains('open') ? palClose() : palOpen(); }
+  else if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !pal.classList.contains('open')){ e.preventDefault(); palOpen(); }
+  else if (pal.classList.contains('open')){
+    if (e.key === 'Escape') palClose();
+    else if (e.key === 'ArrowDown'){ e.preventDefault(); palSel = (palSel+1) % Math.max(1,palItems.length); palRender(); sfx.hover(); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); palSel = (palSel-1+palItems.length) % Math.max(1,palItems.length); palRender(); sfx.hover(); }
+    else if (e.key === 'Enter'){ e.preventDefault(); palRun(palItems[palSel]); }
+  }
+});
+palInput.addEventListener('input', () => { palSel = 0; palRender(); });
+palList.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) palRun(palItems[+li.dataset.i]); });
+pal.addEventListener('click', e => { if (e.target === pal) palClose(); });
+
+/* ---------- Séquence d'ouverture ---------- */
+const boot = document.getElementById('boot'), bootBar = document.getElementById('bootBar'), bootPct = document.getElementById('bootPct'), bootLog = document.getElementById('bootLog');
+let introStart = null;
+function finishBoot(){
+  boot.classList.add('done'); document.body.classList.add('loaded'); introStart = performance.now();
+  try { sessionStorage.setItem('nvBoot', '1'); } catch(e){}
+}
+let seen = false; try { seen = sessionStorage.getItem('nvBoot') === '1'; } catch(e){}
+if (reduce || seen){ boot.style.display = 'none'; document.body.classList.add('loaded'); introStart = performance.now() - (reduce ? 1e5 : 0); }
+else {
+  const lines = ['Connexion aux leviers d\u2019acquisition', 'Synchronisation SEO · Ads · Social', 'Calibrage de la donnée', 'Assemblage du logo'];
+  const t0 = performance.now(), dur = 1500;
+  (function b(now){
+    const k = Math.min(1, (now - t0) / dur), pct = Math.round(k*100);
+    bootBar.style.width = pct + '%'; bootPct.textContent = pct + '%';
+    bootLog.innerHTML = lines.slice(0, Math.min(lines.length, Math.floor(k*lines.length)+1)).slice(-2).map(l => '› ' + l).join('<br>');
+    if (k < 1) requestAnimationFrame(b); else setTimeout(finishBoot, 180);
+  })(t0);
+  boot.addEventListener('click', finishBoot);
+}
+
+/* ---------- WebGL : particules (logo → sphère → nœud → vague) ---------- */
 const canvas = document.getElementById('stage');
 const gl = canvas.getContext('webgl', {antialias:false, alpha:true, premultipliedAlpha:false});
+let wave = {x:0, y:0, t:-100};
 if (!gl){ document.documentElement.classList.add('no-gl'); }
 else {
-  const N = isTouch ? 7000 : 16000;
+  const N = isTouch ? 8000 : 18000;
   const S = [new Float32Array(N*3), new Float32Array(N*3), new Float32Array(N*3), new Float32Array(N*3)];
-  const R = new Float32Array(N), C = new Float32Array(N);
+  const R = new Float32Array(N), C = new Float32Array(N), SC = new Float32Array(N*3);
   const TAU = Math.PI*2, golden = Math.PI*(3-Math.sqrt(5));
   for (let i=0;i<N;i++){
     const r = Math.random(); R[i] = r;
-    // 0 — triskel (three arms of a spiral, like the logo)
+    // 0 — triskel provisoire (remplacé par le vrai logo dès qu'il est chargé)
     const arm = i%3, t = Math.pow(Math.random(), .8), ang = arm*TAU/3 + t*4.6, rad = .12 + t*1.45, th = (1-t)*.18+.05;
-    S[0][i*3]   = Math.cos(ang)*rad + (Math.random()-.5)*th;
-    S[0][i*3+1] = Math.sin(ang)*rad + (Math.random()-.5)*th;
-    S[0][i*3+2] = (Math.random()-.5)*th*1.6 + Math.sin(t*6)*.12;
+    S[0][i*3] = Math.cos(ang)*rad + (Math.random()-.5)*th; S[0][i*3+1] = Math.sin(ang)*rad + (Math.random()-.5)*th; S[0][i*3+2] = (Math.random()-.5)*th*1.6;
     C[i] = (arm/3 + t*.55) % 1;
-    // 1 — sphere (fibonacci shell)
+    // 1 — sphère
     const y = 1 - (i/(N-1))*2, rr = Math.sqrt(1-y*y), phi = i*golden, sr = 1.35 + (Math.random()-.5)*.06;
     S[1][i*3] = Math.cos(phi)*rr*sr; S[1][i*3+1] = y*sr; S[1][i*3+2] = Math.sin(phi)*rr*sr;
-    // 2 — torus knot (2,3)
-    const u = (i/N)*TAU, p = 2, q = 3, tr = .55*(2+Math.cos(q*u)), jit = .07;
-    S[2][i*3] = tr*Math.cos(p*u)*.62 + (Math.random()-.5)*jit*2;
-    S[2][i*3+1] = tr*Math.sin(p*u)*.62 + (Math.random()-.5)*jit*2;
-    S[2][i*3+2] = -.55*Math.sin(q*u) + (Math.random()-.5)*jit*2;
-    // 3 — data wave plane
+    // 2 — nœud torique (2,3)
+    const u = (i/N)*TAU, tr = .55*(2+Math.cos(3*u)), jit = .07;
+    S[2][i*3] = tr*Math.cos(2*u)*.62 + (Math.random()-.5)*jit*2; S[2][i*3+1] = tr*Math.sin(2*u)*.62 + (Math.random()-.5)*jit*2; S[2][i*3+2] = -.55*Math.sin(3*u) + (Math.random()-.5)*jit*2;
+    // 3 — vague de données
     const gx = (i % 160)/159, gz = Math.floor(i/160)/(N/160);
     S[3][i*3] = (gx-.5)*5.2; S[3][i*3+1] = -.6; S[3][i*3+2] = (gz-.5)*3.4;
+    // position de départ de l'intro : explosion autour de la caméra
+    const a1 = Math.random()*TAU, a2 = Math.acos(2*Math.random()-1), d = 3 + Math.random()*5;
+    SC[i*3] = Math.sin(a2)*Math.cos(a1)*d; SC[i*3+1] = Math.sin(a2)*Math.sin(a1)*d; SC[i*3+2] = Math.cos(a2)*d*.6 + 1.5;
   }
   const vs = `
-  attribute vec3 a0,a1,a2,a3; attribute float aR, aC;
-  uniform float uT,uM,uPix,uFade,uAsp; uniform vec2 uMouse; uniform vec2 uRot;
+  attribute vec3 a0,a1,a2,a3,aSc; attribute float aR, aC;
+  uniform float uT,uNow,uM,uPix,uFade,uAsp,uIntro,uVel,uGlow; uniform vec2 uMouse; uniform vec2 uRot; uniform vec3 uWave;
   varying float vC; varying float vA;
   vec3 shapeAt(float k){ if(k<.5) return a0; if(k<1.5) return a1; if(k<2.5) return a2; return a3; }
   void main(){
@@ -685,54 +893,94 @@ else {
     vec3 p = mix(shapeAt(i), shapeAt(min(i+1.,3.)), f);
     float w3 = clamp(m-2.,0.,1.);
     p.y += w3*(sin(p.x*1.8+uT*1.2)*.22 + cos(p.z*2.2+uT*.9)*.16);
-    p += .045*vec3(sin(uT*.7+p.y*3.+aR*6.28), cos(uT*.6+p.z*3.+aR*3.), sin(uT*.5+p.x*3.));
+    float w0 = 1.-clamp(m,0.,1.);
+    p += (.045 - w0*.03)*vec3(sin(uT*.7+p.y*3.+aR*6.28), cos(uT*.6+p.z*3.+aR*3.), sin(uT*.5+p.x*3.));
+    float ii = clamp(uIntro*1.5 - aR*.5, 0., 1.); ii = 1.-pow(1.-ii,3.);
+    p = mix(aSc, p, ii);
+    p.z += uVel*(aR-.5)*3.2; p.y -= uVel*aR*.35;
     float cy = cos(uRot.x), sy = sin(uRot.x); p = vec3(cy*p.x+sy*p.z, p.y, -sy*p.x+cy*p.z);
     float cx = cos(uRot.y), sx = sin(uRot.y); p = vec3(p.x, cx*p.y-sx*p.z, sx*p.y+cx*p.z);
-    p.x += mix(.95, 0., w3) * step(0., uAsp-1.1);
+    p.x += (mix(.95, 0., w3) + w0*.8) * step(0., uAsp-1.1);
+    p.y += w0*.08*step(0., uAsp-1.1);
     vec3 cam = p - vec3(0.,0.,4.2);
-    float fl = 1.6;
-    vec4 pos = vec4(cam.x*fl/uAsp, cam.y*fl, 0., -cam.z);
+    vec4 pos = vec4(cam.x*1.6/uAsp, cam.y*1.6, 0., max(.3,-cam.z));
     vec2 ndc = pos.xy/pos.w; vec2 d = (ndc-uMouse)*vec2(uAsp,1.); float dl = length(d);
     float push = smoothstep(.38,.0,dl)*.16; ndc += normalize(d+1e-4)*push/vec2(uAsp,1.);
-    pos.xy = ndc*pos.w; pos.z = (-cam.z-4.2)/10.*pos.w;
+    vec2 wd = (ndc-uWave.xy)*vec2(uAsp,1.); float age = uNow-uWave.z; float wl = length(wd);
+    float ring = exp(-pow((wl-age*1.3)*7.,2.)) * exp(-age*1.2) * step(0.,age);
+    ndc += normalize(wd+1e-4)*ring*.09/vec2(uAsp,1.);
+    pos.xy = ndc*pos.w; pos.z = (pos.w-4.2)/10.*pos.w;
     gl_Position = pos;
-    gl_PointSize = uPix*(1.2+aR*2.2)*(4.2/pos.w);
-    vC = aC; vA = (.35+.65*aR)*uFade*(1.+push*4.);
+    gl_PointSize = uPix*(1.2+aR*2.2)*(4.2/pos.w)*(1.+abs(uVel)*.6)*mix(1.,3.4,uGlow);
+    vC = aC; vA = (.35+.65*aR)*uFade*(1.+push*4.+ring*3.)*mix(1.,.07,uGlow)*(.4+.6*ii);
   }`;
   const fs = `precision mediump float; varying float vC; varying float vA;
   void main(){ vec2 c = gl_PointCoord-.5; float d = length(c); float a = smoothstep(.5,.0,d);
     vec3 v = vec3(.424,.298,.961), m = vec3(.725,.325,.604), o = vec3(.941,.678,.549);
     vec3 col = vC<.5 ? mix(v,m,vC*2.) : mix(m,o,(vC-.5)*2.);
     gl_FragColor = vec4(col*a*vA, a*vA); }`;
-  function sh(t,s){ const o = gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; }
+  function sh(t,src){ const o = gl.createShader(t); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; }
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr); gl.useProgram(pr);
-  function attr(name, data, size){ const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW); const l = gl.getAttribLocation(pr,name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0); }
-  S.forEach((s,i) => attr('a'+i, s, 3)); attr('aR', R, 1); attr('aC', C, 1);
+  const bufs = {};
+  function attr(name, data, size){ const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW); const l = gl.getAttribLocation(pr,name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0); bufs[name] = b; }
+  S.forEach((s,i) => attr('a'+i, s, 3)); attr('aSc', SC, 3); attr('aR', R, 1); attr('aC', C, 1);
+
+  // Le vrai logo : on échantillonne les pixels visibles de NextValue.png
+  const logo = new Image();
+  logo.onload = () => {
+    try {
+      const w = 240, h = Math.round(w*logo.height/logo.width), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx2 = cv.getContext('2d'); cx2.drawImage(logo, 0, 0, w, h);
+      const px = cx2.getImageData(0,0,w,h).data, pts = [];
+      for (let yy=0; yy<h; yy++) for (let xx=0; xx<w; xx++){ const k = (yy*w+xx)*4; if (px[k+3] > 150) pts.push(xx, yy); }
+      if (pts.length < 200) return;
+      const sc = 2.45/w, L = new Float32Array(N*3);
+      for (let i=0;i<N;i++){
+        const q = ((Math.random()*pts.length/2)|0)*2, x = pts[q] + Math.random(), y = pts[q+1] + Math.random();
+        L[i*3] = (x - w/2)*sc; L[i*3+1] = -(y - h/2)*sc; L[i*3+2] = (Math.random()-.5)*.22;
+        C[i] = Math.min(1, Math.max(0, x/w*1.05 - .02));
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufs.a0); gl.bufferData(gl.ARRAY_BUFFER, L, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufs.aC); gl.bufferData(gl.ARRAY_BUFFER, C, gl.STATIC_DRAW);
+    } catch(e){ /* image non lisible : on garde le triskel */ }
+  };
+  logo.src = '../assets/img/NextValue.png';
+
   const U = n => gl.getUniformLocation(pr,n);
-  const uT=U('uT'), uM=U('uM'), uPix=U('uPix'), uFade=U('uFade'), uAsp=U('uAsp'), uMouse=U('uMouse'), uRot=U('uRot');
+  const uT=U('uT'), uNow=U('uNow'), uM=U('uM'), uPix=U('uPix'), uFade=U('uFade'), uAsp=U('uAsp'), uMouse=U('uMouse'), uRot=U('uRot'), uIntro=U('uIntro'), uVel=U('uVel'), uGlow=U('uGlow'), uWave=U('uWave');
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0,0,0,0);
   let dpr = 1;
   function resize(){ dpr = Math.min(devicePixelRatio||1, 1.75); canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr; gl.viewport(0,0,canvas.width,canvas.height); }
   addEventListener('resize', resize); resize();
-  let morph = 0, fd = 1, rx = 0, ry = 0, sm = {x:0,y:0}, running = true;
+  let morph = 0, fd = 1, rx = 0, ry = 0, sm = {x:0,y:0}, vel = 0, running = true;
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(loop); });
   const t0 = performance.now();
+  window.__wave = (x, y) => { wave = {x, y, t:(performance.now()-t0)/1000}; sfx.wave(); };
+  document.querySelector('.hero').addEventListener('click', e => {
+    if (e.target.closest('a,button')) return;
+    window.__wave((e.clientX/innerWidth)*2-1, -((e.clientY/innerHeight)*2-1));
+  });
   function loop(now){
     if (!running) return;
     const t = (now - t0)/1000;
     morph += (targetShape - morph) * .035; fd += (fade - fd) * .05;
     sm.x += (mouseN.x - sm.x)*.08; sm.y += (mouseN.y - sm.y)*.08;
-    rx = (reduce ? 0 : t*.12) + sm.x*.35; ry = -sm.y*.25 + Math.sin(t*.2)*.08;
+    vel += (Math.max(-1, Math.min(1, scrollVel/60)) - vel) * .12; scrollVel *= .8;
+    const intro = introStart === null ? 0 : Math.min(1, (now - introStart)/2400);
+    rx = (reduce ? 0 : t*.1) * (morph < .5 ? .25 : 1) + sm.x*.35 + (morph < .5 ? Math.sin(t*.4)*.25 : 0);
+    ry = -sm.y*.25 + Math.sin(t*.2)*.08;
     cx += (mx - cx)*.18; cy += (my - cy)*.18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(uT, reduce ? 0 : t); gl.uniform1f(uM, morph); gl.uniform1f(uPix, 1.3*dpr); gl.uniform1f(uFade, fd);
+    gl.uniform1f(uT, reduce ? 0 : t); gl.uniform1f(uNow, t); gl.uniform1f(uM, morph); gl.uniform1f(uPix, 1.3*dpr); gl.uniform1f(uFade, fd);
     gl.uniform1f(uAsp, innerWidth/innerHeight); gl.uniform2f(uMouse, sm.x, sm.y); gl.uniform2f(uRot, rx, ry);
-    gl.drawArrays(gl.POINTS, 0, N);
+    gl.uniform1f(uIntro, intro); gl.uniform1f(uVel, reduce ? 0 : vel); gl.uniform3f(uWave, wave.x, wave.y, wave.t);
+    gl.uniform1f(uGlow, 0); gl.drawArrays(gl.POINTS, 0, N);
+    if (!isTouch){ gl.uniform1f(uGlow, 1); gl.drawArrays(gl.POINTS, 0, N); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 }
-if (!gl){ (function c(){ cx += (mx-cx)*.18; cy += (my-cy)*.18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(c); })(); }
+if (!gl){ window.__wave = () => sfx.wave(); (function c(){ cx += (mx-cx)*.18; cy += (my-cy)*.18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(c); })(); }
 })();
 </script>
 </body>
