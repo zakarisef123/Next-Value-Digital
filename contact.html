@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="assets/css/animations.css?v=f2">
 <link rel="stylesheet" href="assets/css/finitions.css?v=f2">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*#*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="assets/css/v1.css?v=v1c">
+<link rel="stylesheet" href="assets/css/v1.css?v=v1e">
 </head>
 <body>
 
@@ -93,7 +93,8 @@
       <div class="form-card" data-reveal>
         <div id="form-success" class="form-success">Merci pour votre message ! Notre équipe vous répondra sous 24h ouvrées.</div>
         <p data-form-error class="form-note" style="color:#C25A3D;">Une erreur est survenue lors de l'envoi. Merci de réessayer ou de nous écrire directement à <a href="mailto:nextvalue.digital@gmail.com">nextvalue.digital@gmail.com</a>.</p>
-        <form id="contact-form" data-fake-submit="#form-success" action="https://formsubmit.co/ajax/nextvalue.digital@gmail.com" method="POST">
+        <form id="contact-form" name="contact" data-fake-submit="#form-success" action="https://formsubmit.co/ajax/nextvalue.digital@gmail.com" method="POST" data-netlify="true" netlify-honeypot="_honey">
+<input type="hidden" name="form-name" value="contact">
           <input type="hidden" name="_subject" value="Nouvelle demande - Next Value Digital">
           <input type="hidden" name="_template" value="table">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -249,8 +250,8 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=f2"></script>
+<script src="assets/js/main.js?v=v1e"></script>
 <script src="assets/js/animations.js?v=f2"></script>
-<script src="assets/js/v1-fx.js?v=v1d" defer></script>
+<script src="assets/js/v1-fx.js?v=v1e" defer></script>
 </body>
 </html>

@@ -186,41 +186,42 @@ document.addEventListener("DOMContentLoaded", () => {
     el.textContent = new Date().getFullYear();
   });
 
-  // Static-site friendly submit: sends via FormSubmit when an action is set,
-  // then shows the same inline confirmation without leaving the page.
+  // Envoi d'un formulaire : Netlify Forms (enregistré dans le tableau de bord Netlify)
+  // + FormSubmit en parallèle pour l'e-mail. Réussi si l'un des deux confirme vraiment.
+  window.nvSend = (form) => {
+    const fd = new FormData(form);
+    const toNetlify = form.getAttribute("name")
+      ? fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
+          .then((r) => r.ok).catch(() => false)
+      : Promise.resolve(false);
+    const action = form.getAttribute("action") || "";
+    const toMail = /formsubmit\.co/.test(action)
+      ? fetch(action, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+          .then((r) => r.ok ? r.json() : {}).then((j) => j && (j.success === true || j.success === "true")).catch(() => false)
+      : Promise.resolve(false);
+    return Promise.all([toNetlify, toMail]).then(([a, b]) => a || b);
+  };
+
   document.querySelectorAll("form[data-fake-submit]").forEach((form) => {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const successId = form.getAttribute("data-fake-submit");
       const success = successId ? document.querySelector(successId) : null;
-      const errorEl = form.querySelector("[data-form-error]");
+      const errorEl = form.querySelector("[data-form-error]") || (form.parentElement && form.parentElement.querySelector("[data-form-error]"));
       const submitBtn = form.querySelector('button[type="submit"]');
-      const showSuccess = () => {
-        if (success) {
-          success.classList.add("show");
-          success.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (submitBtn) submitBtn.disabled = true;
+      if (errorEl) errorEl.classList.remove("show");
+      if (success) success.classList.remove("show");
+      window.nvSend(form).then((ok) => {
+        if (submitBtn) submitBtn.disabled = false;
+        if (ok) {
+          if (success) { success.classList.add("show"); success.scrollIntoView({ behavior: "smooth", block: "center" }); }
+          form.reset();
+        } else if (errorEl) {
+          errorEl.classList.add("show");
+          errorEl.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        form.reset();
-        if (submitBtn) submitBtn.disabled = false;
-      };
-      const showError = () => {
-        if (errorEl) errorEl.classList.add("show");
-        if (submitBtn) submitBtn.disabled = false;
-      };
-      const endpoint = form.getAttribute("action");
-      if (endpoint) {
-        if (submitBtn) submitBtn.disabled = true;
-        if (errorEl) errorEl.classList.remove("show");
-        fetch(endpoint, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" },
-        })
-          .then((res) => (res.ok ? showSuccess() : showError()))
-          .catch(showError);
-      } else {
-        showSuccess();
-      }
+      });
     });
   });
 });

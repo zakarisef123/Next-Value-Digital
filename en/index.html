@@ -102,7 +102,7 @@ header{position:fixed;top:14px;left:0;right:0;z-index:50}
 /* ---------- Hero ---------- */
 .hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 80px;position:relative}
 .hero-inner{max-width:760px}
-.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(10,8,20,.5);backdrop-filter:blur(10px);margin-bottom:28px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(10,8,20,.5);;margin-bottom:28px}
 .status i{width:8px;height:8px;border-radius:50%;background:#5EE6A8;box-shadow:0 0 0 0 rgba(94,230,168,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(94,230,168,0)}100%{box-shadow:0 0 0 0 rgba(94,230,168,0)}}
 .hero h1{font-size:clamp(2.8rem,7.4vw,6.4rem);font-weight:600;letter-spacing:-.045em;line-height:.95}
@@ -137,7 +137,7 @@ section{position:relative;padding:130px 0}
 .sec-head h2{font-size:clamp(2rem,4.4vw,3.6rem);font-weight:600}
 .sec-head .mono{display:inline-flex;gap:10px;align-items:center;margin-bottom:18px}
 .sec-head .mono::before{content:"";width:22px;height:1px;background:var(--violet-l)}
-.panel{background:linear-gradient(180deg,rgba(21,18,38,.72),rgba(13,11,24,.72));border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.panel{background:linear-gradient(180deg,rgba(21,18,38,.9),rgba(13,11,24,.9));border:1px solid var(--line);border-radius:24px}
 .veil{background:linear-gradient(180deg,transparent,rgba(6,5,12,.86) 18%,rgba(6,5,12,.86) 82%,transparent)}
 
 [data-reveal]{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
@@ -571,7 +571,8 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
           <ul id="rList"><li>Prices excl. VAT, no minimum term</li><li>Ad budget in your name</li><li>First call free</li></ul>
           <a href="contact.html" class="btn btn-primary" id="rCta">Get my free audit <span class="arrow">→</span></a>
           <div class="lead" id="lead">
-            <form id="leadForm" action="https://formsubmit.co/ajax/nextvalue.digital@gmail.com" method="POST">
+            <form id="leadForm" name="diagnostic-en" action="https://formsubmit.co/ajax/nextvalue.digital@gmail.com" method="POST" data-netlify="true" netlify-honeypot="_honey">
+<input type="hidden" name="form-name" value="diagnostic-en">
               <input type="hidden" name="_subject" value="Express diagnostic (EN) - Next Value Digital">
               <input type="hidden" name="_template" value="table">
               <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -646,6 +647,23 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
 </div>
 
 <script>
+
+// Envoi d'un formulaire : Netlify Forms (enregistré dans le tableau de bord Netlify)
+// + FormSubmit en parallèle pour l'e-mail. Réussi si l'un des deux confirme vraiment.
+window.nvSend = (form) => {
+  const fd = new FormData(form);
+  const toNetlify = form.getAttribute("name")
+    ? fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
+        .then((r) => r.ok).catch(() => false)
+    : Promise.resolve(false);
+  const action = form.getAttribute("action") || "";
+  const toMail = /formsubmit\.co/.test(action)
+    ? fetch(action, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+        .then((r) => r.ok ? r.json() : {}).then((j) => j && (j.success === true || j.success === "true")).catch(() => false)
+    : Promise.resolve(false);
+  return Promise.all([toNetlify, toMail]).then(([a, b]) => a || b);
+};
+
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(pointer:coarse)').matches;
@@ -737,8 +755,8 @@ let leadShown = false;
 leadForm.addEventListener('submit', e => {
   e.preventDefault();
   leadSubmit.disabled = true; leadSubmit.firstChild.textContent = 'Sending… ';
-  fetch(leadForm.action, {method:'POST', body:new FormData(leadForm), headers:{Accept:'application/json'}})
-    .then(r => { if (!r.ok) throw 0; lead.classList.remove('show'); leadOk.classList.add('show'); altLink.hidden = true; leadForm.reset(); if (window.__wave) window.__wave(.55, 0); sfx.chime(); })
+  nvSend(leadForm)
+    .then(ok => { if (!ok) throw 0; lead.classList.remove('show'); leadOk.classList.add('show'); altLink.hidden = true; leadForm.reset(); if (window.__wave) window.__wave(.55, 0); sfx.chime(); })
     .catch(() => { leadSubmit.disabled = false; leadSubmit.firstChild.textContent = 'Try again '; leadErr.innerHTML = 'Sending is not possible right now. <a href="contact.html" style="color:var(--coral-l)">Use the contact page</a> or call +33 6 51 07 62 71.'; });
 });
 const goalLabel = {leads:'more customer enquiries', sales:'more online sales', visibility:'local visibility', brand:'a strong brand'};
@@ -920,7 +938,7 @@ const gl = canvas.getContext('webgl', {antialias:false, alpha:true, premultiplie
 let wave = {x:0, y:0, t:-100};
 if (!gl){ document.documentElement.classList.add('no-gl'); }
 else {
-  const N = isTouch ? 8000 : 18000;
+  const N = isTouch ? 6000 : 12000;
   const S = [new Float32Array(N*3), new Float32Array(N*3), new Float32Array(N*3), new Float32Array(N*3)];
   const RC = new Float32Array(N*3), SC = new Float32Array(N*3), L = new Float32Array(N*3);
   const TAU = Math.PI*2, golden = Math.PI*(3-Math.sqrt(5));
@@ -1046,8 +1064,8 @@ else {
   const U = n => gl.getUniformLocation(pr,n);
   const uT=U('uT'), uNow=U('uNow'), uM=U('uM'), uPix=U('uPix'), uFade=U('uFade'), uAsp=U('uAsp'), uMouse=U('uMouse'), uRot=U('uRot'), uIntro=U('uIntro'), uLogo=U('uLogo'), uLogoS=U('uLogoS'), uLogoY=U('uLogoY'), uVel=U('uVel'), uGlow=U('uGlow'), uWave=U('uWave');
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0,0,0,0);
-  let dpr = 1;
-  function resize(){ dpr = Math.min(devicePixelRatio||1, 1.75); canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr; gl.viewport(0,0,canvas.width,canvas.height); }
+  let dpr = 1, dprCap = 1.25, drawN = N, perfN = 0, perfT = 0, perfLast = 0;
+  function resize(){ dpr = Math.min(devicePixelRatio||1, dprCap); canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr; gl.viewport(0,0,canvas.width,canvas.height); }
   addEventListener('resize', resize); resize();
   let morph = 0, fd = 1, rx = 0, ry = 0, sm = {x:0,y:0}, vel = 0, running = true;
   document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(loop); });
@@ -1078,8 +1096,12 @@ else {
     gl.uniform1f(uAsp, asp); gl.uniform2f(uMouse, sm.x, sm.y); gl.uniform2f(uRot, rx, ry);
     gl.uniform1f(uIntro, intro); gl.uniform1f(uLogo, logoW); if (logoW > 0){ const lf = logoFit(asp); gl.uniform1f(uLogoS, lf.s); gl.uniform1f(uLogoY, lf.y); }
     gl.uniform1f(uVel, reduce ? 0 : vel); gl.uniform3f(uWave, wave.x, wave.y, wave.t);
-    gl.uniform1f(uGlow, 0); gl.drawArrays(gl.POINTS, 0, N);
-    if (!isTouch){ gl.uniform1f(uGlow, 1); gl.drawArrays(gl.POINTS, 0, N); }
+    gl.uniform1f(uGlow, 0); gl.drawArrays(gl.POINTS, 0, drawN);
+
+    // qualité adaptative : si l'appareil peine (images trop lentes), on allège le rendu
+    perfN++; perfT += Math.min(100, now - (perfLast || now)); perfLast = now;
+    if (perfN === 90){ const avg = perfT / perfN; perfN = 0; perfT = 0;
+      if (avg > 24 && drawN > N*.45){ drawN = Math.round(drawN*.7); if (dpr > 1){ dprCap = 1; resize(); } } }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);

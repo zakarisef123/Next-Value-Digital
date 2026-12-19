@@ -147,7 +147,7 @@
   /* ---------- WebGL : particules ---------- */
   const gl = canvas.getContext('webgl', {antialias: false, alpha: true, premultipliedAlpha: false});
   if (!gl) return;
-  const N = isTouch ? 6000 : 14000;
+  const N = isTouch ? 5000 : 9000;
   const S = [new Float32Array(N * 3), new Float32Array(N * 3), new Float32Array(N * 3), new Float32Array(N * 3)];
   const RC = new Float32Array(N * 2);
   const TAU = Math.PI * 2, golden = Math.PI * (3 - Math.sqrt(5));
@@ -244,8 +244,8 @@
   const U = n => gl.getUniformLocation(pr, n);
   const uT = U('uT'), uNow = U('uNow'), uM = U('uM'), uPix = U('uPix'), uFade = U('uFade'), uAsp = U('uAsp'), uMouse = U('uMouse'), uRot = U('uRot'), uVel = U('uVel'), uGlow = U('uGlow'), uWave = U('uWave');
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0, 0, 0, 0);
-  let dpr = 1;
-  const resize = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; gl.viewport(0, 0, canvas.width, canvas.height); };
+  let dpr = 1, dprCap = 1.25, drawN = N, perfN = 0, perfT = 0, perfLast = 0;
+  const resize = () => { dpr = Math.min(devicePixelRatio || 1, dprCap); canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; gl.viewport(0, 0, canvas.width, canvas.height); };
   addEventListener('resize', resize); resize();
   const mouse = {x: 0, y: 0}, sm = {x: 0, y: 0};
   addEventListener('pointermove', e => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = -((e.clientY / innerHeight) * 2 - 1); }, {passive: true});
@@ -267,8 +267,12 @@
     gl.uniform1f(uT, reduce ? 0 : t); gl.uniform1f(uNow, t); gl.uniform1f(uM, morph); gl.uniform1f(uPix, 1.3 * dpr); gl.uniform1f(uFade, fd);
     gl.uniform1f(uAsp, asp); gl.uniform2f(uMouse, sm.x, sm.y); gl.uniform2f(uRot, rx, ry);
     gl.uniform1f(uVel, reduce ? 0 : vel); gl.uniform3f(uWave, wave.x, wave.y, wave.t);
-    gl.uniform1f(uGlow, 0); gl.drawArrays(gl.POINTS, 0, N);
-    if (!isTouch){ gl.uniform1f(uGlow, 1); gl.drawArrays(gl.POINTS, 0, N); }
+    gl.uniform1f(uGlow, 0); gl.drawArrays(gl.POINTS, 0, drawN);
+
+    // qualité adaptative : si l'appareil peine (images trop lentes), on allège le rendu
+    perfN++; perfT += Math.min(100, now - (perfLast || now)); perfLast = now;
+    if (perfN === 90){ const avg = perfT / perfN; perfN = 0; perfT = 0;
+      if (avg > 24 && drawN > N*.45){ drawN = Math.round(drawN*.7); if (dpr > 1){ dprCap = 1; resize(); } } }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);

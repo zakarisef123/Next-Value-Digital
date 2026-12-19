@@ -21,7 +21,7 @@
   --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 24px 60px -30px rgba(0,0,0,0.8);
   --shadow-lift: 0 30px 70px -30px rgba(108,76,245,0.55);
   --shadow-soft: 0 30px 70px -30px rgba(0,0,0,0.8);
-  --v1-glass: linear-gradient(180deg, rgba(21,18,38,0.78), rgba(13,11,24,0.78));
+  --v1-glass: linear-gradient(180deg, rgba(21,18,38,0.9), rgba(13,11,24,0.9));
   --v1-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -102,7 +102,6 @@ a{ transition: color .3s ease; }
   background: var(--v1-glass) !important;
   border: 1px solid rgba(169,150,255,.16) !important;
   color: #F3F1FB;
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-card);
 }
 .card:hover, .sector-card:hover, .blog-card:hover, .proj:hover, .offer-card:hover, .pack-card:hover, .method-item:hover{
@@ -222,3 +221,7 @@ a{ transition: color .3s ease; }
 .v1-proc .process-step.on h3{ transform: translateX(2px); }
 @media (max-width: 900px){ .v1-proc .process-step{ padding-left: 0; } }
 @media (prefers-reduced-motion: reduce){ .v1-fill{ animation: none; } .v1-proc .process-step.on .process-num::after{ animation: none; } }
+
+/* ---------- Fluidité : pas de flou d'arrière-plan sur le fond animé (sauf menu) ---------- */
+body *{ backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+body .site-header .container{ backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; }
