@@ -144,7 +144,7 @@
     vec3 cam = p - vec3(0.,0.,4.2);
     vec4 pos = vec4(cam.x*1.6/uAsp, cam.y*1.6, 0., max(.3,-cam.z));
     vec2 ndc = pos.xy/pos.w; vec2 d = (ndc-uMouse)*vec2(uAsp,1.); float dl = length(d);
-    float push = smoothstep(.38,.0,dl)*.16; ndc += normalize(d+1e-4)*push/vec2(uAsp,1.);
+    float push = 0.;
     vec2 wd = (ndc-uWave.xy)*vec2(uAsp,1.); float age = uNow-uWave.z; float wl = length(wd);
     float ring = exp(-pow((wl-age*1.3)*7.,2.)) * exp(-age*1.2) * step(0.,age);
     ndc += normalize(wd+1e-4)*ring*.09/vec2(uAsp,1.);
@@ -184,7 +184,7 @@
     morph += (target - morph) * .035; fd += (fade - fd) * .04;
     sm.x += (mouse.x - sm.x) * .08; sm.y += (mouse.y - sm.y) * .08;
     vel += (Math.max(-1, Math.min(1, scrollVel / 60)) - vel) * .12; scrollVel *= .8;
-    const rx = (reduce ? 0 : t * .12) + sm.x * .35, ry = -sm.y * .25 + Math.sin(t * .2) * .08, asp = innerWidth / innerHeight;
+    const rx = reduce ? 0 : t * .12, ry = Math.sin(t * .2) * .08, asp = innerWidth / innerHeight;
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uT, reduce ? 0 : t); gl.uniform1f(uNow, t); gl.uniform1f(uM, morph); gl.uniform1f(uPix, 1.3 * dpr); gl.uniform1f(uFade, fd);
     gl.uniform1f(uAsp, asp); gl.uniform2f(uMouse, sm.x, sm.y); gl.uniform2f(uRot, rx, ry);
