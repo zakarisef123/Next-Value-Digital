@@ -27,6 +27,44 @@
   }
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
+  /* ---------- Étapes 1 → 4 : une ligne d'énergie se remplit au défilement ---------- */
+  const procs = [...document.querySelectorAll('.process')].map(el => {
+    const steps = [...el.querySelectorAll('.process-step')], nums = steps.map(s => s.querySelector('.process-num'));
+    if (steps.length < 2 || nums.some(n => !n)) return null;
+    const track = document.createElement('div'); track.className = 'v1-track'; track.setAttribute('aria-hidden', 'true');
+    track.innerHTML = '<i class="v1-fill"></i><i class="v1-comet"></i>'; el.prepend(track);
+    el.classList.add('v1-proc');
+    return {el, steps, nums, track, cs: [], vert: false};
+  }).filter(Boolean);
+  function procLayout(){
+    procs.forEach(P => {
+      const b = P.el.getBoundingClientRect();
+      const c = P.nums.map(n => { const r = n.getBoundingClientRect(); return {x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top}; });
+      const first = c[0], last = c[c.length - 1];
+      P.vert = Math.abs(last.y - first.y) > Math.abs(last.x - first.x);
+      P.track.classList.toggle('vert', P.vert);
+      const len = P.vert ? last.y - first.y : last.x - first.x;
+      Object.assign(P.track.style, P.vert ? {left: first.x - 1 + 'px', top: first.y + 'px', width: '2px', height: len + 'px'} : {left: first.x + 'px', top: first.y - 1 + 'px', height: '2px', width: len + 'px'});
+      P.cs = c.map(p => len ? ((P.vert ? p.y - first.y : p.x - first.x) / len) : 0);
+    });
+  }
+  function procScroll(){
+    procs.forEach(P => {
+      const r = P.track.getBoundingClientRect();
+      let p = P.vert ? (innerHeight * .62 - r.top) / Math.max(1, r.height) : (innerHeight * .78 - r.top) / (innerHeight * .42);
+      p = reduce ? 1 : Math.max(0, Math.min(1, p));
+      P.el.style.setProperty('--p', p.toFixed(4));
+      P.track.classList.toggle('run', p > 0 && p < 1);
+      P.steps.forEach((s, i) => s.classList.toggle('on', p >= P.cs[i] - .02));
+    });
+  }
+  if (procs.length){
+    procLayout(); procScroll();
+    addEventListener('resize', () => { procLayout(); procScroll(); });
+    addEventListener('scroll', procScroll, {passive: true});
+    addEventListener('load', () => { procLayout(); procScroll(); });
+  }
+
   /* ---------- Titres qui se décodent ---------- */
   const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$<>/';
   function decode(el){
@@ -113,16 +151,35 @@
   const S = [new Float32Array(N * 3), new Float32Array(N * 3), new Float32Array(N * 3), new Float32Array(N * 3)];
   const RC = new Float32Array(N * 2);
   const TAU = Math.PI * 2, golden = Math.PI * (3 - Math.sqrt(5));
+  // Nébuleuses : nuages de gaz faits d'amas gaussiens déformés en filaments
+  const gs = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2*Math.log(u)) * Math.cos(TAU*Math.random()); };
+  const CL = [[-1.05,.38,.40,1.2],[-.45,.08,.50,1.7],[.18,-.18,.38,1.3],[.72,.16,.44,1.1],[1.15,-.34,.30,.7],[-.2,.62,.30,.6],[.42,-.62,.26,.5]];
+  const CLW = CL.reduce((a,c) => a + c[3], 0);
+  function nebA(o, i){                       // nébuleuse diffuse : un grand nuage en écharpe
+    let x, y, z;
+    if (Math.random() < .2){ x = gs()*1.25; y = gs()*.62; z = gs()*.35; }
+    else { let r = Math.random()*CLW, c = CL[0]; for (const k of CL){ r -= k[3]; if (r <= 0){ c = k; break; } }
+      x = c[0] + gs()*c[2]; y = c[1] + gs()*c[2]*.72; z = gs()*c[2]*.55; }
+    x += Math.sin(y*4.2 + x*1.3)*.17 + Math.sin(x*6.1)*.06; y += Math.cos(x*3.4)*.13;
+    o[i*3] = x*1.35; o[i*3+1] = y*1.35; o[i*3+2] = z*1.35;
+  }
+  function nebB(o, i){                       // nébuleuse planétaire : anneau de gaz, cœur lumineux, deux lobes
+    let x, y, z; const r = Math.random();
+    if (r < .52){ const a = Math.random()*TAU, rad = .95 + gs()*.13 + .09*Math.sin(a*5) + .05*Math.sin(a*11);
+      x = Math.cos(a)*rad; y = Math.sin(a)*rad*.8; z = gs()*.16; }
+    else if (r < .74){ const a = Math.random()*TAU, rad = Math.abs(gs())*.42; x = Math.cos(a)*rad; y = Math.sin(a)*rad*.8; z = gs()*.12; }
+    else { const s = Math.random() < .5 ? -1 : 1, t = Math.pow(Math.random(), .7);
+      x = s*(.7 + t*.75) + gs()*.18*(1+t); y = gs()*(.22 + t*.32) + s*t*.18; z = gs()*.2; }
+    const c = Math.cos(.42), sn = Math.sin(.42), k = 1.2; o[i*3] = (x*c - y*sn)*k; o[i*3+1] = (x*sn + y*c)*k; o[i*3+2] = z*k;
+  }
   for (let i = 0; i < N; i++){
     const arm = i % 3, t = Math.pow(Math.random(), .8), ang = arm * TAU / 3 + t * 4.6, rad = .12 + t * 1.45, th = (1 - t) * .18 + .05;
     S[0][i*3] = Math.cos(ang) * rad + (Math.random() - .5) * th; S[0][i*3+1] = Math.sin(ang) * rad + (Math.random() - .5) * th; S[0][i*3+2] = (Math.random() - .5) * th * 1.6 + Math.sin(t * 6) * .12;
     RC[i*2] = Math.random(); RC[i*2+1] = (arm / 3 + t * .55) % 1;
-    const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), phi = i * golden, sr = 1.35 + (Math.random() - .5) * .06;
-    S[1][i*3] = Math.cos(phi) * rr * sr; S[1][i*3+1] = y * sr; S[1][i*3+2] = Math.sin(phi) * rr * sr;
+    nebA(S[1], i);
     const u = (i / N) * TAU, tr = .55 * (2 + Math.cos(3 * u)), jit = .07;
     S[2][i*3] = tr * Math.cos(2 * u) * .62 + (Math.random() - .5) * jit * 2; S[2][i*3+1] = tr * Math.sin(2 * u) * .62 + (Math.random() - .5) * jit * 2; S[2][i*3+2] = -.55 * Math.sin(3 * u) + (Math.random() - .5) * jit * 2;
-    const gx = (i % 140) / 139, gz = Math.floor(i / 140) / (N / 140);
-    S[3][i*3] = (gx - .5) * 5.2; S[3][i*3+1] = -.6; S[3][i*3+2] = (gz - .5) * 3.4;
+    nebB(S[3], i);
   }
   const vs = `
   attribute vec3 a0,a1,a2,a3; attribute vec2 aRC;
@@ -134,13 +191,14 @@
     float m = clamp(uM,0.,3.); float i = floor(m); float f = fract(m);
     f = clamp(f*1.7 - aR*.7, 0., 1.); f = f*f*(3.-2.*f);
     vec3 p = mix(shapeAt(i), shapeAt(min(i+1.,3.)), f);
-    float w3 = clamp(m-2.,0.,1.);
-    p.y += w3*(sin(p.x*1.8+uT*1.2)*.22 + cos(p.z*2.2+uT*.9)*.16);
+    float nw = max(1.-clamp(abs(m-1.),0.,1.), clamp(m-2.,0.,1.));
+    vec3 p0 = p;
+    float sw = nw*uT*.05*(1.-length(p.xy)*.25); float cs = cos(sw), ss = sin(sw); p.xy = mat2(cs,-ss,ss,cs)*p.xy;
     p += .045*vec3(sin(uT*.7+p.y*3.+aR*6.28), cos(uT*.6+p.z*3.+aR*3.), sin(uT*.5+p.x*3.));
     p.z += uVel*(aR-.5)*3.2; p.y -= uVel*aR*.35;
     float cy = cos(uRot.x), sy = sin(uRot.x); p = vec3(cy*p.x+sy*p.z, p.y, -sy*p.x+cy*p.z);
     float cx = cos(uRot.y), sx = sin(uRot.y); p = vec3(p.x, cx*p.y-sx*p.z, sx*p.y+cx*p.z);
-    p.x += mix(.95, 0., w3) * step(0., uAsp-1.1);
+    p.x += .95 * step(0., uAsp-1.1);
     vec3 cam = p - vec3(0.,0.,4.2);
     vec4 pos = vec4(cam.x*1.6/uAsp, cam.y*1.6, 0., max(.3,-cam.z));
     vec2 ndc = pos.xy/pos.w; vec2 d = (ndc-uMouse)*vec2(uAsp,1.); float dl = length(d);
@@ -150,9 +208,9 @@
     ndc += normalize(wd+1e-4)*ring*.09/vec2(uAsp,1.);
     pos.xy = ndc*pos.w; pos.z = (pos.w-4.2)/10.*pos.w;
     gl_Position = pos;
-    gl_PointSize = uPix*(1.2+aR*2.2)*(4.2/pos.w)*(1.+abs(uVel)*.6)*mix(1.,3.4,uGlow);
-    vC = aRC.y;
-    vA = (.35+.65*aR)*uFade*(1.+push*4.+ring*3.)*mix(1.,.07,uGlow);
+    gl_PointSize = uPix*(1.2+aR*2.2)*(4.2/pos.w)*(1.+abs(uVel)*.6)*mix(1.,3.4,uGlow)*mix(1.,1.35,nw);
+    vC = mix(aRC.y, clamp(.5 + .3*p0.x + .18*p0.y + (aR-.5)*.25, 0., 1.), nw*.85);
+    vA = (.35+.65*aR)*uFade*(1.+push*4.+ring*3.)*mix(1.,.07,uGlow)*mix(1.,1.8,nw);
   }`;
   const fs = `precision mediump float; varying float vC; varying float vA;
   void main(){ vec2 c = gl_PointCoord-.5; float d = length(c); float a = smoothstep(.5,.0,d);
