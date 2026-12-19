@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.nvSend = (form) => {
     const fd = new FormData(form);
     const toNetlify = form.getAttribute("name")
-      ? fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
+      ? fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams([...fd].filter(([k]) => !k.startsWith("_"))).toString() })
           .then((r) => r.ok).catch(() => false)
       : Promise.resolve(false);
     const action = form.getAttribute("data-mail") || form.getAttribute("action") || "";
