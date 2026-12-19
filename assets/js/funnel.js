@@ -101,12 +101,14 @@
     t('Recevoir ma proposition', 'Get my proposal'), t('Envoyer ma demande', 'Send my request')];
 
   /* ---------- État (gardé le temps de l'onglet) ---------- */
-  const S = { step: 0, levers: [], goal: '', budget: '' };
+  const S = { step: 0, levers: [], goal: '', budget: '', fmt: '' };
   try { Object.assign(S, JSON.parse(sessionStorage.getItem(STORE) || '{}')); } catch (e) {}
   const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify({ step: S.step, levers: S.levers, goal: S.goal, budget: S.budget })); } catch (e) {} };
   const valid = (i) => (i === 0 ? S.levers.length > 0 : i === 1 ? !!S.goal : i === 2 ? !!S.budget : true);
   const validUpTo = (i) => { for (let j = 0; j < i; j++) if (!valid(j)) return false; return true; };
   const label = (list, k) => (list.find((x) => x.k === k) || {}).t || '';
+  // format de site choisi sur la page création de site web (one-page, vitrine…), ajouté au nom du levier
+  const levName = (k) => LEV[k].t + (k === 'web' && S.fmt ? ' (' + S.fmt + ')' : '');
 
   /* ---------- Estimation ---------- */
   function plan() {
@@ -310,7 +312,7 @@
   function renderEstimate() {
     const r = plan();
     S.plan = r;
-    const chips = S.levers.map((k) => LEV[k].t).concat(label(GOALS, S.goal), label(BUD, S.budget)).filter(Boolean);
+    const chips = S.levers.map(levName).concat(label(GOALS, S.goal), label(BUD, S.budget)).filter(Boolean);
     steps[3].querySelector('.nvf-recap').innerHTML = chips.map((c) => '<span>' + esc(c) + '</span>').join('') +
       '<button type="button" class="nvf-edit">' + t('Modifier', 'Edit') + '</button>';
     steps[3].querySelector('.nvf-edit').onclick = () => go(0);
@@ -338,7 +340,7 @@
   }
 
   function waURL(after) {
-    const p = S.levers.map((k) => LEV[k].t).join(', '), g = label(GOALS, S.goal), b = label(BUD, S.budget);
+    const p = S.levers.map(levName).join(', '), g = label(GOALS, S.goal), b = label(BUD, S.budget);
     let m = after ? t('Bonjour Next Value Digital, je viens d’envoyer une demande de devis sur votre site.', 'Hello Next Value Digital, I have just sent a quote request on your website.')
       : t('Bonjour Next Value Digital, je souhaite un devis.', 'Hello Next Value Digital, I would like a quote.');
     if (p) m += t(' Projet : ', ' Project: ') + p + '.';
@@ -348,7 +350,7 @@
   }
 
   function fill() {
-    const r = S.plan || plan(), p = S.levers.map((k) => LEV[k].t).join(', ');
+    const r = S.plan || plan(), p = S.levers.map(levName).join(', ');
     const set = (n, v) => { const f = form.elements[n]; if (f) f.value = v; };
     set('projet', p);
     set('objectif', label(GOALS, S.goal));
@@ -503,6 +505,7 @@
     const a = e.target.closest(TRIG);
     if (!a || (el && el.contains(a))) return;
     e.preventDefault();
+    S.fmt = a.getAttribute('data-funnel-format') || '';
     openFunnel(preselect(a));
   }, true);
 
