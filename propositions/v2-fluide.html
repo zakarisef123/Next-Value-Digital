@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposition V2 · Fluide — Next Value Digital</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violet:#6C4CF5; --violet-d:#4A2FCB; --violet-l:#A996FF; --magenta:#B9539A; --coral:#E2825C; --coral-l:#F0AD8C;
+  --ink:#14121F; --ink-0:#0B0A14; --paper:#FAF9FC; --paper-2:#F0EDF9; --line:#E5E1F2; --muted:#6A6680;
+  --grad:linear-gradient(120deg,var(--violet) 0%,var(--magenta) 50%,var(--coral) 100%);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --serif:"Cormorant Garamond",serif;
+  --shadow:0 2px 4px rgba(20,18,31,.03),0 24px 60px -24px rgba(74,47,203,.25);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img{max-width:100%;display:block} button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.05;margin:0 0 .5em;letter-spacing:-.025em;font-weight:600}
+p{margin:0 0 1em;color:var(--muted)}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 28px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.serif{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad)}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:transform .6s var(--ease)}
+header.hide{transform:translateY(-110%)}
+.nav{margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 20px;border-radius:20px;background:rgba(250,249,252,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(229,225,242,.8);box-shadow:0 10px 30px -18px rgba(20,18,31,.2)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;letter-spacing:.06em;font-size:.86rem}
+.brand img{width:30px;height:30px;object-fit:contain}
+.brand small{display:block;font-weight:500;letter-spacing:.3em;font-size:.58rem;color:var(--muted)}
+.nav-links{display:flex;gap:2px;position:relative}
+.nav-links a{position:relative;z-index:1;padding:9px 15px;font-size:.88rem;font-weight:500;color:#4A4660;transition:color .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-pill{position:absolute;top:0;height:100%;border-radius:12px;background:var(--paper-2);transition:all .45s var(--ease);opacity:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:600;font-size:.94rem;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .5s;position:relative;overflow:hidden;isolation:isolate}
+.btn-dark{background:var(--ink-0);color:#fff;box-shadow:0 14px 30px -14px rgba(20,18,31,.6)}
+.btn-dark::before{content:"";position:absolute;inset:0;background:var(--grad);z-index:-1;transform:translateY(101%);transition:transform .6s var(--ease)}
+.btn-dark:hover::before{transform:none}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(185,83,154,.6)}
+.btn-line{border:1px solid var(--line);background:#fff}
+.btn-line:hover{border-color:var(--violet-l);transform:translateY(-2px)}
+.btn-sm{padding:11px 18px;font-size:.85rem;border-radius:12px}
+.btn .ar{display:inline-block;transition:transform .5s var(--ease)} .btn:hover .ar{transform:translateX(4px)}
+.burger{display:none;width:42px;height:42px;border-radius:12px;background:var(--paper-2)}
+@media (max-width:920px){.nav-links{display:none}.burger{display:grid;place-items:center}.nav .btn-sm{display:none}
+ .nav-links.open{display:flex;flex-direction:column;position:absolute;top:76px;left:28px;right:28px;padding:12px;background:#fff;border-radius:20px;box-shadow:var(--shadow)}}
+
+/* Hero */
+.hero{padding:150px 0 70px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.2vw,5.6rem);letter-spacing:-.045em;line-height:.98;margin-bottom:26px}
+.rot{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.08em}
+.rot span{grid-area:1/1;transform:translateY(105%);transition:transform .9s var(--ease);padding-right:.05em}
+.rot span.on{transform:none}
+.rot span.out{transform:translateY(-105%)}
+.hero .lead{font-size:1.14rem;max-width:520px;margin-bottom:34px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hint{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:.86rem;color:var(--muted)}
+.hint b{color:var(--ink);font-family:var(--display);font-size:1.5rem;display:block;line-height:1.1}
+.liquid{position:relative;aspect-ratio:1/1.05;border-radius:36px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(108,76,245,.55);transform:perspective(1200px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .8s var(--ease)}
+.liquid canvas{position:absolute;inset:0;width:100%;height:100%}
+.liquid-fallback{position:absolute;inset:0;background:radial-gradient(70% 60% at 30% 30%,var(--violet),transparent 70%),radial-gradient(60% 60% at 70% 70%,var(--coral),transparent 70%),radial-gradient(50% 50% at 60% 30%,var(--magenta),transparent 70%),#E9E3FA}
+.glass{position:absolute;border-radius:22px;padding:18px 20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);color:#fff;box-shadow:0 20px 50px -20px rgba(20,18,31,.4);transform:translateZ(60px)}
+.glass.g1{left:7%;bottom:8%;right:34%}
+.glass.g2{right:7%;top:8%;text-align:right}
+.glass small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.glass b{font-family:var(--display);font-size:2rem;line-height:1.1}
+.glass .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.3);margin-top:12px;overflow:hidden}
+.glass .bar i{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width 2s var(--ease) .6s}
+.loaded .glass .bar i{width:78%}
+.float{animation:float 7s ease-in-out infinite}
+.float.d{animation-delay:-3.5s}
+@keyframes float{50%{transform:translateZ(60px) translateY(-12px)}}
+.logo-orb{position:absolute;left:50%;top:46%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-items:center;animation:orb 9s ease-in-out infinite}
+.logo-orb img{width:52%;filter:brightness(0) invert(1)}
+@keyframes orb{50%{transform:translate(-50%,-56%) rotate(6deg)}}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}.liquid{aspect-ratio:4/3.4}}
+
+.reveal-l{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.loaded .reveal-l{opacity:1;transform:none}
+[data-reveal]{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* Logos */
+.logos{padding:40px 0 30px}
+.logos p{text-align:center;font-size:.86rem;margin-bottom:26px}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:56px;width:max-content;animation:mq 55s linear infinite;align-items:center}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.track img{height:52px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1);opacity:.6;transition:all .5s}
+.track img:hover{filter:none;opacity:1;transform:scale(1.06)}
+
+section{padding:120px 0;position:relative}
+.head{max-width:740px;margin-bottom:60px}
+.head.c{text-align:center;margin-left:auto;margin-right:auto}
+.head h2{font-size:clamp(2.1rem,4.4vw,3.6rem);letter-spacing:-.035em;margin-top:16px}
+
+/* Profiles */
+.profiles{background:#fff;border:1px solid var(--line);border-radius:32px;padding:14px;box-shadow:var(--shadow)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper-2);border-radius:20px;padding:6px}
+.seg button{position:relative;z-index:1;padding:16px 12px;border-radius:15px;font-weight:600;font-size:.95rem;color:#5B5772;transition:color .4s}
+.seg button[aria-selected="true"]{color:#fff}
+.seg button small{display:block;font-weight:400;font-size:.76rem;opacity:.8}
+.seg .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:15px;background:var(--ink-0);transition:transform .6s var(--ease)}
+.seg .ind::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--grad);opacity:.95}
+.pane{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;padding:44px 34px 30px;align-items:center}
+.pane-body{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.pane-body.swap{opacity:0;transform:translateY(14px)}
+.pane h3{font-size:clamp(1.6rem,2.6vw,2.3rem)}
+.pane ul{padding:0;margin:18px 0 26px;display:grid;gap:10px}
+.pane li{list-style:none;display:flex;gap:12px;color:#3A3650}
+.pane li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;margin-top:2px;background:var(--grad) center/100%;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3C/svg%3E");}
+.price-card{border-radius:24px;padding:30px;background:var(--ink-0);color:#fff;position:relative;overflow:hidden}
+.price-card::before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-140px;border-radius:50%;background:var(--grad);filter:blur(50px);opacity:.75;animation:blob 9s ease-in-out infinite}
+@keyframes blob{50%{transform:translate(-40px,40px) scale(1.15)}}
+.price-card>*{position:relative}
+.price-card small{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;opacity:.7}
+.price-card .amt{font-family:var(--display);font-size:3.4rem;font-weight:600;letter-spacing:-.03em;line-height:1;margin:10px 0 4px}
+.price-card .amt span{font-size:1rem;font-weight:500;opacity:.7;letter-spacing:0}
+.price-card p{color:#C9C3E6;font-size:.9rem}
+.price-card .btn{background:#fff;color:var(--ink-0);width:100%;justify-content:center;margin-top:10px}
+@media (max-width:860px){.pane{grid-template-columns:1fr;padding:30px 12px 12px}.seg button small{display:none}}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(250px,auto);gap:18px}
+.tile{position:relative;border-radius:28px;background:#fff;border:1px solid var(--line);padding:30px;overflow:hidden;display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.tile:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.tile h3{font-size:1.35rem;margin-bottom:8px}
+.tile p{font-size:.93rem;margin:0}
+.tile .from{margin-top:auto;padding-top:18px;font-size:.82rem;font-weight:600;color:var(--violet)}
+.t-seo{grid-column:span 4}.t-ads{grid-column:span 2;background:var(--ink-0);color:#fff;border-color:transparent}.t-ads p{color:#B6B0D6}.t-ads .from{color:var(--coral-l)}
+.t-soc{grid-column:span 2}.t-brand{grid-column:span 2}.t-web{grid-column:span 2}.t-data{grid-column:span 6;flex-direction:row;gap:40px;align-items:center;background:linear-gradient(120deg,#F3EFFF,#FBEFF5 55%,#FDF1EA)}
+@media (max-width:960px){.bento{grid-template-columns:1fr 1fr}.tile{grid-column:span 2!important}.t-data{flex-direction:column;align-items:flex-start}}
+/* mini visuals */
+.search{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);margin:6px 0 20px;max-width:440px;font-size:.92rem}
+.search .typed::after{content:"|";animation:blink 1s steps(1) infinite;color:var(--violet)}
+@keyframes blink{50%{opacity:0}}
+.serp{display:grid;gap:8px;max-width:440px;margin-bottom:18px}
+.serp div{height:12px;border-radius:6px;background:var(--paper-2)}
+.serp div.top{background:var(--grad);width:70%;animation:rise 3s var(--ease) infinite alternate}
+@keyframes rise{from{width:30%}to{width:78%}}
+.serp div:nth-child(2){width:88%}.serp div:nth-child(3){width:60%}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin:4px 0 20px}
+.bars i{flex:1;border-radius:8px 8px 4px 4px;background:linear-gradient(to top,var(--violet),var(--coral-l));transform-origin:bottom;animation:bar 2.4s var(--ease) infinite alternate}
+.bars i:nth-child(1){height:35%;animation-delay:-.2s}.bars i:nth-child(2){height:50%;animation-delay:-.6s}.bars i:nth-child(3){height:62%;animation-delay:-1s}.bars i:nth-child(4){height:80%;animation-delay:-1.4s}.bars i:nth-child(5){height:100%;animation-delay:-1.8s}
+@keyframes bar{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+.posts{display:flex;gap:8px;margin:4px 0 20px}
+.posts i{width:56px;height:70px;border-radius:12px;background:var(--grad);opacity:.85;animation:post 4s var(--ease) infinite}
+.posts i:nth-child(2){opacity:.55;animation-delay:-1.3s}.posts i:nth-child(3){opacity:.3;animation-delay:-2.6s}
+@keyframes post{50%{transform:translateY(-8px) rotate(-3deg)}}
+.swatch{display:flex;margin:4px 0 20px}
+.swatch i{width:48px;height:48px;border-radius:50%;border:3px solid #fff;margin-left:-10px;transition:transform .5s var(--ease)}
+.swatch i:first-child{margin-left:0;background:var(--violet)}.swatch i:nth-child(2){background:var(--magenta)}.swatch i:nth-child(3){background:var(--coral)}.swatch i:nth-child(4){background:var(--ink-0)}
+.tile:hover .swatch i{transform:translateX(calc(var(--k,0)*8px))}
+.swatch i:nth-child(2){--k:1}.swatch i:nth-child(3){--k:2}.swatch i:nth-child(4){--k:3}
+.browser{border-radius:12px;border:1px solid var(--line);overflow:hidden;margin:4px 0 20px;background:var(--paper)}
+.browser .b-top{height:18px;background:var(--paper-2);display:flex;gap:4px;align-items:center;padding:0 8px}
+.browser .b-top i{width:6px;height:6px;border-radius:50%;background:#CFC8E8}
+.browser .b-body{padding:10px;display:grid;gap:6px}
+.browser .b-body i{height:8px;border-radius:4px;background:var(--paper-2)}
+.browser .b-body i.h{height:22px;background:var(--grad);opacity:.85;width:60%;animation:rise 3.5s var(--ease) infinite alternate}
+.ring{flex:none;width:170px;height:170px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14;stroke-linecap:round}
+.ring .bg{stroke:rgba(108,76,245,.12)}
+.ring .fg{stroke:url(#ringG);stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset 2s var(--ease)}
+.in .ring .fg{stroke-dashoffset:90}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:2rem}
+
+/* Horizontal method */
+.hscroll{height:340vh;padding:0}
+.hs-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:var(--ink-0);color:#fff}
+.hs-sticky .head p{color:#B6B0D6}
+.hs-track{display:flex;gap:24px;padding-left:max(28px,calc((100vw - 1240px)/2 + 28px));will-change:transform}
+.hs-card{flex:none;width:min(440px,80vw);min-height:360px;border-radius:30px;padding:34px;background:#15122A;border:1px solid rgba(169,150,255,.16);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.hs-card .n{font-family:var(--display);font-size:6rem;font-weight:700;line-height:.8;letter-spacing:-.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9}
+.hs-card h3{font-size:1.7rem;margin:auto 0 10px}
+.hs-card p{color:#B6B0D6;margin:0}
+.hs-card .tag{position:absolute;top:30px;right:30px;font-size:.74rem;padding:6px 12px;border-radius:999px;border:1px solid rgba(169,150,255,.3);color:#D9D3F5}
+.hs-card.end{background:var(--grad);border:0}
+.hs-card.end p{color:rgba(255,255,255,.85)}
+.hs-card.end .btn{background:#fff;color:var(--ink-0);margin-top:24px;align-self:flex-start}
+.hs-bar{margin:44px auto 0;width:min(1184px,calc(100% - 56px));height:2px;background:rgba(169,150,255,.16);border-radius:2px}
+.hs-bar i{display:block;height:100%;width:0;background:var(--grad)}
+@media (max-width:760px){.hscroll{height:auto}.hs-sticky{position:relative;height:auto;padding:100px 0}.hs-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:28px;transform:none!important}.hs-card{scroll-snap-align:start}.hs-bar{display:none}}
+
+/* Sectors */
+.sectors{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sector{position:relative;padding:16px 24px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-family:var(--display);font-size:1.05rem;transition:all .5s var(--ease);overflow:hidden}
+.sector span{display:block;font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--muted);max-height:0;opacity:0;transition:all .5s var(--ease)}
+.sector:hover{background:var(--ink-0);color:#fff;border-color:transparent;transform:translateY(-3px)}
+.sector:hover span{max-height:40px;opacity:1;color:#C9C3E6;margin-top:2px}
+
+/* Work */
+.work-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.work{position:relative;border-radius:28px;overflow:hidden;background:var(--paper-2);min-height:300px;display:block}
+.work:first-child{grid-row:span 2;min-height:620px}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.work:hover img{transform:scale(1.05)}
+.work .cap{position:absolute;left:16px;right:16px;bottom:16px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;justify-content:space-between;align-items:center;gap:12px;transform:translateY(8px);transition:transform .6s var(--ease)}
+.work:hover .cap{transform:none}
+.work .cap b{font-family:var(--display);font-size:1.15rem;display:block}
+.work .cap small{color:var(--muted)}
+.work .cap .go{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink-0);color:#fff;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.work:hover .cap .go{transform:rotate(-45deg)}
+@media (max-width:860px){.work-grid{grid-template-columns:1fr}.work:first-child{min-height:360px}}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;text-align:left;font-family:var(--display);font-size:1.2rem;font-weight:600}
+.qa .pm{flex:none;width:36px;height:36px;border-radius:50%;background:var(--paper-2);position:relative;transition:background .4s,transform .6s var(--ease)}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.qa .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
+.qa.open .pm{background:var(--ink-0);color:#fff;transform:rotate(180deg)}
+.qa.open .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding-bottom:26px;max-width:700px;margin:0}
+
+/* CTA */
+.cta{border-radius:40px;padding:90px 40px;text-align:center;background:var(--ink-0);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px circle at var(--x,50%) var(--y,50%),rgba(185,83,154,.55),transparent 55%),radial-gradient(400px circle at calc(var(--x,50%) + 20%) calc(var(--y,50%) + 10%),rgba(108,76,245,.5),transparent 60%);transition:background .2s}
+.cta h2{font-size:clamp(2.2rem,5vw,4.2rem);letter-spacing:-.04em;max-width:820px;margin:0 auto 20px}
+.cta p{color:#C9C3E6;max-width:560px;margin:0 auto 34px}
+.cta .btn-light{background:#fff;color:var(--ink-0)}
+.cta .btn-light:hover{transform:translateY(-2px) scale(1.02)}
+.cta .btn-out{border:1px solid rgba(255,255,255,.3);color:#fff}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.cta .chips span{font-size:.8rem;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#E0DBF5}
+
+footer{padding:60px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:30px}
+.foot a:hover{color:var(--ink)}
+
+.sticky-cta{position:fixed;left:50%;bottom:18px;z-index:45;transform:translate(-50%,140%);transition:transform .7s var(--ease);display:flex;gap:6px;align-items:center;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(11,10,20,.9);backdrop-filter:blur(14px);color:#fff;font-size:.86rem;box-shadow:0 20px 40px -14px rgba(20,18,31,.5);white-space:nowrap}
+.sticky-cta.show{transform:translate(-50%,0)}
+.sticky-cta .btn{padding:10px 16px;border-radius:999px;background:var(--grad);color:#fff;font-size:.84rem}
+@media (max-width:520px){.sticky-cta span.t{display:none}.sticky-cta{padding:6px}}
+
+.proto-badge{position:fixed;right:16px;top:96px;z-index:40;font-size:.7rem;font-weight:600;letter-spacing:.08em;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted);box-shadow:var(--shadow)}
+.proto-badge a{color:var(--violet)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}[data-reveal],.reveal-l{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ringG" x1="0" x2="1"><stop offset="0" stop-color="#6C4CF5"/><stop offset=".5" stop-color="#B9539A"/><stop offset="1" stop-color="#E2825C"/></linearGradient></defs></svg>
+
+<header>
+  <div class="wrap">
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../index.html" class="brand"><img src="../assets/img/NextValue.png" alt=""><span>NEXT VALUE<small>DIGITAL</small></span></a>
+      <div class="nav-links" id="navLinks">
+        <span class="nav-pill" aria-hidden="true"></span>
+        <a href="#profil">Votre situation</a>
+        <a href="#leviers">Services</a>
+        <a href="#methode">Méthode</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="../contact.html" class="btn btn-dark btn-sm">Audit gratuit <span class="ar">→</span></a>
+        <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow reveal-l">Agence marketing digital · France &amp; Suisse</span>
+        <h1 class="reveal-l" style="transition-delay:.1s;margin-top:22px">Votre potentiel.<br>Des résultats <span class="rot" aria-live="off"><span class="grad-text on">mesurables.</span><span class="grad-text">rentables.</span><span class="grad-text">durables.</span></span></h1>
+        <p class="lead reveal-l" style="transition-delay:.2s">Nous réunissons site web, SEO, Google Ads et Meta Ads dans <span class="serif" style="font-size:1.25em;color:var(--ink)">une seule stratégie</span> — pour que chaque euro investi travaille avec les autres.</p>
+        <div class="hero-cta reveal-l" style="transition-delay:.3s">
+          <a href="#profil" class="btn btn-dark">Trouver ma formule <span class="ar">→</span></a>
+          <a href="../contact.html" class="btn btn-line">Audit gratuit, sans engagement</a>
+        </div>
+        <div class="hint reveal-l" style="transition-delay:.4s">
+          <div><b data-count="120" data-pre="+">+120</b>campagnes lancées</div>
+          <div><b>2,5 ans</b>d'expertise chez Google</div>
+          <div><b>300 €</b>pour démarrer / mois</div>
+        </div>
+      </div>
+      <div class="liquid reveal-l" style="transition-delay:.15s" id="liquid">
+        <div class="liquid-fallback"></div>
+        <canvas id="liq" aria-hidden="true"></canvas>
+        <div class="logo-orb" aria-hidden="true"><img src="../assets/img/NextValue.png" alt=""></div>
+        <div class="glass g2 float d" aria-hidden="true"><small>Réponse sous</small><b>24h</b></div>
+        <div class="glass g1 float" aria-hidden="true"><small>Votre acquisition, centralisée</small><b>6 leviers · 1 stratégie</b><div class="bar"><i></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="logos">
+    <p>Ils nous confient leur croissance, en France et en Suisse</p>
+    <div class="marquee"><div class="track" id="logoTrack"></div></div>
+  </div>
+
+  <!-- PROFIL -->
+  <section id="profil">
+    <div class="wrap">
+      <div class="head c" data-reveal>
+        <span class="eyebrow">Votre situation</span>
+        <h2>Où en êtes-vous <span class="serif grad-text" style="font-size:1.1em">aujourd'hui</span> ?</h2>
+        <p>Choisissez votre étape : on vous montre directement ce qui est réaliste pour vous, prix compris.</p>
+      </div>
+      <div class="profiles" data-reveal>
+        <div class="seg" role="tablist" aria-label="Votre situation">
+          <span class="ind" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-p="0">Je démarre<small>Premier budget</small></button>
+          <button role="tab" aria-selected="false" data-p="1">Je veux accélérer<small>Plusieurs canaux</small></button>
+          <button role="tab" aria-selected="false" data-p="2">Je veux dominer<small>Stratégie 360°</small></button>
+        </div>
+        <div class="pane">
+          <div class="pane-body" id="paneBody">
+            <h3 id="pTitle"></h3>
+            <p id="pText"></p>
+            <ul id="pList"></ul>
+            <a href="../tarifs.html" class="btn btn-line btn-sm">Comparer toutes les formules →</a>
+          </div>
+          <div class="price-card pane-body" id="priceCard">
+            <small id="pName"></small>
+            <div class="amt" id="pAmt"></div>
+            <p id="pNote"></p>
+            <a href="../contact.html" class="btn" id="pCta">Réserver mon échange offert <span class="ar">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO -->
+  <section id="leviers" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <span class="eyebrow">Nos leviers d'acquisition</span>
+        <h2>Chaque levier alimente <span class="grad-text">les autres.</span></h2>
+      </div>
+      <div class="bento">
+        <a href="../services.html" class="tile t-seo" data-reveal>
+          <div class="search"><span aria-hidden="true">🔍</span><span class="typed" id="typed"></span></div>
+          <div class="serp" aria-hidden="true"><div class="top"></div><div></div><div></div></div>
+          <h3>SEO &amp; Croissance organique</h3>
+          <p>Audit technique, stratégie de contenu et netlinking pour dominer durablement les résultats de recherche — local, national ou expert.</p>
+          <span class="from">dès 450 € / mois →</span>
+        </a>
+        <a href="../services.html" class="tile t-ads" data-reveal>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>Publicité &amp; Media Buying</h3>
+          <p>Google, Meta, LinkedIn, TikTok — pilotés à la performance.</p>
+          <span class="from">dès 300 € / mois →</span>
+        </a>
+        <a href="../services.html" class="tile t-soc" data-reveal>
+          <div class="posts" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>Réseaux sociaux</h3>
+          <p>Stratégie éditoriale et contenus qui engagent vraiment.</p>
+          <span class="from">dès 600 € / mois →</span>
+        </a>
+        <a href="../services.html" class="tile t-brand" data-reveal>
+          <div class="swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h3>Contenu &amp; Branding</h3>
+          <p>Identité, copywriting et direction artistique qui marquent.</p>
+          <span class="from">dès 400 € / mois →</span>
+        </a>
+        <a href="../services.html" class="tile t-web" data-reveal>
+          <div class="browser" aria-hidden="true"><div class="b-top"><i></i><i></i><i></i></div><div class="b-body"><i class="h"></i><i></i><i style="width:70%"></i></div></div>
+          <h3>Web Design &amp; Dev</h3>
+          <p>Sites rapides, accessibles, pensés pour convertir.</p>
+          <span class="from">dès 1 500 € →</span>
+        </a>
+        <div class="tile t-data" data-reveal>
+          <div class="ring" aria-hidden="true"><svg viewBox="0 0 160 160"><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" cx="80" cy="80" r="70"/></svg><b>100%</b></div>
+          <div>
+            <h3>Analytics &amp; Reporting — inclus partout</h3>
+            <p style="max-width:620px">Tracking fiable, tableaux de bord clairs et recommandations actionnables. Vous voyez exactement ce que rapporte chaque euro, chaque mois.</p>
+            <span class="from" style="display:block">Pilotage par la donnée, sans jargon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODE horizontal -->
+  <section id="methode" class="hscroll">
+    <div class="hs-sticky">
+      <div class="wrap">
+        <div class="head" style="margin-bottom:44px">
+          <span class="eyebrow" style="color:var(--coral-l)">Votre parcours avec nous</span>
+          <h2 style="color:#fff">Un processus simple, <span class="serif grad-text" style="font-size:1.1em">un résultat sur-mesure.</span></h2>
+        </div>
+      </div>
+      <div class="hs-track" id="hsTrack">
+        <article class="hs-card"><span class="tag">Offert · 30 min</span><span class="n">01</span><h3>Premier échange &amp; diagnostic</h3><p>Audit de vos données, de votre acquisition et de votre marché pour révéler les opportunités invisibles.</p></article>
+        <article class="hs-card"><span class="tag">Semaine 1</span><span class="n">02</span><h3>Stratégie</h3><p>Priorisation des leviers à plus fort impact et feuille de route orientée résultats business. Prix clairs.</p></article>
+        <article class="hs-card"><span class="tag">Semaines 2–4</span><span class="n">03</span><h3>Création &amp; lancement</h3><p>Production des contenus, activation des campagnes et mise en place du système d'acquisition.</p></article>
+        <article class="hs-card"><span class="tag">En continu</span><span class="n">04</span><h3>Optimisation</h3><p>Mesure continue, tests et ajustements pour accélérer la croissance. Reporting clair à chaque étape.</p></article>
+        <article class="hs-card end"><span class="n" style="background:none;-webkit-text-fill-color:#fff;color:#fff">→</span><h3>On commence par l'étape 01 ?</h3><p>Premier échange offert, sans engagement. Réponse sous 24h ouvrées.</p><a href="../contact.html" class="btn">Réserver mon créneau</a></article>
+        <div style="flex:none;width:8vw"></div>
+      </div>
+      <div class="hs-bar"><i id="hsBar"></i></div>
+    </div>
+  </section>
+
+  <!-- SECTEURS -->
+  <section>
+    <div class="wrap">
+      <div class="head c" data-reveal>
+        <span class="eyebrow">Secteurs accompagnés</span>
+        <h2>Des stratégies taillées pour <span class="grad-text">votre marché.</span></h2>
+      </div>
+      <div class="sectors" data-reveal>
+        <a href="../contact.html" class="sector">E-commerce<span>Développez vos ventes en ligne</span></a>
+        <a href="../contact.html" class="sector">SaaS &amp; Tech<span>Générez des leads qualifiés</span></a>
+        <a href="../contact.html" class="sector">Hôtellerie &amp; Restauration<span>Plus de réservations directes</span></a>
+        <a href="../contact.html" class="sector">Immobilier<span>Attirez acquéreurs et investisseurs</span></a>
+        <a href="../contact.html" class="sector">Beauté &amp; Bien-être<span>Visibilité locale</span></a>
+        <a href="../contact.html" class="sector">Retail<span>Plus de clients en magasin</span></a>
+        <a href="../contact.html" class="sector">Santé<span>Développez votre patientèle</span></a>
+        <a href="../contact.html" class="sector">Éducation<span>Plus d'inscriptions</span></a>
+        <a href="../contact.html" class="sector">Artisans &amp; dépannage<span>Appels entrants qualifiés</span></a>
+        <a href="../contact.html" class="sector">Luxe · Genève<span>Formule Prestige FR / CH / EN</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REALISATIONS -->
+  <section id="realisations" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <span class="eyebrow">Réalisations</span>
+        <h2>Des artisans aux marques établies.</h2>
+      </div>
+      <div class="work-grid">
+        <a href="../portfolio.html" class="work" data-reveal><img src="../assets/img/projets/swiss-hydro.webp" alt="Site Swiss Hydro" loading="lazy"><div class="cap"><div><b>Swiss Hydro</b><small>Site web &amp; SEO · Suisse</small></div><span class="go">→</span></div></a>
+        <a href="../portfolio.html" class="work" data-reveal><img src="../assets/img/projets/juliette-lymphotherapeute.webp" alt="Site Juliette Paccani" loading="lazy"><div class="cap"><div><b>Juliette Paccani</b><small>Site web &amp; SEO local</small></div><span class="go">→</span></div></a>
+        <a href="../portfolio.html" class="work" data-reveal><img src="../assets/img/projets/atlas-artisans.webp" alt="Site Atlas Artisans" loading="lazy"><div class="cap"><div><b>Atlas Artisans</b><small>Acquisition locale</small></div><span class="go">→</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:40px">
+    <div class="wrap">
+      <div class="head c" data-reveal>
+        <span class="eyebrow">Questions fréquentes</span>
+        <h2>Tout ce qu'on nous demande <span class="serif grad-text" style="font-size:1.1em">avant de signer.</span></h2>
+      </div>
+      <div class="faq" data-reveal>
+        <div class="qa open"><button aria-expanded="true">Y a-t-il un engagement de durée ?<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>Non. Toutes nos formules sont sans engagement de durée. Nous préférons vous garder grâce aux résultats.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false">Le budget publicitaire est-il inclus ?<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>Seul le budget média (Google, Meta…) s'ajoute à nos honoraires. Vous le fixez vous-même et le réglez directement aux plateformes, sur des comptes à votre nom.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false">Combien coûte un premier accompagnement ?<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>Dès 300 € HT par mois pour démarrer sur un seul levier, puis 990 €, 2 100 € ou 3 500 € pour nos formules omnicanales. Création de site dès 1 500 €.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false">Travaillez-vous avec la Suisse ?<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>Oui. Basés à Divonne-les-Bains, aux portes de Genève, nous accompagnons des entreprises en France, en Suisse et dans toute la francophonie, en français et en anglais.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false">Que contient l'audit gratuit ?<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>Un premier échange offert pour analyser votre acquisition actuelle, votre site et vos concurrents, avec des recommandations concrètes. Réponse sous 24h ouvrées.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="cta" id="cta" data-reveal>
+        <span class="eyebrow" style="color:var(--coral-l)">Premier échange offert</span>
+        <h2 style="margin-top:18px">Prêt à transformer votre potentiel en <span class="serif" style="font-size:1.1em">résultats mesurables</span> ?</h2>
+        <p>Obtenez un audit gratuit de votre acquisition digitale. Sans engagement. Réponse sous 24h ouvrées.</p>
+        <div class="row">
+          <a href="../contact.html" class="btn btn-light">Obtenir mon audit gratuit <span class="ar">→</span></a>
+          <a href="tel:+33651076271" class="btn btn-out">Appeler · +33 6 51 07 62 71</a>
+        </div>
+        <div class="chips"><span>Sans engagement</span><span>Prix affichés</span><span>Équipe FR / EN</span><span>Budget pub à votre nom</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><span>© <span id="yr"></span> Next Value Digital · Beyond marketing</span><span><a href="../services.html">Services</a> · <a href="../tarifs.html">Tarifs</a> · <a href="../blog.html">Blog</a> · <a href="../contact.html">Contact</a></span></div></footer>
+
+<div class="sticky-cta" id="stickyCta"><span class="t">Audit offert · réponse sous 24h</span><a href="../contact.html" class="btn">Je réserve →</a></div>
+<div class="proto-badge">V2 · FLUIDE · <a href="index.html">toutes les versions</a></div>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('yr').textContent = new Date().getFullYear();
+requestAnimationFrame(() => document.body.classList.add('loaded'));
+
+/* logos */
+const logos = ['sos-plomberie','sos-serrurier-sud','lockr','milenia-creations','interpro24','fil-good','drainage-lymphatique','eclat-du-temps','embi','teddy-ets','maison-ferrand','shopta-serrure','artisan-plombier-morbihannais','artisan-serrurier-bordelais','mon-auto-42','thinkgo','secure-lock'];
+document.getElementById('logoTrack').innerHTML = [...logos,...logos].map((l,i)=>`<img src="../assets/img/${l}.webp" alt="${i<logos.length?l.replace(/-/g,' '):''}" ${i>=logos.length?'aria-hidden="true"':''} loading="lazy">`).join('');
+
+/* menu */
+const burger = document.querySelector('.burger'), links = document.getElementById('navLinks'), pill = document.querySelector('.nav-pill');
+burger.addEventListener('click', () => burger.setAttribute('aria-expanded', links.classList.toggle('open')));
+links.querySelectorAll('a').forEach(a => {
+  a.addEventListener('pointerenter', () => { pill.style.opacity = 1; pill.style.left = a.offsetLeft+'px'; pill.style.width = a.offsetWidth+'px'; });
+  a.addEventListener('click', () => links.classList.remove('open'));
+});
+links.addEventListener('pointerleave', () => pill.style.opacity = 0);
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach((el,i) => { el.style.transitionDelay = (i%3)*80+'ms'; io.observe(el); });
+
+/* rotating word */
+const words = [...document.querySelectorAll('.rot span')]; let wi = 0;
+if (!reduce) setInterval(() => { const cur = words[wi]; cur.classList.remove('on'); cur.classList.add('out'); wi = (wi+1)%words.length; const nx = words[wi]; nx.classList.remove('out'); void nx.offsetWidth; nx.classList.add('on'); setTimeout(() => cur.classList.remove('out'), 900); }, 2600);
+
+/* typed search */
+const queries = ['agence marketing genève','plombier urgence bordeaux','site e-commerce rapide','google ads divonne'];
+const typed = document.getElementById('typed'); let qi = 0, ci = 0, del = false;
+(function type(){ const q = queries[qi]; if (!del){ ci++; if (ci > q.length){ del = true; return setTimeout(type, 1400); } } else { ci--; if (ci === 0){ del = false; qi = (qi+1)%queries.length; } } typed.textContent = q.slice(0,ci); setTimeout(type, del ? 30 : 70); })();
+
+/* profiles */
+const [pTitle,pText,pList,pName,pAmt,pNote,pCta] = ['pTitle','pText','pList','pName','pAmt','pNote','pCta'].map(id => document.getElementById(id));
+const P = [
+  {t:'Démarrer sur un seul levier, le plus rentable.', x:"Avec un premier budget, le bon réflexe est de concentrer l'effort là où il rapporte le plus vite, de mesurer, puis d'élargir quand les résultats sont là.", l:['Google Ads ou Social Ads dès 300 €','SEO & référencement dès 450 €','Rapport de performance mensuel'], n:'Pour démarrer', a:'300 €<span> HT / mois</span>', note:'Sans engagement. Budget publicitaire à votre nom, en sus.'},
+  {t:'Plusieurs canaux qui se renforcent.', x:'Le palier où SEO, publicité et contenu travaillent ensemble et se renforcent mutuellement. Le plus choisi par nos clients.', l:['SEO complet (technique + contenu)','1 canal publicitaire géré','Réseaux sociaux + création de contenu','Reporting bimensuel & point stratégique'], n:'Formule Croissance · la plus choisie', a:'2 100 €<span> HT / mois</span>', note:"Ou formule Essentiel à 990 € pour structurer d'abord votre présence."},
+  {t:'Une stratégie omnicanale pilotée à haut niveau.', x:'Une stratégie complète pilotée par nos deux fondateurs, avec un reporting hebdomadaire et un accès prioritaire.', l:['Google Ads + Social Ads','Réseaux sociaux illimités + photo/vidéo','SEO avancé + netlinking, 4 à 8 articles/mois','Reporting hebdomadaire'], n:'Formule 360°', a:'3 500 €<span> HT / mois</span>', note:'Marque de luxe ? Formule Prestige à 4 800 €, multi-marchés FR / CH / EN.'}
+];
+const segBtns = [...document.querySelectorAll('.seg button')], ind = document.querySelector('.seg .ind'), bodies = document.querySelectorAll('.pane-body');
+function setP(i, anim=true){
+  segBtns.forEach((b,j) => b.setAttribute('aria-selected', j===i));
+  ind.style.transform = `translateX(${i*100}%)`;
+  const apply = () => {
+    const p = P[i];
+    pTitle.textContent = p.t; pText.textContent = p.x; pList.innerHTML = p.l.map(x=>`<li>${x}</li>`).join('');
+    pName.textContent = p.n; pAmt.innerHTML = p.a; pNote.textContent = p.note;
+    pCta.href = '../contact.html?formule=' + encodeURIComponent(p.n);
+    bodies.forEach(b => b.classList.remove('swap'));
+  };
+  if (!anim) return apply();
+  bodies.forEach(b => b.classList.add('swap')); setTimeout(apply, 280);
+}
+segBtns.forEach((b,i) => b.addEventListener('click', () => setP(i)));
+setP(0, false);
+
+/* FAQ */
+document.querySelectorAll('.qa button').forEach(b => b.addEventListener('click', () => { const q = b.parentElement, o = !q.classList.contains('open'); q.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }));
+
+/* CTA spotlight */
+const cta = document.getElementById('cta');
+cta.addEventListener('pointermove', e => { const r = cta.getBoundingClientRect(); cta.style.setProperty('--x', (e.clientX-r.left)+'px'); cta.style.setProperty('--y', (e.clientY-r.top)+'px'); });
+
+/* liquid tilt */
+const liq = document.getElementById('liquid'); let lm = {x:0,y:0};
+liq.addEventListener('pointermove', e => { const r = liq.getBoundingClientRect(); lm.x = (e.clientX-r.left)/r.width-.5; lm.y = (e.clientY-r.top)/r.height-.5; if (!reduce){ liq.style.setProperty('--ry', lm.x*10+'deg'); liq.style.setProperty('--rx', -lm.y*10+'deg'); } });
+liq.addEventListener('pointerleave', () => { liq.style.setProperty('--ry','0deg'); liq.style.setProperty('--rx','0deg'); });
+
+/* scroll: header hide, horizontal section, sticky cta */
+const header = document.querySelector('header'), hs = document.querySelector('.hscroll'), hsTrack = document.getElementById('hsTrack'), hsBar = document.getElementById('hsBar'), sticky = document.getElementById('stickyCta');
+let lastY = 0, hsX = 0, hsTarget = 0;
+function onScroll(){
+  const y = scrollY;
+  header.classList.toggle('hide', y > 300 && y > lastY && !links.classList.contains('open')); lastY = y;
+  const docH = document.documentElement.scrollHeight - innerHeight;
+  sticky.classList.toggle('show', y > innerHeight && y < docH - 600);
+  if (innerWidth > 760){
+    const r = hs.getBoundingClientRect(), total = hs.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / total));
+    hsTarget = -p * (hsTrack.scrollWidth - innerWidth);
+    hsBar.style.width = p*100+'%';
+  }
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+(function lerp(){ hsX += (hsTarget - hsX) * (reduce ? 1 : .12); if (innerWidth > 760) hsTrack.style.transform = `translate3d(${hsX}px,0,0)`; requestAnimationFrame(lerp); })();
+
+/* Liquid WebGL mesh gradient */
+const c = document.getElementById('liq'), gl = c.getContext('webgl', {premultipliedAlpha:false});
+if (gl){
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float; uniform vec2 uR; uniform float uT; uniform vec2 uM;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){
+    vec2 uv=gl_FragCoord.xy/uR; vec2 p=uv*2.4; float t=uT*.08;
+    vec2 q=vec2(fbm(p+vec2(0.,t)),fbm(p+vec2(5.2,1.3)-t));
+    vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.4+uM),fbm(p+3.*q+vec2(8.3,2.8)-t*1.1));
+    float f=fbm(p+2.6*r);
+    vec3 vi=vec3(.424,.298,.961), ma=vec3(.725,.325,.604), co=vec3(.886,.51,.361), pe=vec3(.976,.937,.965), dk=vec3(.29,.184,.796);
+    vec3 col=mix(dk,vi,smoothstep(.1,.5,f));
+    col=mix(col,ma,smoothstep(.35,.75,length(q)*.9));
+    col=mix(col,co,smoothstep(.55,.95,r.x));
+    col=mix(col,pe,smoothstep(.7,1.05,f*q.y*1.6)*.7);
+    col+= (h(gl_FragCoord.xy+uT)-.5)*.035;
+    gl_FragColor=vec4(col,1.);
+  }`;
+  const mk = (t,s) => { const o = gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, mk(gl.VERTEX_SHADER,vs)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uR = gl.getUniformLocation(pr,'uR'), uT = gl.getUniformLocation(pr,'uT'), uM = gl.getUniformLocation(pr,'uM');
+  function rs(){ const d = Math.min(devicePixelRatio||1, 1.5); c.width = c.clientWidth*d*.6; c.height = c.clientHeight*d*.6; gl.viewport(0,0,c.width,c.height); }
+  addEventListener('resize', rs); rs();
+  let vis = true, sm = {x:0,y:0};
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) requestAnimationFrame(loop); }).observe(c);
+  const t0 = performance.now();
+  function loop(now){ if (!vis) return; sm.x += (lm.x-sm.x)*.05; sm.y += (lm.y-sm.y)*.05; gl.uniform2f(uR,c.width,c.height); gl.uniform1f(uT, reduce ? 10 : (now-t0)/1000 + 10); gl.uniform2f(uM, sm.x*.8, sm.y*.8); gl.drawArrays(gl.TRIANGLES,0,3); if (!reduce) requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propositions de refonte — Next Value Digital</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../assets/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--violet:#6C4CF5;--magenta:#B9539A;--coral:#E2825C;--ink:#0B0A14;--paper:#FAF9FC;--line:#E5E1F2;--muted:#6A6680;--grad:linear-gradient(120deg,#6C4CF5,#B9539A 50%,#E2825C);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:70px 28px}
+.top{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:700;letter-spacing:.06em;font-size:.86rem;margin-bottom:60px}
+.top img{width:32px}
+h1{font-family:"Space Grotesk";font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.04em;line-height:1;margin:0 0 16px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{color:var(--muted);max-width:640px;font-size:1.06rem;line-height:1.6;margin:0 0 50px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover{transform:translateY(-8px);box-shadow:0 40px 80px -40px rgba(74,47,203,.4)}
+.prev{height:220px;position:relative;overflow:hidden}
+.p1{background:radial-gradient(60% 70% at 70% 50%,rgba(185,83,154,.55),transparent 60%),radial-gradient(40% 50% at 80% 40%,rgba(108,76,245,.6),transparent 70%),#06050C}
+.p2{background:#F0EDF9}
+.p2::after{content:"";position:absolute;right:8%;top:14%;width:46%;height:72%;border-radius:22px;background:radial-gradient(70% 60% at 30% 30%,#6C4CF5,transparent 70%),radial-gradient(60% 60% at 70% 70%,#E2825C,transparent 70%),radial-gradient(50% 50% at 60% 30%,#B9539A,transparent 70%),#E9E3FA;filter:saturate(1.1)}
+.p3{background:radial-gradient(60% 60% at 50% 100%,rgba(108,76,245,.25),transparent 70%),#FAF9FC;perspective:600px}
+.p3 i{position:absolute;top:50%;left:50%;width:90px;height:110px;margin:-55px 0 0 -45px;border-radius:14px;background:var(--grad);box-shadow:0 20px 40px -14px rgba(74,47,203,.5)}
+.p3 i:nth-child(1){transform:rotateY(-50deg) translateX(-110px);opacity:.6}.p3 i:nth-child(2){transform:translateZ(30px)}.p3 i:nth-child(3){transform:rotateY(50deg) translateX(110px);opacity:.6}
+.prev .lbl{position:absolute;left:20px;top:20px;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink);z-index:2}
+.prev .h{position:absolute;left:20px;bottom:20px;font-family:"Space Grotesk";font-weight:600;font-size:1.5rem;line-height:1;letter-spacing:-.03em;z-index:2}
+.p1 .h{color:#fff}
+.body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.body h2{font-family:"Space Grotesk";font-size:1.5rem;margin:0 0 8px;letter-spacing:-.02em}
+.body p{color:var(--muted);font-size:.93rem;line-height:1.6;margin:0 0 16px}
+.body ul{padding:0;margin:0 0 22px;display:grid;gap:8px}
+.body li{list-style:none;font-size:.88rem;display:flex;gap:10px}
+.body li::before{content:"";flex:none;width:7px;height:7px;margin-top:7px;border-radius:50%;background:var(--grad)}
+.go{margin-top:auto;display:inline-flex;justify-content:center;padding:14px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;font-size:.92rem;transition:background .4s}
+.card:hover .go{background:var(--magenta)}
+.ux{margin-top:70px;border-radius:28px;background:#fff;border:1px solid var(--line);padding:40px}
+.ux h3{font-family:"Space Grotesk";font-size:1.5rem;margin:0 0 20px;letter-spacing:-.02em}
+.ux-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.ux-grid b{display:block;font-family:"Space Grotesk";margin-bottom:6px}
+.ux-grid p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
+@media (max-width:960px){.grid,.ux-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../index.html" class="top"><img src="../assets/img/NextValue.png" alt="">NEXT VALUE DIGITAL</a>
+  <h1>Trois directions pour<br>la <span>nouvelle page d'accueil.</span></h1>
+  <p class="intro">Mêmes couleurs (violet → magenta → corail), mêmes textes et mêmes offres que le site actuel. Chaque version propose une ambiance, des animations et un parcours client différents. Ouvrez-les, scrollez, cliquez : tout est interactif.</p>
+
+  <div class="grid">
+    <a href="v1-futuriste.html" class="card">
+      <div class="prev p1"><span class="lbl">V1</span><span class="h">Futuriste</span></div>
+      <div class="body">
+        <h2>Futuriste · 3D WebGL</h2>
+        <p>Fond sombre, interface type « poste de pilotage ». Une nébuleuse de 16 000 particules en 3D qui change de forme selon la section.</p>
+        <ul>
+          <li>Particules 3D : triskel (votre logo) → sphère → nœud → vague de données</li>
+          <li>Réagit à la souris, curseur personnalisé, boutons magnétiques</li>
+          <li>Tableau de bord interactif + cartes holographiques</li>
+          <li>Diagnostic en 3 questions avec la formule et son prix</li>
+        </ul>
+        <span class="go">Ouvrir la V1 →</span>
+      </div>
+    </a>
+    <a href="v2-fluide.html" class="card">
+      <div class="prev p2"><span class="lbl">V2</span><span class="h">Fluide</span></div>
+      <div class="body">
+        <h2>Fluide · premium clair</h2>
+        <p>La plus proche de votre identité actuelle, en plus élégant. Un gradient liquide animé en temps réel, des transitions douces partout.</p>
+        <ul>
+          <li>Gradient liquide WebGL + cartes en verre inclinables en 3D</li>
+          <li>« Où en êtes-vous ? » : 3 profils → offre et prix adaptés</li>
+          <li>Méthode en défilement horizontal, grille « bento » animée</li>
+          <li>FAQ qui lève les objections, barre de contact collante</li>
+        </ul>
+        <span class="go">Ouvrir la V2 →</span>
+      </div>
+    </a>
+    <a href="v3-immersive.html" class="card">
+      <div class="prev p3"><i></i><i></i><i></i><span class="lbl">V3</span><span class="h">Immersive 3D</span></div>
+      <div class="body">
+        <h2>Immersive · 3D &amp; récit</h2>
+        <p>Une expérience qui raconte le parcours client. Le visiteur manipule, explore et se projette avant même de vous contacter.</p>
+        <ul>
+          <li>Carrousel 3D des 6 leviers, à faire tourner à la souris ou au doigt</li>
+          <li>Téléphone 3D qui montre chaque étape : demande → audit → campagnes → résultats</li>
+          <li>Cartes empilées au scroll, mur de logos en perspective</li>
+          <li>Simulateur de budget en temps réel (300 € → Prestige)</li>
+        </ul>
+        <span class="go">Ouvrir la V3 →</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="ux">
+    <h3>Ce qui est commun aux trois (UX &amp; parcours client)</h3>
+    <div class="ux-grid">
+      <div><b>Une seule action principale</b><p>« Audit gratuit » partout, avec un bouton qui reste visible sur mobile. On réduit les choix qui distraient.</p></div>
+      <div><b>Le prix avant l'appel</b><p>Le visiteur trouve sa formule et son prix (diagnostic, profils ou simulateur). Le lien de contact transmet la formule choisie.</p></div>
+      <div><b>Rassurer au bon moment</b><p>Logos clients en haut, « sans engagement », « budget pub à votre nom », « réponse sous 24h » au moment de décider.</p></div>
+      <div><b>Parcours expliqué</b><p>Les 4 étapes (échange offert → stratégie → lancement → optimisation) racontées du point de vue du client.</p></div>
+      <div><b>Fluide et rapide</b><p>Aucune librairie externe : 3D en WebGL natif, animations qui se mettent en pause hors écran.</p></div>
+      <div><b>Accessible</b><p>Respecte « réduire les animations » du système, navigation clavier, contrastes lisibles, version mobile dédiée.</p></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
