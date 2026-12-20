@@ -8,14 +8,169 @@ document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
 
+  // ---------- Ad panels that tell a short story on a loop (Google Ads, Meta) ----------
+  // A round is a chain of steps. A step only counts down while its panel is on screen,
+  // not paused by the visitor and the tab is visible, so the pause button freezes the
+  // story where it is. With reduced motion no story runs: each panel keeps its final state.
+  const isEn = (document.documentElement.lang || "fr").toLowerCase().startsWith("en");
+  const halted = (el) => el.classList.contains("is-paused") || el.classList.contains("v1-off") || document.hidden;
+  const wait = (el, ms) => new Promise((done) => {
+    let left = ms, t = performance.now();
+    const tick = () => {
+      const now = performance.now();
+      if (!halted(el)) left -= now - t;
+      t = now;
+      if (left <= 0) done(); else setTimeout(tick, Math.min(left, 120));
+    };
+    setTimeout(tick, Math.min(ms, 120));
+  });
+  // 0 → 1 over ms, frame by frame; while the panel is halted it only checks back
+  // every 120 ms (no frames drawn off screen or in pause)
+  const play = (el, ms, step) => new Promise((done) => {
+    let p = 0, t = performance.now();
+    const frame = () => {
+      const now = performance.now(), dt = Math.min(64, now - t);
+      t = now;
+      if (halted(el)) { setTimeout(frame, 120); return; }
+      p = Math.min(1, p + dt / ms);
+      step(p);
+      if (p < 1) requestAnimationFrame(frame); else done();
+    };
+    requestAnimationFrame(frame);
+  });
+  const easeInOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const stories = new Map();
+
+  // Google Ads: a search is typed, the results come in with our ad last, it climbs to
+  // first place, gets a tap, and the CTR curve rises from 1.0x to 4.2x. Three searches in turn.
+  document.querySelectorAll(".sea-panel").forEach((panel) => {
+    const typed = panel.querySelector(".sea-typed"), title = panel.querySelector(".sea-ad b");
+    const list = panel.querySelector(".sea-results"), curve = panel.querySelector(".sea-curve");
+    const clip = panel.querySelector(".sea-clip"), head = panel.querySelector(".sea-head"), glow = panel.querySelector(".sea-glow");
+    const plot = panel.querySelector(".sea-plot"), bubble = panel.querySelector(".sea-bubble");
+    if (!typed || !title || !list || !curve || !clip || !head || !glow || !plot || !bubble) return;
+    const queries = (typed.dataset.queries || typed.textContent).split("|");
+    const titles = (title.dataset.titles || title.textContent).split("|");
+    const total = curve.getTotalLength();
+    let shown = 1;
+    // the curve is revealed up to its moving head; the bubble reads the CTR at that height
+    const chart = (p) => {
+      shown = p;
+      const pt = curve.getPointAtLength(p * total);
+      clip.setAttribute("width", (pt.x + 8).toFixed(1));
+      [head, glow].forEach((c) => { c.setAttribute("cx", pt.x.toFixed(1)); c.setAttribute("cy", pt.y.toFixed(1)); });
+      const v = (1 + (3.2 * (88 - pt.y)) / 74).toFixed(1);
+      bubble.textContent = (isEn ? v : v.replace(".", ",")) + "x";
+      const w = plot.clientWidth, k = w / 320, bw = bubble.offsetWidth, bh = bubble.offsetHeight, x = pt.x * k, y = pt.y * k;
+      let bx = x - bw - 12;
+      if (bx < 0) bx = x + 12;
+      bubble.style.transform = `translate(${Math.max(0, Math.min(bx, w - bw)).toFixed(1)}px, ${Math.max(-6, y - bh / 2 - 12).toFixed(1)}px)`;
+    };
+    chart(1);
+    window.addEventListener("load", () => chart(shown));
+    if ("ResizeObserver" in window) new ResizeObserver(() => chart(shown)).observe(plot);
+    // our ad moves from last to first place: measure, swap, then glide from the old spot
+    const climb = () => {
+      const rows = Array.from(list.children), before = rows.map((r) => r.getBoundingClientRect().top);
+      panel.classList.remove("sea-low");
+      const after = rows.map((r) => r.getBoundingClientRect().top);
+      rows.forEach((r, i) => { r.style.transition = "none"; r.style.transform = `translateY(${(before[i] - after[i]).toFixed(1)}px)`; });
+      void list.offsetHeight;
+      rows.forEach((r) => { r.style.transition = ""; r.style.transform = ""; });
+    };
+    stories.set(panel, async () => {
+      for (let q = 0; ; q = (q + 1) % queries.length) {
+        chart(0);
+        title.textContent = titles[q % titles.length];
+        panel.classList.add("sea-wait", "sea-low");
+        panel.classList.remove("sea-out", "sea-click", "sea-done");
+        typed.textContent = "";
+        await wait(panel, 450);
+        for (const ch of queries[q]) { typed.textContent += ch; await wait(panel, 38 + Math.random() * 42); }
+        await wait(panel, 320);
+        panel.classList.remove("sea-wait");
+        await wait(panel, 750);
+        climb();
+        await wait(panel, 1150);
+        panel.classList.add("sea-click");
+        await wait(panel, 420);
+        await play(panel, 1600, (p) => chart(easeInOut(p)));
+        panel.classList.add("sea-done");
+        await wait(panel, 3200);
+        panel.classList.add("sea-out");
+        await wait(panel, 420);
+        while (typed.textContent) { typed.textContent = typed.textContent.slice(0, -1); await wait(panel, 18); }
+      }
+    });
+  });
+
+  // Meta: the feed flicks up and the sponsored post stops in the middle of the screen,
+  // gets a heart and reactions, while the targeting that reached this person lights up.
+  // Three identical stretches of feed: after each flick it jumps back one stretch, unseen.
+  document.querySelectorAll(".meta-panel").forEach((panel) => {
+    const screen = panel.querySelector(".phone-screen"), feed = panel.querySelector(".phone-feed");
+    const ads = Array.from(panel.querySelectorAll(".feed-ad")), tags = Array.from(panel.querySelectorAll(".meta-tag"));
+    if (!screen || !feed || ads.length < 2) return;
+    const likes = ads[0].querySelector(".post-likes b"), base = likes ? +likes.dataset.base || 0 : 0;
+    const count = (n) => n.toLocaleString(isEn ? "en-US" : "fr-FR");
+    const rest = () => Math.max(0, ads[0].offsetTop + ads[0].offsetHeight / 2 - screen.clientHeight / 2);
+    let moving = false;
+    const setY = (y, smooth) => {
+      feed.style.transition = smooth ? "" : "none";
+      feed.style.transform = `translateY(${(-y).toFixed(1)}px)`;
+      if (!smooth) void feed.offsetHeight;
+    };
+    setY(rest(), false);
+    if (reduceMotion) tags.forEach((t) => t.classList.add("is-on"));
+    if ("ResizeObserver" in window) new ResizeObserver(() => { if (!moving) setY(rest(), false); }).observe(screen);
+    stories.set(panel, async () => {
+      for (;;) {
+        if (likes) likes.textContent = count(base);
+        setY(rest(), false);
+        await wait(panel, 700);
+        ads[0].classList.add("is-focus");
+        if (likes) play(panel, 1500, (p) => { likes.textContent = count(Math.round(base + 48 * easeInOut(p))); });
+        for (const t of tags) { await wait(panel, 380); t.classList.add("is-on"); }
+        await wait(panel, 2300);
+        ads[0].classList.remove("is-focus");
+        tags.forEach((t) => t.classList.remove("is-on"));
+        await wait(panel, 300);
+        moving = true;
+        setY(rest() + ads[1].offsetTop - ads[0].offsetTop, true);
+        await wait(panel, 1100);
+        moving = false;
+      }
+    });
+  });
+
+  // LinkedIn: the radar turns once every 6 s and each profile lights up as the sweep
+  // reaches it, so its delay is its angle round the offer (measured: phones change the layout).
+  document.querySelectorAll(".li-stage").forEach((stage) => {
+    const persons = Array.from(stage.querySelectorAll(".li-person")), lines = Array.from(stage.querySelectorAll(".li-line"));
+    const place = () => {
+      const cx = stage.clientWidth / 2, cy = stage.clientHeight / 2;
+      if (!cx || !cy) return;
+      persons.forEach((p, i) => {
+        const a = ((Math.atan2(p.offsetLeft - cx, cy - p.offsetTop) * 180) / Math.PI + 360) % 360;
+        const d = (a / 60).toFixed(2) + "s";
+        p.style.setProperty("--d", d);
+        if (lines[i]) lines[i].style.setProperty("--d", d);
+      });
+    };
+    place();
+    if ("ResizeObserver" in window) new ResizeObserver(place).observe(stage);
+  });
+
   // ---------- Illustrative visuals: laptop / SEA / Meta / LinkedIn ----------
   // Starts the looping parts of a visual once it is on screen: SMIL motion
   // (pulses, tracers, staggered one per element) and the typed search query.
   const startVisual = (el) => {
     if (el.dataset.started) return;
     el.dataset.started = "1";
-    const groups = el.querySelectorAll(".acq-pulse, .li-pulse, .sea-tracer, .dash-tracer");
-    const base = { acq: 1900, linkedin: 1600, sea: 4300, laptop: 2200 }[el.dataset.animate] || 1500;
+    const story = stories.get(el);
+    if (story) story();
+    const groups = el.querySelectorAll(".acq-pulse, .dash-tracer");
+    const base = { acq: 1900, laptop: 2200 }[el.dataset.animate] || 1500;
     groups.forEach((g, i) => {
       setTimeout(() => {
         g.querySelectorAll("animateMotion, animate").forEach((a) => a.beginElement && a.beginElement());
@@ -96,9 +251,10 @@ document.addEventListener("DOMContentLoaded", () => {
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       grad.setAttribute("y2", H);
       const s = box(site), a = box(ana);
+      // each wire leaves from under its lever's label (SEO, SEA…), never through the words
       icons.forEach((el, i) => {
-        const o = box(el);
-        wires[i].setAttribute("d", curve(o.cx, o.b + 2, s.l + s.w * (0.2 + i * 0.2), s.t));
+        const o = box(el), lv = box(el.closest(".acq-lever") || el);
+        wires[i].setAttribute("d", curve(o.cx, lv.b + 4, s.l + s.w * (0.2 + i * 0.2), s.t));
       });
       results.forEach((el, i) => {
         const o = box(el);

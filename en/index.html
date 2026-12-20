@@ -538,8 +538,11 @@ main,header,footer{position:relative;z-index:2}
 /* ---------- Header ---------- */
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--grad);z-index:60}
 header{position:fixed;top:14px;left:0;right:0;z-index:50}
+/* once the page scrolls, a soft dark band sits behind the menu so text never shows through or around it */
+header::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-22px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(6,5,12,.97),rgba(6,5,12,.9) 58%,rgba(6,5,12,0));opacity:0;transition:opacity .4s}
+header.is-scrolled::before{opacity:1}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:999px;
-  background:rgba(12,10,22,.9)}
+  background:rgba(12,10,22,.97)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;font-family:var(--display);font-weight:700;letter-spacing:.08em;font-size:.86rem}
 .brand img{width:30px;height:30px;object-fit:contain}
 .brand small{display:block;font-weight:400;letter-spacing:.32em;font-size:.6rem;color:var(--muted)}
@@ -629,10 +632,44 @@ section{position:relative;padding:130px 0}
 .kpi b{display:block;font-family:var(--display);font-size:1.6rem;font-weight:600}
 .kpi span{font-size:.72rem;color:var(--muted)}
 .kpi em{font-style:normal;font-size:.7rem;color:#5EE6A8;margin-left:6px}
-.mc-chart{height:190px;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid var(--line);padding:10px;position:relative;overflow:hidden}
-.mc-chart svg{width:100%;height:100%}
-.mc-chart path.area{transition:d .9s var(--ease)}
-.mc-chart path.stroke{transition:d .9s var(--ease)}
+.mc-chart{position:relative;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid var(--line);padding:10px 12px 8px}
+.mc-chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;margin-bottom:2px}
+.mc-metric{min-width:0;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-metric b{font-weight:500;color:#D9D4F2}
+.mc-plot{position:relative;height:150px;border-radius:8px;touch-action:pan-y;cursor:crosshair}
+.mc-plot:focus-visible{outline:2px solid var(--violet-l);outline-offset:4px}
+.mc-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mc-grid line{stroke:rgba(169,150,255,.1);stroke-dasharray:3 5}
+.mc-glow{fill:none;stroke:#B9539A;stroke-opacity:.2;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.mc-line{stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mc-tip{fill:#F0AD8C;stroke:#0E0C1C;stroke-width:2;opacity:0;transition:opacity .4s}
+.mc-ring{fill:none;stroke:#F0AD8C;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.mc-screen.is-drawn .mc-tip{opacity:1}
+.mc-screen.is-live .mc-ring{animation:mc-ring 2.4s ease-out infinite}
+.mc-screen.is-paused .mc-ring{animation-play-state:paused}
+@keyframes mc-ring{0%{transform:scale(1);opacity:.85}100%{transform:scale(3.2);opacity:0}}
+.mc-guide{stroke:rgba(243,241,251,.45);stroke-width:1;stroke-dasharray:2 4;opacity:0;transition:opacity .25s}
+.mc-plot.is-scrub .mc-guide{opacity:1}
+.mc-bubble{position:absolute;left:0;top:0;padding:4px 9px;border-radius:999px;background:#F3F1FB;color:#0B0A14;font-size:.72rem;font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none;box-shadow:0 8px 22px -8px rgba(240,173,140,.75);opacity:0;transition:opacity .3s}
+.mc-bubble.is-on{opacity:1}
+.mc-axis{position:relative;height:15px;margin-top:6px;font-family:var(--mono);font-size:.6rem;color:rgba(158,152,191,.75)}
+.mc-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.mc-axis span:first-child{transform:none}
+.mc-axis span:last-child{transform:translateX(-100%)}
+.mc-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.kpi{transition:border-color .5s var(--ease),background .5s var(--ease)}
+.kpi.is-on{border-color:rgba(240,173,140,.5);background:linear-gradient(160deg,rgba(108,76,245,.2),rgba(226,130,92,.08))}
+.kpi.is-on span{color:#E9E5FA}
+.mc-tabs button:focus-visible{outline:2px solid var(--violet-l);outline-offset:2px}
+.mc-pause{position:relative;flex:none;width:28px;height:28px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#D9D4F2;cursor:pointer;transition:border-color .3s,background .3s}
+.mc-pause::before{content:"";position:absolute;inset:-8px}
+.mc-pause:hover{border-color:rgba(169,150,255,.5);background:rgba(169,150,255,.1)}
+.mc-pause:focus-visible{outline:2px solid var(--violet-l);outline-offset:3px}
+.mc-pause[hidden]{display:none}
+.mc-pause svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mc-pause .i-play{display:none;fill:currentColor;stroke:none}
+.mc-screen.is-paused .mc-pause .i-pause{display:none}
+.mc-screen.is-paused .mc-pause .i-play{display:block}
 .mc-note{font-size:.7rem;color:rgba(158,152,191,.7);margin-top:12px;font-family:var(--mono)}
 .mc-list{display:grid;gap:14px;margin-top:30px}
 .mc-list li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;border:1px solid transparent;transition:border-color .4s,background .4s}
@@ -944,27 +981,42 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
         <div class="mc-top">
           <div class="mc-dots"><i></i><i></i><i></i></div>
           <div class="mc-tabs" role="tablist" aria-label="Metrics">
-            <button role="tab" aria-selected="true" data-series="0">Leads</button>
-            <button role="tab" aria-selected="false" data-series="1">ROAS</button>
-            <button role="tab" aria-selected="false" data-series="2">SEO traffic</button>
+            <button type="button" role="tab" id="mcTab0" aria-selected="true" tabindex="0" data-series="0">Leads</button>
+            <button type="button" role="tab" id="mcTab1" aria-selected="false" tabindex="-1" data-series="1">ROAS</button>
+            <button type="button" role="tab" id="mcTab2" aria-selected="false" tabindex="-1" data-series="2">SEO traffic</button>
           </div>
         </div>
         <div class="mc-kpis">
-          <div class="kpi"><span>Leads / month</span><b data-kpi="0">0</b></div>
-          <div class="kpi"><span>ROAS</span><b data-kpi="1">0</b></div>
-          <div class="kpi"><span>CTR</span><b data-kpi="2">0</b></div>
+          <div class="kpi is-on"><span>Leads / month</span><b data-kpi="+847">+847</b></div>
+          <div class="kpi"><span>ROAS</span><b data-kpi="2.4x">2.4x</b></div>
+          <div class="kpi"><span>SEO traffic</span><b data-kpi="×2">×2</b></div>
         </div>
         <div class="mc-chart">
-          <svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="mcStroke" x1="0" x2="1"><stop offset="0" stop-color="#6C4CF5"/><stop offset=".5" stop-color="#B9539A"/><stop offset="1" stop-color="#F0AD8C"/></linearGradient>
-              <linearGradient id="mcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9539A" stop-opacity=".45"/><stop offset="1" stop-color="#6C4CF5" stop-opacity="0"/></linearGradient>
-            </defs>
-            <g stroke="rgba(169,150,255,.1)"><line x1="0" y1="42" x2="400" y2="42"/><line x1="0" y1="85" x2="400" y2="85"/><line x1="0" y1="128" x2="400" y2="128"/></g>
-            <path class="area" fill="url(#mcArea)"/>
-            <path class="stroke" fill="none" stroke="url(#mcStroke)" stroke-width="3" stroke-linecap="round"/>
-            <circle class="tip" r="5" fill="#F0AD8C"/>
-          </svg>
+          <div class="mc-chart-head">
+            <span class="mc-metric" aria-hidden="true"><b>Leads / month</b> · 12 months</span>
+            <button type="button" class="mc-pause" hidden aria-label="Pause animation" data-label-pause="Pause animation" data-label-play="Play animation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+          </div>
+          <div class="mc-plot" role="tabpanel" aria-labelledby="mcTab0" tabindex="0">
+            <svg aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="mcStroke" x1="0" x2="1"><stop offset="0" stop-color="#6C4CF5"/><stop offset=".5" stop-color="#B9539A"/><stop offset="1" stop-color="#F0AD8C"/></linearGradient>
+                <linearGradient id="mcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9539A" stop-opacity=".42"/><stop offset="1" stop-color="#6C4CF5" stop-opacity="0"/></linearGradient>
+                <clipPath id="mcClip"><rect class="mc-clip" x="-20" y="-40" width="0" height="400"/></clipPath>
+              </defs>
+              <g class="mc-grid"></g>
+              <g clip-path="url(#mcClip)">
+                <path class="mc-area" fill="url(#mcArea)"/>
+                <path class="mc-glow"/>
+                <path class="mc-line" fill="none" stroke="url(#mcStroke)"/>
+              </g>
+              <line class="mc-guide"/>
+              <circle class="mc-ring" r="5"/>
+              <circle class="mc-tip" r="4.5"/>
+            </svg>
+            <span class="mc-bubble" aria-hidden="true"></span>
+            <p class="mc-sr">Leads per month over 12 months: from 272 in January to 847 in December (illustrative data).</p>
+          </div>
+          <div class="mc-axis" aria-hidden="true"></div>
         </div>
         <div class="mc-note">// Illustrative dashboard — yours is built on your real data</div>
       </div>
@@ -1194,29 +1246,188 @@ if (!isTouch && !reduce){
   });
 }
 
-/* ---------- Mission control chart ---------- */
-const series = [
-  {k:['+847','2.4x','+38%'], d:[150,140,142,120,118,96,90,70,62,40,30]},
-  {k:['+612','3.1x','+29%'], d:[130,134,118,112,96,100,80,72,58,52,38]},
-  {k:['+1 204','2.7x','+44%'], d:[155,150,148,140,128,110,96,74,56,36,18]}
-];
-const area = document.querySelector('.mc-chart .area'), stroke = document.querySelector('.mc-chart .stroke'), tip = document.querySelector('.mc-chart .tip');
-function pathFor(d){ const step = 400/(d.length-1); let p = `M0 ${d[0]}`; for (let i=1;i<d.length;i++){ const x0=(i-1)*step, x1=i*step, cxp=(x0+x1)/2; p += ` C${cxp} ${d[i-1]} ${cxp} ${d[i]} ${x1} ${d[i]}`; } return p; }
-function setSeries(i){
-  const p = pathFor(series[i].d); stroke.setAttribute('d', p); area.setAttribute('d', p+' L400 170 L0 170 Z');
-  tip.setAttribute('cx', 400); tip.setAttribute('cy', series[i].d.at(-1));
-  document.querySelectorAll('[data-kpi]').forEach((el,j) => animateText(el, series[i].k[j]));
-  document.querySelectorAll('.mc-tabs button').forEach((b,j) => b.setAttribute('aria-selected', j===i));
-}
-function animateText(el, target){
-  const m = target.match(/^([^\d]*)([\d\s.,]+)(.*)$/); if (!m || reduce){ el.textContent = target; return; }
-  const end = parseFloat(m[2].replace(/\s/g,'').replace(',','.')), dec = (m[2].split('.')[1]||'').length, t0 = performance.now();
-  (function f(t){ const k = Math.min(1,(t-t0)/900), e = 1-Math.pow(1-k,4); let v = (end*e).toFixed(dec); if (end>=1000) v = Math.round(end*e).toLocaleString('en-GB'); el.textContent = m[1]+v+m[3]; if (k<1) requestAnimationFrame(f); })(t0);
-}
-document.querySelectorAll('.mc-tabs button').forEach(b => b.addEventListener('click', () => { setSeries(+b.dataset.series); clearInterval(autoTab); }));
-let tabIdx = 0, autoTab;
-new IntersectionObserver(([e], o) => { if (e.isIntersecting){ setSeries(0); autoTab = setInterval(() => setSeries(tabIdx = (tabIdx+1)%3), 4200); o.disconnect(); } }, {threshold:.4}).observe(document.querySelector('.mc-screen'));
-setSeries(0);
+/* ---------- Mission control chart ----------
+   One smooth curve per metric (monotone cubic: no bumps, no overshoot), drawn in once on screen,
+   then morphed point by point between tabs (works in Safari, which cannot transition the d property).
+   The tabs follow the ARIA pattern (arrow keys, selection follows focus); the cycle through them
+   stops for good as soon as the visitor picks one, and the pause button stops it at any time. */
+(() => {
+  const screen = document.querySelector('.mc-screen');
+  if (!screen) return;
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], TICKS = [0, 4, 8, 11];
+  const SERIES = [
+    { name: 'Leads / month', end: '+847', d: [272,301,338,362,418,455,512,568,621,694,768,847],
+      fmt: v => Math.round(v).toLocaleString('en-US'),
+      sr: 'Leads per month over 12 months: from 272 in January to 847 in December (illustrative data).' },
+    { name: 'ROAS', end: '2.4x', d: [1.2,1.3,1.25,1.45,1.6,1.7,1.75,1.95,2.05,2.2,2.3,2.4],
+      fmt: v => v.toFixed(1) + 'x',
+      sr: 'ROAS over 12 months: from 1.2x in January to 2.4x in December (illustrative data).' },
+    { name: 'SEO traffic', end: '×2', d: [100,102,105,110,116,123,131,141,152,165,181,200],
+      fmt: v => '×' + (v % 100 ? (v / 100).toFixed(1) : v / 100),
+      sr: 'SEO traffic over 12 months: doubled between January and December (illustrative data).' }
+  ];
+  const tabs = [...screen.querySelectorAll('[role="tab"]')], cards = [...screen.querySelectorAll('.kpi')];
+  const plot = screen.querySelector('.mc-plot'), svg = plot.querySelector('svg');
+  const grid = svg.querySelector('.mc-grid'), clip = svg.querySelector('.mc-clip');
+  const area = svg.querySelector('.mc-area'), glow = svg.querySelector('.mc-glow'), line = svg.querySelector('.mc-line');
+  const tip = svg.querySelector('.mc-tip'), ring = svg.querySelector('.mc-ring'), guide = svg.querySelector('.mc-guide');
+  const bubble = plot.querySelector('.mc-bubble'), sr = plot.querySelector('.mc-sr');
+  const metric = screen.querySelector('.mc-metric b'), axis = screen.querySelector('.mc-axis'), pauseBtn = screen.querySelector('.mc-pause');
+  const N = 12, PAD = { t: 18, r: 12, b: 6, l: 5 };
+  let W = 0, H = 0, sel = 0, drawP = reduce ? 1 : 0, drawn = false, scrubI = -1, paused = false, raf = 0;
+  const norm = (i) => { const d = SERIES[i].d, mn = Math.min(...d), mx = Math.max(...d), lo = mn - (mx - mn) * 0.12, hi = mx + (mx - mn) * 0.04; return d.map((v) => (v - lo) / (hi - lo)); };
+  let cur = norm(0);
+  const X = (i) => PAD.l + i * (W - PAD.l - PAD.r) / (N - 1);
+  const Y = (t) => PAD.t + (1 - t) * (H - PAD.t - PAD.b);
+  const f1 = (v) => v.toFixed(1);
+  function geom(vals) {
+    const xs = vals.map((_, i) => X(i)), ys = vals.map(Y), s = [], m = [];
+    for (let i = 0; i < N - 1; i++) s[i] = (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]);
+    m[0] = s[0]; m[N - 1] = s[N - 2];
+    for (let i = 1; i < N - 1; i++) m[i] = s[i - 1] * s[i] <= 0 ? 0 : (s[i - 1] + s[i]) / 2;
+    for (let i = 0; i < N - 1; i++) {
+      if (!s[i]) { m[i] = 0; m[i + 1] = 0; continue; }
+      const a = m[i] / s[i], b = m[i + 1] / s[i], h = a * a + b * b;
+      if (h > 9) { const k = 3 / Math.sqrt(h); m[i] = k * a * s[i]; m[i + 1] = k * b * s[i]; }
+    }
+    return { xs, ys, m };
+  }
+  function pathD(g) {
+    let p = `M${f1(g.xs[0])} ${f1(g.ys[0])}`;
+    for (let i = 0; i < N - 1; i++) {
+      const h = (g.xs[i + 1] - g.xs[i]) / 3;
+      p += ` C${f1(g.xs[i] + h)} ${f1(g.ys[i] + g.m[i] * h)} ${f1(g.xs[i + 1] - h)} ${f1(g.ys[i + 1] - g.m[i + 1] * h)} ${f1(g.xs[i + 1])} ${f1(g.ys[i + 1])}`;
+    }
+    return p;
+  }
+  // with control points at the thirds, x moves linearly along each segment: y at any x is exact
+  function yAt(g, x) {
+    const step = g.xs[1] - g.xs[0], i = Math.min(N - 2, Math.max(0, Math.floor((x - g.xs[0]) / step)));
+    const h = step / 3, t = Math.min(1, Math.max(0, (x - g.xs[i]) / step)), u = 1 - t;
+    return u * u * u * g.ys[i] + 3 * u * u * t * (g.ys[i] + g.m[i] * h) + 3 * u * t * t * (g.ys[i + 1] - g.m[i + 1] * h) + t * t * t * g.ys[i + 1];
+  }
+  function render() {
+    if (!W) return;
+    const g = geom(cur), d = pathD(g);
+    line.setAttribute('d', d); glow.setAttribute('d', d);
+    area.setAttribute('d', `${d} L${f1(g.xs[N - 1])} ${H} L${f1(g.xs[0])} ${H} Z`);
+    const head = PAD.l + drawP * (W - PAD.l - PAD.r);
+    clip.setAttribute('width', Math.max(0, head + 26));
+    const tx = scrubI >= 0 ? g.xs[scrubI] : head, ty = scrubI >= 0 ? g.ys[scrubI] : yAt(g, head);
+    for (const c of [tip, ring]) { c.setAttribute('cx', f1(tx)); c.setAttribute('cy', f1(ty)); }
+    guide.setAttribute('x1', f1(tx)); guide.setAttribute('x2', f1(tx)); guide.setAttribute('y1', f1(ty + 8)); guide.setAttribute('y2', H);
+    const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    let bx = tx - bw - 12; if (bx < 0) bx = tx + 12; bx = Math.max(0, Math.min(bx, W - bw));
+    const by = Math.max(-8, Math.min(ty - bh / 2 - 12, H - bh));
+    bubble.style.transform = `translate(${f1(bx)}px, ${f1(by)}px)`;
+  }
+  function layout() {
+    W = plot.clientWidth; H = plot.clientHeight;
+    if (!W || !H) return;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    grid.innerHTML = [0.22, 0.52, 0.82].map((k) => { const y = f1(PAD.t + k * (H - PAD.t - PAD.b)); return `<line x1="0" x2="${W}" y1="${y}" y2="${y}"/>`; }).join('');
+    axis.innerHTML = TICKS.map((i) => `<span style="left:${(X(i) / W * 100).toFixed(2)}%">${MONTHS[i]}</span>`).join('');
+    render();
+  }
+  function showBubble() {
+    const s = SERIES[sel];
+    bubble.textContent = scrubI >= 0 ? `${MONTHS[scrubI]} · ${s.fmt(s.d[scrubI])}` : s.end;
+    render();
+    bubble.classList.add('is-on');
+  }
+  const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  function tween(ms, step, done) {
+    cancelAnimationFrame(raf);
+    const t0 = performance.now();
+    const tick = (now) => { const k = Math.min(1, (now - t0) / ms); step(ease(k)); if (k < 1) raf = requestAnimationFrame(tick); else if (done) done(); };
+    raf = requestAnimationFrame(tick);
+  }
+  function select(i, focus) {
+    sel = i;
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); t.tabIndex = j === i ? 0 : -1; });
+    cards.forEach((c, j) => c.classList.toggle('is-on', j === i));
+    plot.setAttribute('aria-labelledby', tabs[i].id);
+    metric.textContent = SERIES[i].name;
+    sr.textContent = SERIES[i].sr;
+    if (focus) tabs[i].focus();
+    const from = cur.slice(), to = norm(i);
+    if (reduce || !drawn || drawP < 1) { cur = to; render(); if (drawn && drawP === 1) showBubble(); return; }
+    bubble.classList.remove('is-on');
+    tween(850, (e) => { cur = from.map((v, j) => v + (to[j] - v) * e); render(); }, showBubble);
+  }
+  function countUp(el) {
+    const target = el.dataset.kpi, m = target.match(/^([^\d]*)(\d+(?:[.,]\d+)?)(.*)$/);
+    if (!m || reduce) { el.textContent = target; return; }
+    const sep = m[2].includes(',') ? ',' : '.', end = parseFloat(m[2].replace(',', '.')), dec = (m[2].split(/[.,]/)[1] || '').length, t0 = performance.now();
+    const step = (now) => { const k = Math.min(1, (now - t0) / 1100); el.textContent = k < 1 ? m[1] + (end * (1 - Math.pow(1 - k, 4))).toFixed(dec).replace('.', sep) + m[3] : target; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  // automatic tour of the three tabs: only on screen, never while paused or once the visitor took over
+  let tookOver = false, acc = 0, last = 0, timer = 0;
+  function startTour() {
+    if (reduce || tookOver) return;
+    last = performance.now();
+    timer = setInterval(() => {
+      const now = performance.now(), dt = now - last; last = now;
+      if (paused || document.hidden || scrubI >= 0 || screen.classList.contains('is-off')) return;
+      if ((acc += dt) >= 4800) { acc = 0; select((sel + 1) % SERIES.length); }
+    }, 200);
+  }
+  const takeOver = () => { tookOver = true; clearInterval(timer); };
+  function drawIn() {
+    if (drawn) return;
+    drawn = true;
+    screen.classList.add('is-drawn');
+    cards.forEach((c) => countUp(c.querySelector('b')));
+    if (reduce) { drawP = 1; render(); showBubble(); return; }
+    tween(1500, (e) => { drawP = e; render(); }, () => { showBubble(); screen.classList.add('is-live'); startTour(); });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { takeOver(); if (i !== sel) select(i); });
+    t.addEventListener('keydown', (e) => {
+      const k = e.key, n = SERIES.length;
+      const j = k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowLeft' ? (i + n - 1) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+      if (j < 0) return;
+      e.preventDefault(); takeOver(); select(j, true);
+    });
+  });
+  // hover or touch the chart: the month under the finger and its value
+  const pick = (e) => {
+    if (!drawn || drawP < 1) return;
+    const r = plot.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(N - 1, Math.round((x - PAD.l) / ((W - PAD.l - PAD.r) / (N - 1)))));
+    if (i === scrubI) return;
+    scrubI = i; plot.classList.add('is-scrub'); showBubble();
+  };
+  let scrubT = 0;
+  const endScrub = () => { clearTimeout(scrubT); if (scrubI < 0) return; scrubI = -1; plot.classList.remove('is-scrub'); showBubble(); };
+  plot.addEventListener('pointermove', pick);
+  plot.addEventListener('pointerdown', (e) => { clearTimeout(scrubT); pick(e); });
+  plot.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') scrubT = setTimeout(endScrub, 1800); });
+  plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') endScrub(); });
+  plot.addEventListener('pointercancel', endScrub);
+  if (!reduce && pauseBtn) {
+    pauseBtn.hidden = false;
+    pauseBtn.addEventListener('click', () => {
+      paused = screen.classList.toggle('is-paused');
+      pauseBtn.setAttribute('aria-label', pauseBtn.dataset[paused ? 'labelPlay' : 'labelPause']);
+    });
+  }
+  layout();
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(plot);
+  addEventListener('load', layout);
+  if (reduce || !('IntersectionObserver' in window)) drawIn();
+  else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { drawIn(); o.disconnect(); } }, { threshold: 0.35 }).observe(plot);
+})();
+// a dark band behind the menu once the page has scrolled
+(() => {
+  const hdr = document.querySelector('header');
+  if (!hdr) return;
+  let on = null, tick = false;
+  const upd = () => { tick = false; const v = scrollY > 24; if (v !== on) { on = v; hdr.classList.toggle('is-scrolled', v); } };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+})();
 
 /* ---------- Journey timeline ---------- */
 const steps = [...document.querySelectorAll('.step')], fill = document.getElementById('trackFill'), trackEl = document.querySelector('.track'), stepNum = document.getElementById('stepNum');
