@@ -55,7 +55,7 @@
         ['SEO-optimised blog posts', 'Newsletters', 'Ready-to-publish content']) },
     idk: { p: 0, t: t('Je ne sais pas encore', 'Not sure yet'), d: t('On vous conseille le bon levier', "We'll suggest the right lever") }
   };
-  const LEV_ORDER = ['ga', 'cm', 'sa', 'seo', 'web', 'txt', 'idk'];
+  const LEV_ORDER = ['ga', 'sa', 'txt', 'seo', 'web', 'cm', 'idk']; // du moins cher au plus cher
   const GOALS = [
     { k: 'leads', t: t('Plus de demandes clients', 'More customer enquiries'), d: t('Appels, devis, rendez-vous', 'Calls, quotes, appointments') },
     { k: 'sales', t: t('Plus de ventes en ligne', 'More online sales'), d: t('E-commerce, réservations', 'E-commerce, bookings') },

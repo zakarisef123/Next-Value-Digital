@@ -2,7 +2,7 @@
 
 > Next Value Digital est une agence marketing digital basée à Divonne-les-Bains (Ain, France), aux portes de Genève. Elle pilote Google Ads, réseaux sociaux (community management et publicité Meta, TikTok, LinkedIn), SEO et sites web pour des entreprises en France, en Suisse et dans toute la francophonie. Accompagnement sans engagement de durée, dès 300 € HT par mois.
 
-Ce fichier reprend le texte des pages publiques de https://nextvaluedigital.com/ (version française, puis version anglaise), sans la navigation ni les éléments d'interface. Version courte avec la liste des pages : https://nextvaluedigital.com/llms.txt. Mis à jour le 2026-12-19.
+Ce fichier reprend le texte des pages publiques de https://nextvaluedigital.com/ (version française, puis version anglaise), sans la navigation ni les éléments d'interface. Version courte avec la liste des pages : https://nextvaluedigital.com/llms.txt. Mis à jour le 2026-12-20.
 
 ---
 
@@ -45,30 +45,30 @@ Nos leviers d'acquisition
 
 Nous orchestrons chaque levier pour qu'il alimente les autres. Une stratégie omnicanale unique, jamais des actions en silo.
 
-##### SEO & Croissance organique
-
-Audit technique, contenu et netlinking pour dominer durablement les résultats de recherche.
-dès 450 €/mois
-
 ##### Publicité & Media Buying
 
 Google, Meta, LinkedIn et TikTok pilotés à la performance, du ciblage à l'optimisation continue.
 dès 300 €/mois
-
-##### Réseaux sociaux
-
-Stratégie éditoriale, création de contenu et community management qui engagent vraiment.
-dès 600 €/mois
 
 ##### Contenu & Branding
 
 Identité de marque, copywriting et direction artistique pour une signature qui marque.
 dès 400 €/mois
 
+##### SEO & Croissance organique
+
+Audit technique, contenu et netlinking pour dominer durablement les résultats de recherche.
+dès 450 €/mois
+
 ##### Web Design & Dev
 
 Du one-page à l'e-commerce, des sites rapides, accessibles et pensés pour convertir dès la première visite.
 dès 500 €
+
+##### Réseaux sociaux
+
+Stratégie éditoriale, création de contenu et community management qui engagent vraiment.
+dès 600 €/mois
 
 ##### Analytics & Reporting
 
@@ -274,7 +274,7 @@ Agence réseaux sociaux · Genève & Divonne-les-Bains
 
 Stratégie éditoriale, création de contenus, community management et campagnes Meta, TikTok et LinkedIn Ads : nous faisons de vos réseaux sociaux un vrai canal d'acquisition, aligné avec votre identité de marque.
 
-Réseaux sociaux dès 600 € HT / mois · Social Ads dès 300 € HT / mois · Sans engagement de durée · Budget publicitaire à votre nom
+Social Ads dès 300 € HT / mois · Réseaux sociaux dès 600 € HT / mois · Sans engagement de durée · Budget publicitaire à votre nom
 
 Ce que nous gérons
 
@@ -884,9 +884,9 @@ Avec un premier budget, le bon réflexe est de concentrer l'effort là où il ra
 
 Assez pour installer une présence régulière et un premier canal d'acquisition, avec un suivi mensuel de vos résultats.
 
-- Formule Essentiel 990 € / mois
-- Deux leviers combinés dès 750 € / mois
 - Réseaux sociaux dès 600 € / mois
+- Deux leviers combinés dès 750 € / mois
+- Formule Essentiel 990 € / mois
 
 ##### Accélérer sur plusieurs canaux
 
@@ -917,24 +917,6 @@ Idéal pour un premier budget : nous activons le levier le plus rentable pour vo
 
 Campagnes Google Ads créées, gérées et optimisées, du premier test à la montée en budget.
 
-##### Création de site web
-
-Dès 500 €
-
-Du one-page au site e-commerce ou sur-mesure, des sites pensés pour convertir dès la première visite.
-
-##### Réseaux sociaux
-
-À partir de 600 € / mois
-
-Community management, création de contenu et stratégie éditoriale sur les plateformes clés.
-
-##### SEO & référencement
-
-À partir de 450 € / mois
-
-Référencement naturel local, national ou expert, structuré pour durer.
-
 ##### Social Ads
 
 À partir de 300 € / mois
@@ -946,6 +928,24 @@ Campagnes Meta, TikTok et LinkedIn Ads gérées et optimisées, hors budget méd
 À partir de 400 € / mois
 
 Articles de blog, newsletters et contenus optimisés SEO, prêts à publier.
+
+##### SEO & référencement
+
+À partir de 450 € / mois
+
+Référencement naturel local, national ou expert, structuré pour durer.
+
+##### Création de site web
+
+Dès 500 €
+
+Du one-page au site e-commerce ou sur-mesure, des sites pensés pour convertir dès la première visite.
+
+##### Réseaux sociaux
+
+À partir de 600 € / mois
+
+Community management, création de contenu et stratégie éditoriale sur les plateformes clés.
 
 ##### Formations Ads
 
@@ -1937,30 +1937,30 @@ Our acquisition levers
 
 We orchestrate every lever so each one feeds the others. One omnichannel strategy, never siloed actions.
 
-##### SEO & Organic growth
-
-Technical audit, content and link building to lead search results for the long run.
-from €450/month
-
 ##### Advertising & Media Buying
 
 Google, Meta, LinkedIn and TikTok managed for performance, from targeting to ongoing optimization.
 from €300/month
-
-##### Social media
-
-Editorial strategy, content creation and community management that truly engage.
-from €600/month
 
 ##### Content & Branding
 
 Brand identity, copywriting and art direction for a signature people remember.
 from €400/month
 
+##### SEO & Organic growth
+
+Technical audit, content and link building to lead search results for the long run.
+from €450/month
+
 ##### Web Design & Dev
 
 From one-page sites to e-commerce: fast, accessible websites built to convert from the very first visit.
 from €500
+
+##### Social media
+
+Editorial strategy, content creation and community management that truly engage.
+from €600/month
 
 ##### Analytics & Reporting
 
@@ -2166,7 +2166,7 @@ Social media agency · Geneva & Divonne-les-Bains
 
 Editorial strategy, content creation, community management and Meta, TikTok and LinkedIn Ads campaigns: we turn your social media into a real acquisition channel, aligned with your brand identity.
 
-Social media from €600 excl. VAT / month · Social Ads from €300 excl. VAT / month · No lock-in period · Ad budget in your name
+Social Ads from €300 excl. VAT / month · Social media from €600 excl. VAT / month · No lock-in period · Ad budget in your name
 
 What we manage
 
@@ -2774,9 +2774,9 @@ With a first budget, the smart move is to focus effort where it pays back fastes
 
 Enough to set up a regular presence and a first acquisition channel, with monthly tracking of your results.
 
-- Essential plan €990 / month
-- Two levers combined from €750 / month
 - Social media from €600 / month
+- Two levers combined from €750 / month
+- Essential plan €990 / month
 
 ##### Accelerate across channels
 
@@ -2807,24 +2807,6 @@ From €300 / month
 
 Google Ads campaigns created, managed and optimized, from your first test to scaling budget.
 
-##### Website creation
-
-From €500
-
-From one-page sites to e-commerce or custom builds, designed to convert from the very first visit.
-
-##### Social media
-
-From €600 / month
-
-Community management, content creation and editorial strategy on the platforms that matter.
-
-##### SEO & organic search
-
-From €450 / month
-
-Local, national or advanced SEO, structured to build lasting visibility.
-
 ##### Social Ads
 
 From €300 / month
@@ -2836,6 +2818,24 @@ Meta, TikTok and LinkedIn Ads campaigns managed and optimized, ad spend excluded
 From €400 / month
 
 Blog articles, newsletters and SEO-optimized content, ready to publish.
+
+##### SEO & organic search
+
+From €450 / month
+
+Local, national or advanced SEO, structured to build lasting visibility.
+
+##### Website creation
+
+From €500
+
+From one-page sites to e-commerce or custom builds, designed to convert from the very first visit.
+
+##### Social media
+
+From €600 / month
+
+Community management, content creation and editorial strategy on the platforms that matter.
 
 ##### Ads training
 
