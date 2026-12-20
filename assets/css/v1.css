@@ -94,6 +94,14 @@ a{ transition: color .3s ease; }
 .page-hero::before, .page-hero::after{ opacity: .5; }
 .breadcrumb, .breadcrumb a{ color: #9E98BF; }
 .breadcrumb a:hover{ color: #fff; }
+/* fil d'Ariane en liste ordonnée (nav > ol > li > a) : même rendu que le fil en ligne ;
+   le « / » est décoratif, généré en CSS avec un texte alternatif vide pour les lecteurs d'écran */
+.breadcrumb > ol{ display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; list-style: none; margin: 0; padding: 0; }
+.breadcrumb > ol > li + li::before{ content: "/"; content: "/" / ""; margin: 0 .45em; }
+.breadcrumb > ol a:hover, .breadcrumb > ol a:focus-visible{ text-decoration: underline; text-underline-offset: 3px; }
+.breadcrumb > ol a:focus-visible{ outline: 2px solid #A996FF; outline-offset: 3px; border-radius: 4px; }
+.breadcrumb > ol a[aria-current="page"]{ color: var(--gold-light); font-weight: 600; }
+@media (forced-colors: active){ .breadcrumb > ol a[aria-current="page"]{ text-decoration: underline; } }
 
 /* ---------- Cartes en verre ---------- */
 .card, .price-card, .blog-card, .form-card, .method-item, .founder-card, .sector-card, .proj, .featured-body,
@@ -299,6 +307,9 @@ body::before{ display: none !important; }
 /* ---------- Page création de site web : formats, options, comparatif, réalisations ---------- */
 .pack-grid.is-3{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pack-card.is-format p{ flex-grow: 0; }
+/* Tarifs : lien discret vers la page détaillée de chaque levier, juste au-dessus de « Demander un devis » */
+.pack-more{ align-self: flex-start; margin: -4px 0 12px; font-size: .8rem; color: #9E98BF; text-decoration: underline; text-underline-offset: 3px; }
+.pack-more:hover, .pack-more:focus-visible{ color: #fff; }
 .pack-kick{ font-family: var(--font-mono); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: #F0AD8C; margin-bottom: 8px; }
 .pack-list{ display: flex; flex-direction: column; gap: 9px; margin: 2px 0 20px; flex-grow: 1; font-size: .86rem; color: #C9C3E6; }
 .pack-list li, .option-grid li{ display: flex; gap: 10px; align-items: flex-start; }
