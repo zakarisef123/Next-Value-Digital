@@ -143,7 +143,12 @@
   }
   const open = () => { last = document.activeElement; pal.classList.add('open'); pin.value = ''; sel = 0; render(); pin.focus(); };
   const close = () => { pal.classList.remove('open'); if (last && last.focus) last.focus(); };
-  const run = c => { if (!c) return; close(); location.href = /^(tel|mailto):/.test(c.go) ? c.go : root + c.go; };
+  const run = c => {
+    if (!c) return; close();
+    if (/^(tel|mailto):/.test(c.go)) { location.href = c.go; return; }
+    // same logo curtain as a clicked link (animations.js)
+    if (window.nvLeave) window.nvLeave(root + c.go); else location.href = root + c.go;
+  };
   addEventListener('keydown', e => {
     const isOpen = pal.classList.contains('open');
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); isOpen ? close() : open(); }

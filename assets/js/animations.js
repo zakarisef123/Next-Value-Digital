@@ -325,10 +325,22 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
-  // ---------- Fade transition between internal pages ----------
-  // The fade-in is pure CSS (body animation), so pages stay visible if JS
-  // fails; here we only fade out before following a same-site link.
+  // ---------- Page transition: the logo curtain, the same on every page ----------
+  // The curtain lifting on arrival is pure CSS (body::after in style.css), so
+  // pages stay visible if JS fails; here it drops back down before following a
+  // same-site link. The home pages carry the same curtain inline. nvBoot tells
+  // the home that the visitor comes from inside the site: curtain, not the intro.
+  const leave = (href) => {
+    const url = new URL(href, location.href);
+    if (reduceMotion || url.origin !== location.origin) { location.href = url.href; return; }
+    if (document.documentElement.classList.contains("is-leaving")) return;
+    try { sessionStorage.setItem("nvBoot", "1"); } catch (e) {}
+    document.documentElement.classList.add("is-leaving");
+    setTimeout(() => { location.href = url.href; }, 560);
+  };
+  window.nvLeave = leave; // for links followed from script (command palette)
   if (!reduceMotion) {
+    const bare = (path) => path.replace(/index\.html?$/, "");
     document.addEventListener("click", (e) => {
       const a = e.target.closest("a[href]");
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -336,10 +348,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (a.hasAttribute("download")) return;
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || !/\.html?$|\/$/.test(url.pathname)) return;
-      if (url.pathname === location.pathname && url.hash) return;
+      if (bare(url.pathname) === bare(location.pathname) && url.hash) return;
       e.preventDefault();
-      document.documentElement.classList.add("is-leaving");
-      setTimeout(() => { location.href = url.href; }, 560);
+      leave(url.href);
     });
     // restore when coming back through the back/forward cache
     window.addEventListener("pageshow", () => document.documentElement.classList.remove("is-leaving"));
