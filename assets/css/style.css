@@ -1436,29 +1436,27 @@ a.client-logo{ text-decoration: none; cursor: pointer; }
   --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ---------- Page transitions (fade in is CSS-only; fade out via JS) ---------- */
-/* A dark curtain carrying the logo lifts on arrival (CSS only, so content is
-   never stuck hidden) and drops back down before leaving (animations.js). */
-body::after{
-  content: "";
-  position: fixed; inset: 0;
-  z-index: 10000;
-  pointer-events: none;
-  background:
-    url("../img/NextValue.png") center / 72px auto no-repeat,
-    radial-gradient(600px 400px at 50% 50%, rgba(108,76,245,0.22), transparent 70%),
-    #0B0A14;
-  animation: curtain-lift 1s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both;
+/* ---------- Page transition: the logo in particles (assets/js/transition.js) ----------
+   Arriving from another page of the site, <head> sets html.nv-arrive: this cover shows the
+   logo on the very first frame, exactly where the previous page left it, then transition.js
+   takes over on a canvas and bursts it open. Should the script never run, the cover fades
+   out on its own. Reduced motion: no cover, no transition. */
+@media (prefers-reduced-motion: no-preference){
+  html.nv-arrive body::after{
+    content: "";
+    position: fixed; inset: 0;
+    z-index: 10003;
+    pointer-events: none;
+    background:
+      url("../img/NextValue.png") center / clamp(124px, 36vw, 164px) auto no-repeat,
+      radial-gradient(600px 400px at 50% 50%, rgba(108,76,245,0.22), transparent 70%),
+      #0B0A14;
+    animation: nv-cover-out 0.45s ease-in 1.4s both;
+  }
+  /* a tapped page link answers with the transition's own ripple: no browser box on top of it */
+  a[href]{ -webkit-tap-highlight-color: transparent; }
 }
-@keyframes curtain-lift{
-  0%{ transform: translateY(0); }
-  100%{ transform: translateY(-101%); }
-}
-html.is-leaving body::after{ animation: curtain-drop 0.55s cubic-bezier(0.76, 0, 0.24, 1) both; }
-@keyframes curtain-drop{
-  0%{ transform: translateY(101%); }
-  100%{ transform: translateY(0); }
-}
+@keyframes nv-cover-out{ to{ opacity: 0; visibility: hidden; } }
 
 /* ---------- Typography ---------- */
 h1, h2{
@@ -1562,7 +1560,6 @@ h1{ text-wrap: balance; }
 .line-icon svg{ width: 21px; height: 21px; stroke: var(--violet-dark); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (prefers-reduced-motion: reduce){
-  body::after{ display: none; }
   .hero::before, .hero::after{ animation: none; }
 }
 

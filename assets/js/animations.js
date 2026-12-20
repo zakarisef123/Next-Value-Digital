@@ -325,36 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
-  // ---------- Page transition: the logo curtain, the same on every page ----------
-  // The curtain lifting on arrival is pure CSS (body::after in style.css), so
-  // pages stay visible if JS fails; here it drops back down before following a
-  // same-site link. The home pages carry the same curtain inline. nvBoot tells
-  // the home that the visitor comes from inside the site: curtain, not the intro.
-  const leave = (href) => {
-    const url = new URL(href, location.href);
-    if (reduceMotion || url.origin !== location.origin) { location.href = url.href; return; }
-    if (document.documentElement.classList.contains("is-leaving")) return;
-    try { sessionStorage.setItem("nvBoot", "1"); } catch (e) {}
-    document.documentElement.classList.add("is-leaving");
-    setTimeout(() => { location.href = url.href; }, 560);
-  };
-  window.nvLeave = leave; // for links followed from script (command palette)
-  if (!reduceMotion) {
-    const bare = (path) => path.replace(/index\.html?$/, "");
-    document.addEventListener("click", (e) => {
-      const a = e.target.closest("a[href]");
-      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (a.target && a.target !== "_self") return;
-      if (a.hasAttribute("download")) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || !/\.html?$|\/$/.test(url.pathname)) return;
-      if (bare(url.pathname) === bare(location.pathname) && url.hash) return;
-      e.preventDefault();
-      leave(url.href);
-    });
-    // restore when coming back through the back/forward cache
-    window.addEventListener("pageshow", () => document.documentElement.classList.remove("is-leaving"));
-  }
+  // (Page transition between pages: assets/js/transition.js)
 
   // ---------- Scroll-to-top button ----------
   const topBtn = document.createElement("button");
@@ -497,8 +468,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const heroTitles = document.querySelectorAll(".hero h1, .page-hero h1");
   heroTitles.forEach(splitWords);
-  // let the page curtain lift first, then bring the title up
-  setTimeout(() => heroTitles.forEach((h) => h.classList.add("split-in")), 420);
+  // arriving through the particle transition (transition.js), let the logo burst open
+  // first; on a direct visit, bring the title up almost at once
+  const viaTransition = root.classList.contains("nv-in");
+  setTimeout(() => heroTitles.forEach((h) => h.classList.add("split-in")), viaTransition ? 420 : 120);
 
   const sectionTitles = Array.from(document.querySelectorAll(
     ".section-head h2, .cta-band h2, .grid-2 h2, .feature-row h2, .legal-text h2"

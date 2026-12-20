@@ -146,7 +146,7 @@
   const run = c => {
     if (!c) return; close();
     if (/^(tel|mailto):/.test(c.go)) { location.href = c.go; return; }
-    // same logo curtain as a clicked link (animations.js)
+    // same particle transition as a clicked link (transition.js)
     if (window.nvLeave) window.nvLeave(root + c.go); else location.href = root + c.go;
   };
   addEventListener('keydown', e => {

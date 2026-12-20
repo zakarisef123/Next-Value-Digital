@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- arriving from another page of the site: the logo curtain covers the first frame, then lifts -->
-<script>try{if(sessionStorage.getItem("nvBoot")==="1")document.documentElement.classList.add("nv-arrive")}catch(e){}</script>
+<!-- arriving from another page of the site: its logo shows on the first frame, then bursts into particles (transition.js) -->
+<script>try{var t=+sessionStorage.getItem("nvT");sessionStorage.removeItem("nvT");if(Date.now()-t<9e3)document.documentElement.classList.add("nv-arrive")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digital marketing agency Geneva · Google Ads &amp; social media | Next Value Digital</title>
 <meta name="description" content="Digital marketing agency near Geneva: Google Ads, social media, Social Ads, SEO and websites run by an ex-Googler. From €300/month, no lock-in.">
@@ -885,20 +885,21 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
   .brand{gap:8px;font-size:.8rem;letter-spacing:.04em}
   .foot-grid{grid-template-columns:minmax(0,1fr)}
 }
-/* ---------- Transition de page : le même rideau au logo que sur tout le site ----------
-   (style.css sur les autres pages). À l'arrivée depuis une autre page il couvre la première image
-   puis remonte ; au départ vers une page du site il redescend. Sans animation si le visiteur les réduit. */
+/* ---------- Transition de page : le logo en particules (assets/js/transition.js) ----------
+   À l'arrivée depuis une autre page du site, ce cache montre le logo dès la première image, là où la
+   page précédente l'a laissé ; transition.js le fait ensuite éclater en particules. Sans le script,
+   il s'efface seul. Rien de tout cela si le visiteur réduit les animations. */
 @media (prefers-reduced-motion: no-preference){
-  html.nv-arrive body::after, html.is-leaving body::after{
-    content:"";position:fixed;inset:0;z-index:10000;pointer-events:none;
-    background:url("../assets/img/NextValue.png") center/72px auto no-repeat,radial-gradient(600px 400px at 50% 50%,rgba(108,76,245,.22),transparent 70%),#0B0A14;
-    animation:curtain-lift 1s cubic-bezier(.76,0,.24,1) .15s both;
+  html.nv-arrive body::after{
+    content:"";position:fixed;inset:0;z-index:10003;pointer-events:none;
+    background:url("../assets/img/NextValue.png") center/clamp(124px,36vw,164px) auto no-repeat,radial-gradient(600px 400px at 50% 50%,rgba(108,76,245,.22),transparent 70%),#0B0A14;
+    animation:nv-cover-out .45s ease-in 1.4s both;
   }
-  html.is-leaving body::after{animation:curtain-drop .55s cubic-bezier(.76,0,.24,1) both}
+  a[href]{-webkit-tap-highlight-color:transparent}
 }
-@keyframes curtain-lift{0%{transform:translateY(0)}100%{transform:translateY(-101%)}}
-@keyframes curtain-drop{0%{transform:translateY(101%)}100%{transform:translateY(0)}}
+@keyframes nv-cover-out{to{opacity:0;visibility:hidden}}
 </style>
+<script src="../assets/js/transition.js?v=t1" defer></script>
 </head>
 <body>
 <div class="boot" id="boot" aria-hidden="true"><div class="boot-in"><div class="boot-name">NEXT VALUE DIGITAL</div><div class="boot-tag">Beyond marketing</div><div class="row"><span>Next Value · System</span><b id="bootPct">0%</b></div><div class="bar"><i id="bootBar"></i></div><div class="log" id="bootLog"></div></div></div>
@@ -1629,32 +1630,8 @@ function palRender(){
 }
 function palOpen(){ palLast = document.activeElement; pal.classList.add('open'); palInput.value = ''; palSel = 0; palRender(); palInput.focus(); sfx.select(); }
 function palClose(){ pal.classList.remove('open'); if (palLast) palLast.focus(); }
-/* ---------- Transition de page : le rideau au logo redescend avant de suivre un lien du site ---------- */
-// Même rideau et mêmes durées que sur les autres pages (animations.js).
-function nvLeave(href){
-  const url = new URL(href, location.href);
-  if (reduce || url.origin !== location.origin) { location.href = url.href; return; }
-  if (document.documentElement.classList.contains('is-leaving')) return;
-  try { sessionStorage.setItem('nvBoot', '1'); } catch(e){}
-  document.documentElement.classList.add('is-leaving');
-  setTimeout(() => { location.href = url.href; }, 560);
-}
-if (!reduce){
-  const bare = p => p.replace(/index\.html?$/, '');
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
-    const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || !/\.html?$|\/$/.test(url.pathname)) return;
-    if (bare(url.pathname) === bare(location.pathname) && url.hash) return;
-    e.preventDefault();
-    nvLeave(url.href);
-  });
-  // retour par le bouton Précédent (page gardée en mémoire) : le rideau remonte
-  addEventListener('pageshow', () => document.documentElement.classList.remove('is-leaving'));
-}
-function palRun(c){ if (!c) return; palClose(); if (c.fn) return c.fn(); if (c.go.startsWith('#')) document.querySelector(c.go).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); else nvLeave(c.go); }
+/* ---------- Transition de page : assets/js/transition.js (window.nvLeave pour la palette) ---------- */
+function palRun(c){ if (!c) return; palClose(); if (c.fn) return c.fn(); if (c.go.startsWith('#')) document.querySelector(c.go).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); else if (window.nvLeave) window.nvLeave(c.go); else location.href = c.go; }
 const palBtn = document.getElementById('palBtn'); palBtn.addEventListener('click', palOpen);
 if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) palBtn.textContent = 'CTRL K';
 addEventListener('keydown', e => {
