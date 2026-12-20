@@ -330,10 +330,10 @@
             "@type": "Offer",
             "name": "Création de site web",
             "priceCurrency": "EUR",
-            "price": 1500,
+            "price": 500,
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
-              "minPrice": 1500,
+              "minPrice": 500,
               "priceCurrency": "EUR",
               "valueAddedTaxIncluded": false
             },
@@ -1057,7 +1057,7 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
         <a href="services.html" class="holo" data-reveal data-tilt><span class="idx">02 / ADS</span><span class="glyph">◎</span><h3>Publicité &amp; Media Buying</h3><p>Google, Meta, LinkedIn et TikTok pilotés à la performance, du ciblage à l'optimisation continue.</p><span class="more">dès 300 €/mois →</span></a>
         <a href="services.html" class="holo" data-reveal data-tilt><span class="idx">03 / SOCIAL</span><span class="glyph">❖</span><h3>Réseaux sociaux</h3><p>Stratégie éditoriale, création de contenu et community management qui engagent vraiment.</p><span class="more">dès 600 €/mois →</span></a>
         <a href="services.html" class="holo" data-reveal data-tilt><span class="idx">04 / BRAND</span><span class="glyph">✦</span><h3>Contenu &amp; Branding</h3><p>Identité de marque, copywriting et direction artistique pour une signature qui marque.</p><span class="more">dès 400 €/mois →</span></a>
-        <a href="creation-site-web.html" class="holo" data-reveal data-tilt><span class="idx">05 / WEB</span><span class="glyph">▣</span><h3>Web Design &amp; Dev</h3><p>Du one-page à l'e-commerce, des sites rapides, accessibles et pensés pour convertir dès la première visite.</p><span class="more">dès 1 500 € →</span></a>
+        <a href="creation-site-web.html" class="holo" data-reveal data-tilt><span class="idx">05 / WEB</span><span class="glyph">▣</span><h3>Web Design &amp; Dev</h3><p>Du one-page à l'e-commerce, des sites rapides, accessibles et pensés pour convertir dès la première visite.</p><span class="more">dès 500 € →</span></a>
         <a href="services.html" class="holo" data-reveal data-tilt><span class="idx">06 / DATA</span><span class="glyph">▥</span><h3>Analytics &amp; Reporting</h3><p>Tableaux de bord clairs et recommandations actionnables pour décider par la donnée.</p><span class="more">Inclus dans nos formules →</span></a>
       </div>
     </div>
@@ -1493,7 +1493,7 @@ function render(){
   if (b === null){ return; }
   let o = offers[b];
   if (b === 3 && answers.goal === 'brand') o = {t:'Formule Prestige', p:'4 800 € HT / mois', l:['Tout le pack 360°','Campagnes multi-marchés FR / CH / EN','Direction artistique & contenu premium','Interlocuteur senior dédié']};
-  const extra = (answers.site === 'no' || answers.site === 'old') ? ['+ Création / refonte de site dès 1 500 € (projet ponctuel)'] : [];
+  const extra = (answers.site === 'no' || answers.site === 'old') ? ['+ Création / refonte de site dès 500 € (projet ponctuel)'] : [];
   document.getElementById('rTitle').textContent = o.t;
   document.getElementById('rPrice').textContent = o.p + (answers.goal ? ' · objectif : ' + goalLabel[answers.goal] : '');
   document.getElementById('rList').innerHTML = [...o.l, ...extra].map(x => `<li>${x}</li>`).join('');
@@ -1854,6 +1854,6 @@ else {
 if (!gl){ window.__wave = () => sfx.wave(); (function c(){ cx += (mx-cx)*.18; cy += (my-cy)*.18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(c); })(); }
 })();
 </script>
-<script src="assets/js/funnel.js?v=f2" defer></script>
+<script src="assets/js/funnel.js?v=f3" defer></script>
 </body>
 </html>

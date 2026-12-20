@@ -47,7 +47,7 @@
     seo: { p: 450, t: t('SEO · référencement Google', 'SEO · Google rankings'), d: t('Local, national ou expert', 'Local, national or expert'),
       l: t(['Audit technique et SEO on-page', 'Stratégie de mots-clés et contenu', 'SEO local et fiche Google Business'],
         ['Technical audit and on-page SEO', 'Keyword and content strategy', 'Local SEO and Google Business Profile']) },
-    web: { p: 1500, once: 1, t: t('Site web', 'Website'), d: t('Création ou refonte', 'New build or redesign'),
+    web: { p: 500, once: 1, t: t('Site web', 'Website'), d: t('Création ou refonte', 'New build or redesign'),
       l: t(['Site vitrine, sur-mesure ou e-commerce', 'Pensé pour convertir dès la première visite', 'Vitesse et SEO technique optimisés'],
         ['Showcase, custom or e-commerce website', 'Built to convert from the first visit', 'Optimised speed and technical SEO']) },
     txt: { p: 400, t: t('Contenu et rédaction', 'Content writing'), d: t('Articles de blog, newsletters', 'Blog posts, newsletters'),

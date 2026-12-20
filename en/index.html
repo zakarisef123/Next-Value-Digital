@@ -319,10 +319,10 @@
             "@type": "Offer",
             "name": "Website design",
             "priceCurrency": "EUR",
-            "price": 1500,
+            "price": 500,
             "priceSpecification": {
               "@type": "UnitPriceSpecification",
-              "minPrice": 1500,
+              "minPrice": 500,
               "priceCurrency": "EUR",
               "valueAddedTaxIncluded": false
             },
@@ -1052,7 +1052,7 @@ body:not(.loaded) header,body:not(.loaded) main,body:not(.loaded) .proto-badge,b
         <a href="services.html" class="holo" data-reveal data-tilt><span class="idx">02 / ADS</span><span class="glyph">◎</span><h3>Advertising &amp; Media Buying</h3><p>Google, Meta, LinkedIn and TikTok managed for performance, from targeting to ongoing optimization.</p><span class="more">from €300/month →</span></a>
         <a href="services.html" class="holo" data-reveal data-tilt><span class="idx">03 / SOCIAL</span><span class="glyph">❖</span><h3>Social media</h3><p>Editorial strategy, content creation and community management that truly engage.</p><span class="more">from €600/month →</span></a>
         <a href="services.html" class="holo" data-reveal data-tilt><span class="idx">04 / BRAND</span><span class="glyph">✦</span><h3>Content &amp; Branding</h3><p>Brand identity, copywriting and art direction for a signature people remember.</p><span class="more">from €400/month →</span></a>
-        <a href="web-design-agency.html" class="holo" data-reveal data-tilt><span class="idx">05 / WEB</span><span class="glyph">▣</span><h3>Web Design &amp; Dev</h3><p>From one-page sites to e-commerce: fast, accessible websites built to convert from the very first visit.</p><span class="more">from €1,500 →</span></a>
+        <a href="web-design-agency.html" class="holo" data-reveal data-tilt><span class="idx">05 / WEB</span><span class="glyph">▣</span><h3>Web Design &amp; Dev</h3><p>From one-page sites to e-commerce: fast, accessible websites built to convert from the very first visit.</p><span class="more">from €500 →</span></a>
         <a href="services.html" class="holo" data-reveal data-tilt><span class="idx">06 / DATA</span><span class="glyph">▥</span><h3>Analytics &amp; Reporting</h3><p>Clear dashboards and actionable recommendations to decide with data.</p><span class="more">Included in our plans →</span></a>
       </div>
     </div>
@@ -1488,7 +1488,7 @@ function render(){
   if (b === null){ return; }
   let o = offers[b];
   if (b === 3 && answers.goal === 'brand') o = {t:'Prestige plan', p:'€4,800 excl. VAT / month', l:['Everything in 360°','Multi-market campaigns FR / CH / EN','Art direction & premium content','Dedicated senior contact']};
-  const extra = (answers.site === 'no' || answers.site === 'old') ? ['+ Website build / redesign from €1,500 (one-off project)'] : [];
+  const extra = (answers.site === 'no' || answers.site === 'old') ? ['+ Website build / redesign from €500 (one-off project)'] : [];
   document.getElementById('rTitle').textContent = o.t;
   document.getElementById('rPrice').textContent = o.p + (answers.goal ? ' · goal: ' + goalLabel[answers.goal] : '');
   document.getElementById('rList').innerHTML = [...o.l, ...extra].map(x => `<li>${x}</li>`).join('');
@@ -1849,6 +1849,6 @@ else {
 if (!gl){ window.__wave = () => sfx.wave(); (function c(){ cx += (mx-cx)*.18; cy += (my-cy)*.18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(c); })(); }
 })();
 </script>
-<script src="../assets/js/funnel.js?v=f2" defer></script>
+<script src="../assets/js/funnel.js?v=f3" defer></script>
 </body>
 </html>
