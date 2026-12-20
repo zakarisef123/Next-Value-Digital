@@ -100,28 +100,54 @@ document.addEventListener("DOMContentLoaded", () => {
   // Count-up animation for elements with data-count
   const counters = document.querySelectorAll("[data-count]");
   if (counters.length) {
+    // locale-aware digits: "2,5" on French pages, "2.5" on English ones
+    const lang = document.documentElement.lang || "fr";
+    const label = (el, v) => {
+      const decimals = (el.getAttribute("data-count").split(".")[1] || "").length;
+      return (el.getAttribute("data-prefix") || "") + v.toLocaleString(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + (el.getAttribute("data-suffix") || "");
+    };
+    // Le nombre garde dès le départ la largeur du nombre final : le texte à côté prend tout de suite
+    // sa place définitive (une ou deux lignes) et la page ne saute plus pendant le comptage.
+    const reserve = (el) => {
+      if (el.dataset.counted) return;
+      const shown = el.textContent;
+      el.style.minWidth = "";
+      el.textContent = label(el, parseFloat(el.getAttribute("data-count")));
+      el.style.minWidth = el.getBoundingClientRect().width + "px";
+      el.textContent = shown;
+    };
+    const done = (el) => { el.dataset.counted = "1"; el.style.minWidth = ""; };
     const runCount = (el) => {
       const target = parseFloat(el.getAttribute("data-count"));
-      const prefix = el.getAttribute("data-prefix") || "";
-      const suffix = el.getAttribute("data-suffix") || "";
-      const decimals = (el.getAttribute("data-count").split(".")[1] || "").length;
-      // locale-aware digits: "2,5" on French pages, "2.5" on English ones
-      const lang = document.documentElement.lang || "fr";
-      const fmt = (v) => v.toLocaleString(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
       if (reduceMotion) {
-        el.textContent = prefix + fmt(target) + suffix;
+        el.textContent = label(el, target);
+        done(el);
         return;
       }
+      reserve(el);
       const duration = 1400;
       const start = performance.now();
       const step = (now) => {
         const p = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = prefix + fmt(target * eased) + suffix;
+        el.textContent = label(el, target * eased);
         if (p < 1) requestAnimationFrame(step);
+        else done(el);
       };
       requestAnimationFrame(step);
     };
+    if (!reduceMotion) {
+      const reserveAll = () => counters.forEach(reserve);
+      reserveAll();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveAll);
+      let reserveTimer = null, lastW = window.innerWidth;
+      window.addEventListener("resize", () => {
+        if (window.innerWidth === lastW) return; // barre d'adresse du téléphone : seule la hauteur change
+        lastW = window.innerWidth;
+        clearTimeout(reserveTimer);
+        reserveTimer = setTimeout(reserveAll, 150);
+      });
+    }
     if ("IntersectionObserver" in window) {
       const cio = new IntersectionObserver(
         (entries) => {

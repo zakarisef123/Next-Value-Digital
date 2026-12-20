@@ -518,7 +518,7 @@ p{margin:0 0 1em;color:var(--muted)}
 .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet-l)}
 
 /* ---------- WebGL stage ---------- */
-#stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+#stage{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:0;pointer-events:none}
 .stage-fallback{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;
   background:radial-gradient(40vw 40vw at 70% 40%,rgba(108,76,245,.35),transparent 60%),radial-gradient(30vw 30vw at 80% 70%,rgba(226,130,92,.25),transparent 60%),radial-gradient(30vw 30vw at 55% 55%,rgba(185,83,154,.3),transparent 60%)}
 .no-gl .stage-fallback{display:block}
@@ -600,6 +600,11 @@ section{position:relative;padding:130px 0}
 .sec-head{max-width:720px;margin-bottom:64px}
 .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
 .sec-head h2{font-size:clamp(2rem,4.4vw,3.6rem);font-weight:600}
+.split-ready .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .02em .12em;margin:-.04em -.02em -.12em}
+.split-ready .wi{display:inline-block;transform:translateY(115%) rotate(5deg);transform-origin:0 100%;transition:transform 1.2s cubic-bezier(.16,1,.3,1) var(--wd,0s)}
+.split-ready .wf{opacity:0;transition:opacity 1s ease var(--wd,0s)}
+.split-ready.split-in .wi{transform:none}
+.split-ready.split-in .wf{opacity:1}
 .sec-head .mono{display:inline-flex;gap:10px;align-items:center;margin-bottom:18px}
 .sec-head .mono::before{content:"";width:22px;height:1px;background:var(--violet-l)}
 .panel{background:linear-gradient(180deg,rgba(21,18,38,.9),rgba(13,11,24,.9));border:1px solid var(--line);border-radius:24px}
@@ -1528,7 +1533,7 @@ function onScroll(){
   const on = y > innerHeight*.8 && y < maxS - 400;
   if (on !== mobOn){ mobOn = on; mob.classList.toggle('show', on); }
   let best = 0, bestD = 1e9;
-  for (const g of shapeGeo){ const d = Math.abs(g[0] - y + g[1]/2 - mid); if (d < bestD){ bestD = d; best = g[2]; } }
+  shapeGeo.forEach((g, j) => { const d = Math.abs(g[0] - y + g[1]/2 - mid); if (d < bestD){ bestD = d; best = j; } });
   targetShape = best;
   fade = (y < innerHeight*.6 ? 1 : .4) * (innerWidth < 700 ? .55 : 1);
   journey();
@@ -1557,23 +1562,37 @@ function clock(){
 }
 clock(); setInterval(clock, 30000);
 
-/* ---------- Titres qui se « décodent » ---------- */
-const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$<>/';
-function decode(el){
-  if (reduce || el.dataset.decoded) return; el.dataset.decoded = 1;
-  el.setAttribute('aria-label', el.textContent.trim());
-  const nodes = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  while (w.nextNode()) if (w.currentNode.textContent.trim()) nodes.push({n:w.currentNode, t:w.currentNode.textContent});
-  const total = nodes.reduce((a,x) => a + x.t.length, 0), t0 = performance.now(), dur = 900;
-  el.style.height = el.offsetHeight + 'px'; el.style.contain = 'layout';
-  (function f(now){
-    const k = Math.min(1, (now - t0) / dur); let idx = 0;
-    nodes.forEach(x => { x.n.textContent = [...x.t].map(c => { const r = (idx++) / total; return (c === ' ' || r < k) ? c : glyphs[(Math.random()*glyphs.length)|0]; }).join(''); });
-    if (k < 1) requestAnimationFrame(f); else { nodes.forEach(x => x.n.textContent = x.t); el.style.height = ''; el.style.contain = ''; }
-  })(t0);
+/* ---------- Titres de section : les mots montent un à un à travers un masque ----------
+   (transformations seulement : le titre garde sa place et ses retours à la ligne, rien ne bouge autour ;
+   la partie en dégradé apparaît en fondu, pour pouvoir passer à la ligne normalement) */
+if (!reduce){
+  const words = (el) => {
+    let i = 0;
+    const walk = (node) => [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 3){
+        if (!ch.textContent.trim()) return;
+        const fr = document.createDocumentFragment();
+        ch.textContent.split(/([^\S\u00a0\u202f]+)/).forEach(part => {
+          if (!part) return;
+          if (/^[^\S\u00a0\u202f]+$/.test(part)){ fr.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'), wi = document.createElement('span');
+          w.className = 'w'; wi.className = 'wi'; wi.textContent = part; wi.style.setProperty('--wd', Math.min(i++*.055, .9) + 's');
+          w.appendChild(wi); fr.appendChild(w);
+        });
+        node.replaceChild(fr, ch);
+      } else if (ch.nodeType === 1 && ch.tagName !== 'BR'){
+        if (ch.classList.contains('grad-text')){ ch.classList.add('wf'); ch.style.setProperty('--wd', Math.min(i++*.055, .9) + .1 + 's'); }
+        else walk(ch);
+      }
+    });
+    walk(el);
+    el.classList.add('split-ready');
+  };
+  const heads = [...document.querySelectorAll('.sec-head h2')];
+  heads.forEach(words);
+  const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('split-in'); tio.unobserve(e.target); } }), {rootMargin:'0px 0px -6% 0px'});
+  heads.forEach(h => tio.observe(h));
 }
-const dio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ decode(e.target); dio.unobserve(e.target); } }), {threshold:.5});
-document.querySelectorAll('.sec-head h2').forEach(h => dio.observe(h));
 
 /* ---------- Son d'ambiance (WebAudio, coupé par défaut) ---------- */
 const sfx = (() => {
@@ -1681,27 +1700,38 @@ else {
   boot.addEventListener('click', () => { introStart = Math.min(introStart, performance.now() - HOLD*1000); finishBoot(); });
 }
 
-/* ---------- WebGL : logo (ouverture) puis spirale → sphère → nœud → vague ---------- */
+/* ---------- WebGL : le logo (ouverture), puis une même histoire au fil des sections ----------
+   Le logo se dissout en nébuleuse, qui se condense en galaxie, qui s'ouvre en nébuleuse planétaire…
+   Toutes les formes rangent leurs particules dans le même ordre (anneaux du centre vers le bord, puis angle) :
+   la particule n°k garde la même place d'une forme à l'autre, donc chaque forme naît de la précédente.
+   Le passage se fait en tourbillon (le cœur part le premier, ce qui dessine des bras spiraux) et les
+   particules voisines sont reliées par des fils de lumière, qui s'étirent en traînées pendant le mouvement. */
 const canvas = document.getElementById('stage');
 const gl = canvas.getContext('webgl', {antialias:false, alpha:true, premultipliedAlpha:false});
 let wave = {x:0, y:0, t:-100};
 if (!gl){ document.documentElement.classList.add('no-gl'); }
 else {
-  const N = isTouch ? 6000 : 12000;
-  const S = [new Float32Array(N*3), new Float32Array(N*3), new Float32Array(N*3), new Float32Array(N*3)];
-  const RC = new Float32Array(N*3), SC = new Float32Array(N*3), L = new Float32Array(N*3);
-  const TAU = Math.PI*2, golden = Math.PI*(3-Math.sqrt(5));
-  // Nébuleuses : nuages de gaz faits d'amas gaussiens déformés en filaments
+  const N = isTouch ? 6000 : 12000, L = 24, RING = 150, TAU = Math.PI*2;
   const gs = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2*Math.log(u)) * Math.cos(TAU*Math.random()); };
+  // Nébuleuses : nuages de gaz faits d'amas gaussiens déformés en filaments
   const CL = [[-1.05,.38,.40,1.2],[-.45,.08,.50,1.7],[.18,-.18,.38,1.3],[.72,.16,.44,1.1],[1.15,-.34,.30,.7],[-.2,.62,.30,.6],[.42,-.62,.26,.5]];
   const CLW = CL.reduce((a,c) => a + c[3], 0);
   function nebA(o, i){                       // nébuleuse diffuse : un grand nuage en écharpe
     let x, y, z;
-    if (Math.random() < .2){ x = gs()*1.25; y = gs()*.62; z = gs()*.35; }
+    if (Math.random() < .14){ x = gs()*1.25; y = gs()*.62; z = gs()*.35; }
     else { let r = Math.random()*CLW, c = CL[0]; for (const k of CL){ r -= k[3]; if (r <= 0){ c = k; break; } }
       x = c[0] + gs()*c[2]; y = c[1] + gs()*c[2]*.72; z = gs()*c[2]*.55; }
     x += Math.sin(y*4.2 + x*1.3)*.17 + Math.sin(x*6.1)*.06; y += Math.cos(x*3.4)*.13;
-    o[i*3] = x*1.35; o[i*3+1] = y*1.35; o[i*3+2] = z*1.35;
+    o[i*3] = x*1.22; o[i*3+1] = y*1.22; o[i*3+2] = z*1.22;
+  }
+  function galaxy(o, i){                     // galaxie spirale : bulbe lumineux, deux bras enroulés, disque diffus
+    let x, y, z; const r = Math.random();
+    if (r < .2){ const a = Math.random()*TAU, d = Math.abs(gs())*.22; x = Math.cos(a)*d; y = Math.sin(a)*d; z = gs()*.09; }
+    else if (r < .84){ const t = Math.pow(Math.random(), .8), d = .16 + t*1.36, a = (Math.random() < .5 ? 0 : Math.PI) + t*4.3 + gs()*(.08 + .12*t);
+      x = Math.cos(a)*d + gs()*.035; y = Math.sin(a)*d + gs()*.035; z = gs()*.05; }
+    else { const a = Math.random()*TAU, d = Math.sqrt(Math.random())*1.6; x = Math.cos(a)*d; y = Math.sin(a)*d; z = gs()*.07; }
+    const k = 1.1, ci = Math.cos(.5), si = Math.sin(.5);   // disque légèrement incliné
+    o[i*3] = x*k; o[i*3+1] = (y*ci - z*si)*k; o[i*3+2] = (y*si + z*ci)*k;
   }
   function nebB(o, i){                       // nébuleuse planétaire : anneau de gaz, cœur lumineux, deux lobes
     let x, y, z; const r = Math.random();
@@ -1712,70 +1742,142 @@ else {
       x = s*(.7 + t*.75) + gs()*.18*(1+t); y = gs()*(.22 + t*.32) + s*t*.18; z = gs()*.2; }
     const c = Math.cos(.42), sn = Math.sin(.42), k = 1.2; o[i*3] = (x*c - y*sn)*k; o[i*3+1] = (x*sn + y*c)*k; o[i*3+2] = z*k;
   }
-  for (let i=0;i<N;i++){
-    const r = Math.random();
-    // 0 — spirale triskel (le fond d'origine)
-    const arm = i%3, t = Math.pow(Math.random(), .8), ang = arm*TAU/3 + t*4.6, rad = .12 + t*1.45, th = (1-t)*.18+.05;
-    S[0][i*3] = Math.cos(ang)*rad + (Math.random()-.5)*th; S[0][i*3+1] = Math.sin(ang)*rad + (Math.random()-.5)*th; S[0][i*3+2] = (Math.random()-.5)*th*1.6 + Math.sin(t*6)*.12;
-    RC[i*3] = r; RC[i*3+1] = (arm/3 + t*.55) % 1; RC[i*3+2] = RC[i*3+1];
-    L[i*3] = S[0][i*3]*.8; L[i*3+1] = S[0][i*3+1]*.8; L[i*3+2] = S[0][i*3+2];
-    nebA(S[1], i);
-    // 2 — nœud torique (2,3)
-    const u = (i/N)*TAU, tr = .55*(2+Math.cos(3*u)), jit = .07;
-    S[2][i*3] = tr*Math.cos(2*u)*.62 + (Math.random()-.5)*jit*2; S[2][i*3+1] = tr*Math.sin(2*u)*.62 + (Math.random()-.5)*jit*2; S[2][i*3+2] = -.55*Math.sin(3*u) + (Math.random()-.5)*jit*2;
-    nebB(S[3], i);
-    // départ de l'ouverture : particules dispersées autour de la caméra
+  function spiral(o, i){                     // en attendant le logo : spirale à trois bras
+    const arm = i % 3, t = Math.pow(Math.random(), .8), ang = arm*TAU/3 + t*4.6, rad = .12 + t*1.45, th = (1 - t)*.18 + .05;
+    o[i*3] = Math.cos(ang)*rad + (Math.random() - .5)*th; o[i*3+1] = Math.sin(ang)*rad + (Math.random() - .5)*th; o[i*3+2] = (Math.random() - .5)*th*1.6 + Math.sin(t*6)*.12;
+  }
+  // Chaque forme tourne d'un tiers de tour par section, toujours dans le même sens. La nébuleuse diffuse
+  // est donc dessinée avec un tiers de tour d'avance, pour qu'elle arrive bien à l'horizontale.
+  const SPIN = reduce ? 0 : TAU/3, PREF = [0, SPIN, null, 0];
+  const raw = [spiral, nebA, galaxy, nebB].map((f, s) => {
+    const o = new Float32Array(N*3);
+    for (let i = 0; i < N; i++){
+      f(o, i);
+      if (s === 1 && SPIN){ const c = Math.cos(-SPIN), sn = Math.sin(-SPIN), x = o[i*3], y = o[i*3+1]; o[i*3] = x*c - y*sn; o[i*3+1] = x*sn + y*c; }
+    }
+    return o;
+  });
+  // emplacement de la particule k dans les tampons : un mélange, pour qu'en version allégée on retire
+  // des particules partout à la fois (et pas tout le bord d'un coup)
+  const slot = new Uint16Array(N), mix32 = a => { for (let i = a.length - 1; i > 0; i--){ const j = (Math.random()*(i + 1)) | 0, t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  mix32(Array.from({length: N}, (_, i) => i)).forEach((v, k) => slot[k] = v);
+  // Même rangement pour toutes les formes : anneaux de RING particules du centre vers le bord, chacun trié par angle
+  function settle(src){
+    const idx = new Uint32Array(N), r2 = new Float32Array(N), th = new Float32Array(N), out = new Float32Array(N*4);
+    for (let i = 0; i < N; i++){ const x = src[i*3], y = src[i*3+1]; r2[i] = x*x + y*y; th[i] = Math.atan2(y, x); idx[i] = i; }
+    idx.sort((a, b) => r2[a] - r2[b]);
+    for (let s = 0; s < N; s += RING) idx.subarray(s, Math.min(N, s + RING)).sort((a, b) => th[a] - th[b]);
+    for (let k = 0; k < N; k++){ const i = idx[k], o = slot[k]*4; out[o] = src[i*3]; out[o+1] = src[i*3+1]; out[o+2] = src[i*3+2]; out[o+3] = th[i]; }
+    return out;
+  }
+  // Fils : chaque particule est reliée à sa voisine d'anneau (k → k+1, fils de L particules) et, une sur trois,
+  // à sa voisine de l'anneau suivant (k → k+RING) : un filet qui épouse la forme. Un maillon ne s'affiche que
+  // s'il est court dans la forme affichée : jamais de grand trait entre deux amas éloignés.
+  // (RING est un multiple de 3 : la voisine de l'anneau suivant porte elle aussi un rayon.)
+  const OK = new Float32Array(N*4);
+  const fadeBy = all => { all.sort((a, b) => a - b); const med = all[all.length >> 1] || .03, lo = Math.min(.1, med*2.2), hi = Math.min(.22, med*4.5);
+    return d => d < 0 || d <= lo ? 1 : d >= hi ? 0 : 1 - (d - lo)/(hi - lo); };
+  const dist = (Q, k1, k2) => { const a = slot[k1]*4, b = slot[k2]*4; return Math.hypot(Q[b] - Q[a], Q[b+1] - Q[a+1], Q[b+2] - Q[a+2]); };
+  function links(Q, c){
+    const t = new Float32Array(N).fill(-1), r = new Float32Array(N).fill(-1), at = [], ar = [];
+    for (let k = 0; k < N - 1; k++) if (k % L !== L - 1 && (k + 1) % RING){ t[k] = dist(Q, k, k + 1); at.push(t[k]); }
+    for (let k = 0; k < N - RING; k += 3){ r[k] = dist(Q, k, k + RING); ar.push(r[k]); }
+    const ft = fadeBy(at), fr = fadeBy(ar);
+    for (let k = 0; k < N; k++){
+      const tk = Math.min(k ? ft(t[k-1]) : 1, ft(t[k])), rk = k % 3 ? 0 : Math.min(k >= RING ? fr(r[k-RING]) : 1, fr(r[k]));
+      OK[slot[k]*4 + c] = Math.round(tk*255)*256 + Math.round(rk*255);   // deux valeurs rangées dans un seul nombre
+    }
+  }
+  const SH = raw.map(settle);
+  SH.forEach(links);
+  // départ de chaque particule : le cœur d'abord, puis anneau par anneau vers le bord ; dans un anneau, les
+  // particules partent l'une après l'autre dans le sens du tourbillon, si bien que l'anneau se déroule en une
+  // longue traînée. Deux voisines (sur l'anneau ou d'un anneau à l'autre) partent presque ensemble : les fils tiennent.
+  const RC = new Float32Array(N*4);
+  for (let k = 0; k < N; k++){
+    const o = slot[k]*4;
+    RC[o] = Math.random(); RC[o+1] = Math.random(); RC[o+2] = Math.min(1, .7*k/N + .3*(1 - (k % RING)/(RING - 1))); RC[o+3] = (k % L)/(L - 1);
+  }
+  // un fil d'anneau sur deux est tracé (des traînées bien distinctes plutôt qu'un voile de hachures), puis les rayons
+  const tl = [], rl = [];
+  mix32(Array.from({length: Math.ceil(N/L)}, (_, s) => s*L).filter((_, s) => s % 2 === 0)).forEach(s => { for (let k = s; k < Math.min(N - 1, s + L - 1); k++) if ((k + 1) % RING) tl.push(slot[k], slot[k+1]); });
+  mix32(Array.from({length: Math.ceil((N - RING)/3)}, (_, i) => i*3)).forEach(k => rl.push(slot[k], slot[k + RING]));
+  const IDX = new Uint16Array(tl.concat(rl)), nT = tl.length, nR = rl.length;
+  // départ de l'ouverture : particules dispersées autour de la caméra
+  const SC = new Float32Array(N*3);
+  for (let i = 0; i < N; i++){
     const a1 = Math.random()*TAU, a2 = Math.acos(2*Math.random()-1), d = 3 + Math.random()*5;
     SC[i*3] = Math.sin(a2)*Math.cos(a1)*d; SC[i*3+1] = Math.sin(a2)*Math.sin(a1)*d; SC[i*3+2] = Math.cos(a2)*d*.6 + 1.5;
   }
   const vs = `
-  attribute vec3 a0,a1,a2,a3,aSc,aL,aRC;
-  uniform float uT,uNow,uM,uPix,uFade,uAsp,uIntro,uLogo,uLogoS,uLogoY,uVel,uGlow; uniform vec2 uMouse; uniform vec2 uRot; uniform vec3 uWave;
+  attribute vec4 a0,a1,a2,a3,aRC,aOK; attribute vec3 aSc;
+  uniform float uT,uNow,uA,uB,uF,uPhi,uSpin,uPull,uPix,uFade,uAsp,uVel,uCalm,uIntro,uLogo,uLogoS,uLogoY; uniform mediump float uLine;
+  uniform vec2 uRot; uniform vec3 uWave;
   varying float vC; varying float vA;
-  vec3 shapeAt(float k){ if(k<.5) return a0; if(k<1.5) return a1; if(k<2.5) return a2; return a3; }
+  vec4 shapeAt(float k){ if(k<.5) return a0; if(k<1.5) return a1; if(k<2.5) return a2; return a3; }
+  float pick(vec4 v, float k){ if(k<.5) return v.x; if(k<1.5) return v.y; if(k<2.5) return v.z; return v.w; }
+  float okOf(float k){ float v = pick(aOK,k); return uLine > 1.5 ? mod(v,256.)/255. : floor(v/256.)/255.; }
+  float tint(float k, vec3 q, float aR){
+    if(k<.5) return clamp(q.x/2.7+.5, 0., 1.);                                   // logo : dégradé de gauche à droite
+    if(k>1.5 && k<2.5) return clamp(.92-length(q.xy)*.48+(aR-.5)*.25, 0., 1.);  // galaxie : cœur chaud, bras violets
+    return clamp(.5+.3*q.x+.18*q.y+(aR-.5)*.25, 0., 1.);                         // nébuleuses
+  }
   void main(){
     float aR = aRC.x;
-    float m = clamp(uM,0.,3.); float i = floor(m); float f = fract(m);
-    f = clamp(f*1.7 - aR*.7, 0., 1.); f = f*f*(3.-2.*f);
-    vec3 p = mix(shapeAt(i), shapeAt(min(i+1.,3.)), f);
-    float nw = max(1.-clamp(abs(m-1.),0.,1.), clamp(m-2.,0.,1.));
-    vec3 p0 = p;
-    float sw = nw*uT*.05*(1.-length(p.xy)*.25); float cs = cos(sw), ss = sin(sw); p.xy = mat2(cs,-ss,ss,cs)*p.xy;
-    p += .045*vec3(sin(uT*.7+p.y*3.+aR*6.28), cos(uT*.6+p.z*3.+aR*3.), sin(uT*.5+p.x*3.));
-    p.z += uVel*(aR-.5)*1.4; p.y -= uVel*aR*.35;
-    float w0 = 1.-clamp(m,0.,1.); vec2 rot = mix(uRot, vec2(.3*sin(uNow*.35), .1*sin(uNow*.27)), w0);
+    vec4 A = shapeAt(uA), B = shapeAt(uB);
+    float e = clamp(uF*2.-aRC.z, 0., 1.); e = e*e*(3.-2.*e);
+    float mot = sin(3.14159*e), vis = 1.;
+    // mouvement réduit : pas de trajet ni de tourbillon, chaque particule s'éteint puis se rallume à sa nouvelle place
+    if (uCalm > .5){ vis = abs(1.-2.*e); e = step(.5, e); mot = 0.; }
+    // tourbillon : rayon et angle interpolés, un tiers de tour de plus, et le nuage se resserre à mi-chemin
+    float th = A.w + uPhi + (B.w - A.w + uSpin)*e;
+    float r = mix(length(A.xy), length(B.xy), e)*(1.-uPull*mot);
+    vec3 p = vec3(cos(th)*r, sin(th)*r, mix(A.z, B.z, e) + uPull*mot*sin(A.w*2.+length(A.xy)*4.));
+    const vec4 GAS = vec4(0.,1.,.7,1.), LIN = vec4(.4,.95,1.1,1.);
+    float gas = mix(pick(GAS,uA), pick(GAS,uB), e), w0 = mix(step(uA,.5), step(uB,.5), e);
+    float sw = gas*uT*.05*(1.-length(p.xy)*.25); float cs = cos(sw), ss = sin(sw); p.xy = mat2(cs,-ss,ss,cs)*p.xy;
+    // courants lents : des voisines bougent ensemble, les fils restent entiers
+    p += .045*vec3(sin(uT*.7+p.y*3.), cos(uT*.6+p.z*3.+p.x*1.7), sin(uT*.5+p.x*3.));
+    p.y -= uVel*.3*(1.+.5*sin(p.x*1.7+p.z*2.)); p.z += uVel*.6*sin(p.y*1.3+p.x*.9+1.);
+    vec2 rot = mix(uRot, vec2(.3*sin(uT*.35), .1*sin(uT*.27)), w0);
     float cy = cos(rot.x), sy = sin(rot.x); p = vec3(cy*p.x+sy*p.z, p.y, -sy*p.x+cy*p.z);
     float cx = cos(rot.y), sx = sin(rot.y); p = vec3(p.x, cx*p.y-sx*p.z, sx*p.y+cx*p.z);
     p.x += mix(.95, 1.5, w0) * step(0., uAsp-1.1);
     // logo de l'ouverture, centré et face caméra
-    vec3 pl = aL*uLogoS + vec3(0., uLogoY, 0.) + .012*vec3(sin(uNow*1.3+aR*40.), cos(uNow*1.1+aR*25.), 0.);
-    float lw = clamp(uLogo*1.6 - aR*.6, 0., 1.); lw = lw*lw*(3.-2.*lw);
+    vec3 pl = a0.xyz*uLogoS + vec3(0., uLogoY, 0.) + .012*vec3(sin(uT*1.3+a0.y*9.), cos(uT*1.1+a0.x*9.), 0.);
+    float lw = clamp(uLogo*1.6 - aRC.z*.6, 0., 1.); lw = lw*lw*(3.-2.*lw);
     p = mix(p, pl, lw);
     float ii = clamp(uIntro*1.5 - aR*.5, 0., 1.); ii = 1.-pow(1.-ii,3.);
     p = mix(aSc, p, ii);
     vec3 cam = p - vec3(0.,0.,4.2);
     vec4 pos = vec4(cam.x*1.6/uAsp, cam.y*1.6, 0., max(.3,-cam.z));
-    vec2 ndc = pos.xy/pos.w; vec2 d = (ndc-uMouse)*vec2(uAsp,1.); float dl = length(d);
-    float push = 0.;
+    vec2 ndc = pos.xy/pos.w;
     vec2 wd = (ndc-uWave.xy)*vec2(uAsp,1.); float age = uNow-uWave.z; float wl = length(wd);
     float ring = exp(-pow((wl-age*1.3)*7.,2.)) * exp(-age*1.2) * step(0.,age);
     ndc += normalize(wd+1e-4)*ring*.09/vec2(uAsp,1.);
     pos.xy = ndc*pos.w; pos.z = (pos.w-4.2)/10.*pos.w;
     gl_Position = pos;
-    gl_PointSize = min(uPix*(1.2+aR*2.2)*(4.2/pos.w)*mix(1.,3.4,uGlow)*mix(1.,1.35,nw)*mix(1.,.85,lw), uPix*7.);
-    vC = mix(mix(mix(aRC.y, clamp(.5 + .3*p0.x + .18*p0.y + (aR-.5)*.25, 0., 1.), nw*.85), clamp(a0.x/2.7 + .5, 0., 1.), w0), aRC.z, lw);
-    vA = (.35+.65*aR)*mix(uFade,1.2,lw)*(1.+push*4.+ring*3.)*mix(1.,.07,uGlow)*mix(1.,1.8,nw)*(.4+.6*ii);
+    gl_PointSize = min(uPix*(1.2+aR*2.2)*(4.2/pos.w)*mix(1.,1.35,gas)*mix(1.,.85,lw), uPix*7.);
+    vC = mix(mix(tint(uA, A.xyz, aR), tint(uB, B.xyz, aR), e), tint(0., a0.xyz, aR), lw);
+    // fils : discrets au repos, lumineux en vol ; en vol, la tête du fil (qui part la première) brille le plus
+    if (uLine > .5){ float g = uLine > 1.5 ? .8 : mix(1., mix(.3,1.,aRC.w), mot);
+      vA = mix(okOf(uA), okOf(uB), e)*(mix(pick(LIN,uA), pick(LIN,uB), e) + 1.4*mot)*g*(.55+.45*aR)*mix(uFade,.5,lw)*.7*(1.+ring*2.)*vis*smoothstep(.75,1.,uIntro); }
+    else vA = (.35+.65*aR)*mix(uFade,1.2,lw)*(1.+ring*3.)*mix(1.,1.8,gas)*(1.+.35*mot)*vis*(.4+.6*ii);
   }`;
-  const fs = `precision mediump float; varying float vC; varying float vA;
-  void main(){ vec2 c = gl_PointCoord-.5; float d = length(c); float a = smoothstep(.5,.0,d);
+  const fs = `precision mediump float; varying float vC; varying float vA; uniform mediump float uLine;
+  void main(){ float a = uLine > .5 ? 1. : smoothstep(.5,.0,length(gl_PointCoord-.5));
     vec3 v = vec3(.424,.298,.961), m = vec3(.725,.325,.604), o = vec3(.941,.678,.549);
     vec3 col = vC<.5 ? mix(v,m,vC*2.) : mix(m,o,(vC-.5)*2.);
     gl_FragColor = vec4(col*a*vA, a*vA); }`;
   function sh(t,src){ const o = gl.createShader(t); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; }
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER,fs));
+  const NAMES = ['a0','a1','a2','a3','aRC','aOK','aSc']; NAMES.forEach((n,i) => gl.bindAttribLocation(pr, i, n));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) console.warn(gl.getProgramInfoLog(pr));
+  gl.useProgram(pr);
   const bufs = {};
-  function attr(name, data, size){ const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW); const l = gl.getAttribLocation(pr,name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0); bufs[name] = b; }
-  S.forEach((s,i) => attr('a'+i, s, 3)); attr('aSc', SC, 3); attr('aL', L, 3); attr('aRC', RC, 3);
+  function attr(i, data, size){ const b = gl.createBuffer(); bufs[NAMES[i]] = b; gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i,size,gl.FLOAT,false,0,0); }
+  SH.forEach((p,i) => attr(i, p, 4)); attr(4, RC, 4); attr(5, OK, 4); attr(6, SC, 3);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, IDX, gl.STATIC_DRAW);
 
   // Le vrai logo : on échantillonne les pixels visibles de NextValue.png
   {
@@ -1787,15 +1889,14 @@ else {
         const px = c2.getImageData(0,0,w,h).data, pts = [];
         for (let yy=0; yy<h; yy++) for (let xx=0; xx<w; xx++){ const k = (yy*w+xx)*4; if (px[k+3] > 150) pts.push(xx, yy); }
         if (pts.length < 200) return;
-        const sc = 2.6/w; logoHH = (h/2)*sc;
+        const sc = 2.6/w, o = new Float32Array(N*3); logoHH = (h/2)*sc;
         for (let i=0;i<N;i++){
-          const q = ((Math.random()*pts.length/2)|0)*2, x = pts[q] + Math.random(), y = pts[q+1] + Math.random();
-          L[i*3] = (x - w/2)*sc; L[i*3+1] = -(y - h/2)*sc; L[i*3+2] = (Math.random()-.5)*.18;
-          RC[i*3+2] = Math.min(1, Math.max(0, x/w*1.05 - .02));
+          const q = ((Math.random()*pts.length/2)|0)*2;
+          o[i*3] = (pts[q] + Math.random() - w/2)*sc; o[i*3+1] = -(pts[q+1] + Math.random() - h/2)*sc; o[i*3+2] = (Math.random()-.5)*.18;
         }
-        gl.bindBuffer(gl.ARRAY_BUFFER, bufs.aL); gl.bufferData(gl.ARRAY_BUFFER, L, gl.STATIC_DRAW);
-        gl.bindBuffer(gl.ARRAY_BUFFER, bufs.a0); gl.bufferData(gl.ARRAY_BUFFER, L, gl.STATIC_DRAW);   // le haut de page affiche aussi le logo
-        gl.bindBuffer(gl.ARRAY_BUFFER, bufs.aRC); gl.bufferData(gl.ARRAY_BUFFER, RC, gl.STATIC_DRAW);
+        SH[0] = settle(o); links(SH[0], 0);     // l'ouverture et le haut de page affichent le logo
+        gl.bindBuffer(gl.ARRAY_BUFFER, bufs.a0); gl.bufferData(gl.ARRAY_BUFFER, SH[0], gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ARRAY_BUFFER, bufs.aOK); gl.bufferData(gl.ARRAY_BUFFER, OK, gl.STATIC_DRAW);
       } catch(e){ /* image illisible : la spirale sert de logo */ }
     };
     logo.src = '../assets/img/NextValue.png';
@@ -1805,52 +1906,78 @@ else {
   const bootName = document.querySelector('.boot-name');
   function logoFit(asp){
     const K = 1.6/4.2;                                   // unités monde → écran (NDC) au plan du logo
-    const nameTop = bootName ? bootName.getBoundingClientRect().top : innerHeight*.7;
-    const top = 1 - 2*(innerHeight < 560 ? .05 : .09), bot = 1 - 2*((nameTop - Math.max(18, innerHeight*.035))/innerHeight);
+    const vh = innerHeight, nameTop = bootName ? bootName.getBoundingClientRect().top : vh*.7;
+    const top = 1 - 2*((vh < 560 ? .05 : .09)*vh/ch), bot = 1 - 2*((nameTop - Math.max(18, vh*.035))/ch);
     const s = Math.max(.3, Math.min(1.25, (top - bot)/2/((logoHH + .06)*K), .86*asp/((1.3 + .06)*K)));
     return {s, y: (top + bot)/2/K};
   }
-  const U = n => gl.getUniformLocation(pr,n);
-  const uT=U('uT'), uNow=U('uNow'), uM=U('uM'), uPix=U('uPix'), uFade=U('uFade'), uAsp=U('uAsp'), uMouse=U('uMouse'), uRot=U('uRot'), uIntro=U('uIntro'), uLogo=U('uLogo'), uLogoS=U('uLogoS'), uLogoY=U('uLogoY'), uVel=U('uVel'), uGlow=U('uGlow'), uWave=U('uWave');
+  // forme de chaque section (data-shape) et son orientation : on tourne toujours dans le même sens,
+  // et chaque forme retombe dans son bon sens (le logo bien droit)
+  const seq = shapeSecs.length ? shapeSecs.map(s => +s.dataset.shape) : [0];
+  const phi = [0];
+  for (let j = 1; j < seq.length; j++){
+    const want = PREF[seq[j]]; let s = SPIN;
+    if (SPIN && want !== null){ s = ((want - phi[j-1]) % TAU + TAU) % TAU; if (s < TAU/6) s += TAU; }
+    phi.push(phi[j-1] + s);
+  }
+  const U = n => gl.getUniformLocation(pr,n), u = {};
+  ['uT','uNow','uA','uB','uF','uPhi','uSpin','uPull','uPix','uFade','uAsp','uVel','uCalm','uLine','uRot','uWave','uIntro','uLogo','uLogoS','uLogoY'].forEach(n => u[n] = U(n));
+  gl.uniform1f(u.uPull, reduce ? 0 : .22); gl.uniform1f(u.uCalm, reduce ? 1 : 0);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(0,0,0,0);
-  let dpr = 1, dprCap = 1.25, drawN = N, perfN = 0, perfT = 0, perfLast = 0;
-  function resize(){ dpr = Math.min(devicePixelRatio||1, dprCap); canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr; gl.viewport(0,0,canvas.width,canvas.height); }
+  let dpr = 1, dprCap = 1.25, cw = innerWidth, ch = innerHeight, drawN = N, lineT = nT, lineR = nR, perfN = 0, perfT = 0, perfLast = 0;
+  // le canevas suit sa propre taille (100vw × 100lvh), pas la fenêtre visible : sur téléphone, la barre d'adresse
+  // qui se replie au défilement ne recrée plus le tampon et n'étire plus les formes d'un coup
+  function resize(){
+    dpr = Math.min(devicePixelRatio||1, dprCap);
+    cw = canvas.clientWidth || innerWidth; ch = canvas.clientHeight || innerHeight;
+    const w = Math.round(cw*dpr), h = Math.round(ch*dpr);
+    if (w !== canvas.width || h !== canvas.height){ canvas.width = w; canvas.height = h; gl.viewport(0,0,w,h); }
+  }
   addEventListener('resize', resize); resize();
-  let morph = 0, fd = 1, rx = 0, ry = 0, sm = {x:0,y:0}, vel = 0, running = true;
-  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(loop); });
+  // la transition suit un ressort amorti : elle démarre et s'arrête en douceur, et se rembobine si l'on remonte
+  let morph = Math.min(targetShape, seq.length - 1), mv = 0, fd = 1, rx = 0, ry = 0, vel = 0, lastT = 0, running = true;
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running){ lastT = 0; requestAnimationFrame(loop); } });
   const t0 = performance.now();
-  window.__wave = (x, y) => { wave = {x, y, t:(performance.now()-t0)/1000}; sfx.wave(); };
+  window.__wave = (x, y) => { if (!reduce) wave = {x, y, t:(performance.now()-t0)/1000}; sfx.wave(); };
   document.querySelector('.hero').addEventListener('click', e => {
     if (e.target.closest('a,button')) return;
-    window.__wave((e.clientX/innerWidth)*2-1, -((e.clientY/innerHeight)*2-1));
+    window.__wave((e.clientX/cw)*2-1, -((e.clientY/ch)*2-1));
   });
   function loop(now){
     if (!running) return;
-    const t = (now - t0)/1000;
-    // ouverture : 0 → 1,9 s les particules forment le logo ; HOLD s le site apparaît ; puis le logo se fond dans la spirale
+    const t = (now - t0)/1000, dt = lastT ? Math.min(.05, (now - lastT)/1000) : 0; lastT = now;
+    // ouverture : 0 → 1,9 s les particules forment le logo ; HOLD s le site apparaît ; puis le logo rejoint le haut de page
     let intro = 1, logoW = 0;
     if (introStart !== null){
       const el = (now - introStart)/1000;
       intro = Math.min(1, el/1.9);
       logoW = el < HOLD ? 1 : Math.max(0, 1 - (el - HOLD)/1.5);
     }
-    morph += (targetShape - morph) * .035; fd += (fade - fd) * .05;
-    sm.x += (mouseN.x - sm.x)*.08; sm.y += (mouseN.y - sm.y)*.08;
+    const goal = Math.min(targetShape, seq.length - 1), k = reduce ? 1.7 : 2.4;
+    mv += (k*k*(goal - morph) - 2*k*mv)*dt; mv = Math.max(-1.2, Math.min(1.2, mv)); morph += mv*dt;
+    if (morph < 0){ morph = 0; mv = 0; }
+    if (Math.abs(goal - morph) < 1e-4 && Math.abs(mv) < 1e-3){ morph = goal; mv = 0; }
+    const j = Math.min(Math.floor(morph), seq.length - 1), j2 = Math.min(j + 1, seq.length - 1);
+    fd += (fade - fd) * .05;
     vel += (Math.max(-1, Math.min(1, scrollVel/60)) - vel) * .12; scrollVel *= .8;
-    rx = reduce ? 0 : t*.12; ry = Math.sin(t*.2)*.08;
+    rx = reduce ? 0 : Math.sin(t*.1)*.55; ry = reduce ? 0 : Math.sin(t*.2)*.08;   // balancement : la forme ne se montre jamais par la tranche
     cx += (mx - cx)*.18; cy += (my - cy)*.18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
-    const asp = innerWidth/innerHeight;
+    const asp = cw/ch;
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(uT, reduce ? 0 : t); gl.uniform1f(uNow, t); gl.uniform1f(uM, morph); gl.uniform1f(uPix, 1.3*dpr); gl.uniform1f(uFade, fd);
-    gl.uniform1f(uAsp, asp); gl.uniform2f(uMouse, sm.x, sm.y); gl.uniform2f(uRot, rx, ry);
-    gl.uniform1f(uIntro, intro); gl.uniform1f(uLogo, logoW); if (logoW > 0){ const lf = logoFit(asp); gl.uniform1f(uLogoS, lf.s); gl.uniform1f(uLogoY, lf.y); }
-    gl.uniform1f(uVel, reduce ? 0 : vel); gl.uniform3f(uWave, wave.x, wave.y, wave.t);
-    gl.uniform1f(uGlow, 0); gl.drawArrays(gl.POINTS, 0, drawN);
+    gl.uniform1f(u.uT, reduce ? 0 : t); gl.uniform1f(u.uNow, t); gl.uniform1f(u.uPix, 1.3*dpr); gl.uniform1f(u.uFade, fd);
+    gl.uniform1f(u.uA, seq[j]); gl.uniform1f(u.uB, seq[j2]); gl.uniform1f(u.uF, j2 > j ? morph - j : 0);
+    gl.uniform1f(u.uPhi, phi[j]); gl.uniform1f(u.uSpin, phi[j2] - phi[j]);
+    gl.uniform1f(u.uAsp, asp); gl.uniform2f(u.uRot, rx, ry);
+    gl.uniform1f(u.uIntro, intro); gl.uniform1f(u.uLogo, logoW); if (logoW > 0){ const lf = logoFit(asp); gl.uniform1f(u.uLogoS, lf.s); gl.uniform1f(u.uLogoY, lf.y); }
+    gl.uniform1f(u.uVel, reduce ? 0 : vel); gl.uniform3f(u.uWave, wave.x, wave.y, wave.t);
+    gl.uniform1f(u.uLine, 1); gl.drawElements(gl.LINES, lineT, gl.UNSIGNED_SHORT, 0);
+    gl.uniform1f(u.uLine, 2); gl.drawElements(gl.LINES, lineR, gl.UNSIGNED_SHORT, nT*2);
+    gl.uniform1f(u.uLine, 0); gl.drawArrays(gl.POINTS, 0, drawN);
 
     // qualité adaptative : si l'appareil peine (images trop lentes), on allège le rendu
     perfN++; perfT += Math.min(100, now - (perfLast || now)); perfLast = now;
     if (perfN === 90){ const avg = perfT / perfN; perfN = 0; perfT = 0;
-      if (avg > 24 && drawN > N*.45){ drawN = Math.round(drawN*.7); if (dpr > 1){ dprCap = 1; resize(); } } }
+      if (avg > 24 && drawN > N*.45){ drawN = Math.round(drawN*.7); lineT = Math.round(lineT*.7/2)*2; lineR = Math.round(lineR*.7/2)*2; if (dpr > 1){ dprCap = 1; resize(); } } }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);

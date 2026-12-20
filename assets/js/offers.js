@@ -18,12 +18,17 @@
     if (!target) return;
     const duration = 1600;
     const start = performance.now();
+    // Hold the final number's width while counting: otherwise "excl. VAT / month" jumps
+    // between one and two lines as the digits grow, and the whole card changes height.
+    el.style.minWidth = el.getBoundingClientRect().width + "px";
+    el.style.textAlign = el.nextElementSibling && el.nextElementSibling.classList.contains("cur") ? "right" : "left";
     const tick = (now) => {
       const t = Math.min((now - start) / duration, 1);
       // round to tens so digits roll smoothly without jitter at the end
       const v = t < 1 ? Math.round((target * easeOut(t)) / 10) * 10 : target;
       el.textContent = fmt.format(v);
       if (t < 1) requestAnimationFrame(tick);
+      else el.style.minWidth = el.style.textAlign = "";
     };
     requestAnimationFrame(tick);
   };

@@ -174,7 +174,7 @@
   font-size: 0.88rem;
 }
 .sea-search svg{ flex-shrink: 0; stroke: var(--champagne); }
-.sea-typed{ min-width: 0; overflow: hidden; color: var(--text-light); white-space: nowrap; }
+.sea-typed{ min-width: 0; min-height: 1.6em; min-height: 1lh; overflow: hidden; color: var(--text-light); white-space: nowrap; } /* garde sa ligne quand la recherche s'efface : la page ne remonte plus de 6 px à chaque recherche */
 .sea-caret{ flex: none; width: 1.5px; height: 16px; background: var(--champagne); animation: caret 1s steps(1) infinite; }
 @keyframes caret{ 50%{ opacity: 0; } }
 .sea-results{ display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
@@ -435,7 +435,9 @@
 .platform-detail.reverse{ flex-direction: row-reverse; }
 @media (max-width: 760px){
   .platform-detail, .platform-detail.reverse{ flex-direction: column; }
-  .platform-detail > .platform-detail-visual{ margin: 0 auto; }
+  /* largeur fixe (et non « au contenu ») : sinon le panneau s'élargit d'un pixel ou deux quand ses chiffres
+     changent, et sa hauteur suit, ce qui fait bouger la page pendant le défilement */
+  .platform-detail > .platform-detail-visual{ margin: 0 auto; width: 100%; max-width: 440px; }
 }
 
 /* ==========================================================================
